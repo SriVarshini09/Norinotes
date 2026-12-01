@@ -1,0 +1,109 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Senior Analyst at Contoso</title>
+<!-- A Workday tenant's application wizard as Workday renders it (each field in a
+     div[data-automation-id=formField-*] with its own data-fkit-id, a label ending in * when required,
+     dropdowns that are a button opening a listbox, search prompts, and a progress bar). The tenant, the
+     sections and the required fields differ per file; real tenants lay their flows out this way.
+     Played back locally by workday-formats.e2e.test.ts; no values are stored in the fixture. -->
+<style> body { font-family: system-ui, sans-serif; margin: 2rem; } li[role=option] { cursor: pointer; } ul[role=listbox] { border: 1px solid #ccc; } h3 { font-size: 1rem; } </style>
+<div data-automation-id="applyFlowPage">
+  <h2 data-automation-id="jobTitleHeading">Senior Analyst at Contoso</h2>
+  <ol data-automation-id="progressBar"></ol>
+  <div id="errors"></div>
+  <div data-page="My Information"><div data-automation-id="formField-firstName" data-fkit-id="name--legalName--firstName"><label for="name--legalName--firstName-in">First Name*</label><input type="text" id="name--legalName--firstName-in"></div>
+    <div data-automation-id="formField-lastName" data-fkit-id="name--legalName--lastName"><label for="name--legalName--lastName-in">Last Name*</label><input type="text" id="name--legalName--lastName-in"></div>
+    <div data-automation-id="formField-preferredCheck" data-fkit-id="name--preferredCheck"><label><input type="checkbox" id="name--preferredCheck-in"> I have a preferred name</label></div>
+    <div data-automation-id="formField-email" data-fkit-id="email--email"><label for="email--email-in">Email*</label><input type="text" id="email--email-in"></div>
+    <div data-automation-id="formField-phoneNumber" data-fkit-id="phoneNumber--phoneNumber"><label for="phoneNumber--phoneNumber-in">Phone Number*</label><input type="tel" id="phoneNumber--phoneNumber-in"></div>
+    <div data-automation-id="formField-candidateIsPreviousWorker" data-fkit-id="previousWorker--candidateIsPreviousWorker"><label id="previousWorker--candidateIsPreviousWorker-h">Have you worked for Contoso before?*</label><div role="radiogroup" aria-labelledby="previousWorker--candidateIsPreviousWorker-h"><label><input type="radio" name="previousWorker--candidateIsPreviousWorker" id="previousWorker--candidateIsPreviousWorker-0"> Yes</label><label><input type="radio" name="previousWorker--candidateIsPreviousWorker" id="previousWorker--candidateIsPreviousWorker-1"> No</label></div></div></div>
+  <div data-page="My Experience"><div data-automation-id="formField-attachments" data-fkit-id="resumeAttachments--attachments"><label for="resumeAttachments--attachments-in">Upload a file (5MB max)*</label><input type="file" id="resumeAttachments--attachments-in"></div></div>
+  <div data-page="Application Questions"><div data-automation-id="formField-q1" data-fkit-id="primaryQuestionnaire--q1"><label for="primaryQuestionnaire--q1-btn">Are you legally authorized to work in the United States?*</label><button type="button" aria-haspopup="listbox" id="primaryQuestionnaire--q1-btn" aria-required="true" data-options="[&quot;Yes&quot;,&quot;No&quot;]">Select One</button></div>
+    <div data-automation-id="formField-q2" data-fkit-id="primaryQuestionnaire--q2"><label for="primaryQuestionnaire--q2-btn">Do you require sponsorship to work in the United States?*</label><button type="button" aria-haspopup="listbox" id="primaryQuestionnaire--q2-btn" aria-required="true" data-options="[&quot;Yes&quot;,&quot;No&quot;]">Select One</button></div></div>
+  <div data-page="Review"><p>Review your application before you submit it.</p>
+    <button data-automation-id="pageFooterNextButton">Submit</button></div>
+  <button data-automation-id="pageFooterNextButton">Save and Continue</button>
+</div>
+<script>
+  var step = 0;
+  var pages = Array.prototype.slice.call(document.querySelectorAll("[data-page]"));
+  function clean(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+  function progress() {
+    var bar = document.querySelector("[data-automation-id=progressBar]");
+    bar.innerHTML = pages.map(function (p, i) {
+      return "<li data-automation-id=\"" + (i === step ? "progressBarActiveStep" : "progressBarInactiveStep") + "\">" +
+        (i === step ? "current " : "") + "step " + (i + 1) + " of " + pages.length + "<br>" + p.getAttribute("data-page") + "</li>";
+    }).join("");
+  }
+  function show() {
+    pages.forEach(function (p, i) { p.style.display = i === step ? "" : "none"; });
+    var errs = document.getElementById("errors");
+    errs.innerHTML = ""; errs.removeAttribute("data-automation-id");
+    progress();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button[aria-haspopup=listbox]");
+    document.querySelectorAll("ul[role=listbox]").forEach(function (l) { l.remove(); });
+    if (!b) return;
+    var list = document.createElement("ul");
+    list.setAttribute("role", "listbox");
+    list.id = (b.id || "list") + "-list";
+    JSON.parse(b.getAttribute("data-options")).forEach(function (o) {
+      var li = document.createElement("li");
+      li.setAttribute("role", "option");
+      li.textContent = o;
+      li.onclick = function () { b.textContent = o; b.setAttribute("data-value", o); list.remove(); };
+      list.append(li);
+    });
+    document.body.append(list);
+  });
+  document.addEventListener("click", function (e) {
+    var p = e.target.closest("[data-automation-id=formField-source], [data-automation-id=formField-skills]");
+    if (!p) return;
+    document.querySelectorAll("[data-automation-id=activeListContainer]").forEach(function (l) { l.remove(); });
+  });
+  document.addEventListener("input", function (e) {
+    var i = e.target.closest("input[data-uxi-widget-type=selectinput]");
+    document.querySelectorAll("[data-automation-id=activeListContainer]").forEach(function (l) { l.remove(); });
+    if (!i) return;
+    var opts = JSON.parse(i.getAttribute("data-options") || "[]");
+    var box = document.createElement("div");
+    box.setAttribute("data-automation-id", "activeListContainer");
+    box.setAttribute("role", "listbox");
+    opts.filter(function (o) { return clean(i.value) && o.toLowerCase().indexOf(clean(i.value).toLowerCase()) >= 0; })
+      .slice(0, 8).forEach(function (o) {
+        var row = document.createElement("div");
+        row.setAttribute("role", "option");
+        row.setAttribute("data-automation-id", "promptOption");
+        row.textContent = o;
+        row.onclick = function () {
+          i.value = o;
+          i.setAttribute("data-value", o);
+          box.remove();
+          var pills = i.parentElement.querySelector("[data-automation-id=selectedItemList]");
+          if (pills) pills.innerHTML = "<li data-automation-id=selectedItem>" + o + "</li>";
+        };
+        box.append(row);
+      });
+    if (box.children.length) document.body.append(box);
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-automation-id=pageFooterNextButton]");
+    if (!b) return;
+    var page = pages[step];
+    var missing = Array.prototype.slice.call(page.querySelectorAll("[data-required=true]")).filter(function (el) {
+      if (el.type === "checkbox") return !el.checked;
+      if (el.tagName === "BUTTON") return !el.getAttribute("data-value");
+      if (el.tagName === "DIV") return !page.querySelector("[data-group=" + JSON.stringify(el.getAttribute("aria-labelledby").replace(/-h$/, "")) + "]:checked");
+      return !clean(el.value);
+    });
+    if (missing.length) {
+      var errs = document.getElementById("errors");
+      errs.setAttribute("data-automation-id", "errorBanner");
+      errs.textContent = "Please correct the errors: " + missing.length + " field(s) are required.";
+      return;
+    }
+    if (step < pages.length - 1) { step += 1; show(); }
+  });
+  show();
+</script>

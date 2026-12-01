@@ -1,0 +1,695 @@
+{
+ "at": "2026-12-01T20:10:11.148Z",
+ "summary": {
+  "forms": 18,
+  "reachedTheApplication": 18,
+  "parkedAsOneStepLeft": 9,
+  "requiredQuestions": 0,
+  "answeredByProfile": 0,
+  "toThePerson": 0,
+  "planCoverage": 0,
+  "fullyHandled": 18
+ },
+ "results": [
+  {
+   "company": "2020 Companies",
+   "tenant": "2020companies",
+   "wd": "wd1",
+   "id": "/job/El-Paso-TX/Starlink-Field-Sales-Rep--Part-Time_REQ_117563",
+   "url": "https://2020companies.wd1.myworkdayjobs.com/external_careers/job/El-Paso-TX/Starlink-Field-Sales-Rep--Part-Time_REQ_117563",
+   "title": "Starlink Field Sales Rep- Part Time",
+   "location": "El Paso, TX",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "questions",
+    "reason": "Workday asks 5 required questions Nori has no answer for."
+   },
+   "reachable": true,
+   "parkedAccount": false,
+   "steps": {
+    "index": 1,
+    "total": 5,
+    "name": ""
+   },
+   "sections": [
+    "Workday step 1 of 5"
+   ],
+   "fieldsFilled": 7,
+   "files": 0,
+   "pending": [
+    "City",
+    "Postal Code",
+    "State",
+    "Phone Device Type",
+    "How Did You Hear About Us?"
+   ],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [
+    "validation: 1 field(s) show an error; fixing once",
+    "validation_error: \"Phone Number\" still shows an error: aria-invalid"
+   ],
+   "ms": 18594
+  },
+  {
+   "company": "2020 Companies",
+   "tenant": "2020companies",
+   "wd": "wd1",
+   "id": "/job/Minneapolis-MN/Samsung-SMB-Sales-Specialist_REQ_117562",
+   "url": "https://2020companies.wd1.myworkdayjobs.com/external_careers/job/Minneapolis-MN/Samsung-SMB-Sales-Specialist_REQ_117562",
+   "title": "Samsung SMB Sales Specialist",
+   "location": "Minneapolis, MN",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "unsupported",
+    "reason": "This Workday site did not show an application form Nori can fill. Open the posting and apply yourself."
+   },
+   "reachable": true,
+   "parkedAccount": false,
+   "steps": {
+    "index": 1,
+    "total": 5,
+    "name": ""
+   },
+   "sections": [
+    "Workday step 1 of 5"
+   ],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [
+    "unsupported_form: This Workday site did not show an application form Nori can fill. Open the posting and apply yourself."
+   ],
+   "ms": 13004
+  },
+  {
+   "company": "CSAA Insurance Group",
+   "tenant": "aaaie",
+   "wd": "wd1",
+   "id": "/job/Nevada---Home-Teleworkers/Sr-Complex-Casualty-Specialist_R8131",
+   "url": "https://aaaie.wd1.myworkdayjobs.com/csaacareers/job/Nevada---Home-Teleworkers/Sr-Complex-Casualty-Specialist_R8131",
+   "title": "Sr. Complex Casualty Specialist - Remote",
+   "location": "42 Locations",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "account",
+    "reason": "One step left: Workday asks you to sign in or create an account with this employer. Press Finish and sign in yourself in Nori's live view; Nori fills the form and sends it. Nori never creates accounts and never stores your password."
+   },
+   "reachable": true,
+   "parkedAccount": true,
+   "steps": {
+    "index": 1,
+    "total": 7,
+    "name": ""
+   },
+   "sections": [],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [],
+   "ms": 11153
+  },
+  {
+   "company": "CSAA Insurance Group",
+   "tenant": "aaaie",
+   "wd": "wd1",
+   "id": "/job/California---Home-Teleworkers/Auto-Field-Specialist---CA-Central-Coast_R8114",
+   "url": "https://aaaie.wd1.myworkdayjobs.com/csaacareers/job/California---Home-Teleworkers/Auto-Field-Specialist---CA-Central-Coast_R8114",
+   "title": "Auto Field Specialist - CA Central Coast - Remote",
+   "location": "California - Home Teleworkers",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "account",
+    "reason": "One step left: Workday asks you to sign in or create an account with this employer. Press Finish and sign in yourself in Nori's live view; Nori fills the form and sends it. Nori never creates accounts and never stores your password."
+   },
+   "reachable": true,
+   "parkedAccount": true,
+   "steps": {
+    "index": 1,
+    "total": 7,
+    "name": ""
+   },
+   "sections": [],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [],
+   "ms": 11275
+  },
+  {
+   "company": "American Axle & Manufacturing",
+   "tenant": "aampower",
+   "wd": "wd1",
+   "id": "/job/Kersey-PA/Shipper_JREQ-226993-1",
+   "url": "https://aampower.wd1.myworkdayjobs.com/AAM-Career-Site/job/Kersey-PA/Shipper_JREQ-226993-1",
+   "title": "Shipper",
+   "location": "Kersey, PA",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "account",
+    "reason": "One step left: Workday asks you to sign in or create an account with this employer. Press Finish and sign in yourself in Nori's live view; Nori fills the form and sends it. Nori never creates accounts and never stores your password."
+   },
+   "reachable": true,
+   "parkedAccount": true,
+   "steps": {
+    "index": 1,
+    "total": 7,
+    "name": ""
+   },
+   "sections": [],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [],
+   "ms": 10400
+  },
+  {
+   "company": "American Axle & Manufacturing",
+   "tenant": "aampower",
+   "wd": "wd1",
+   "id": "/job/Three-Rivers-MI/Industrial-Engineer_JREQ-226874-1",
+   "url": "https://aampower.wd1.myworkdayjobs.com/AAM-Career-Site/job/Three-Rivers-MI/Industrial-Engineer_JREQ-226874-1",
+   "title": "Industrial Engineer",
+   "location": "Three Rivers, MI",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "unsupported",
+    "reason": "This Workday site did not show an application form Nori can fill. Open the posting and apply yourself."
+   },
+   "reachable": true,
+   "parkedAccount": false,
+   "steps": {
+    "index": 0,
+    "total": 0,
+    "name": ""
+   },
+   "sections": [],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [
+    "unsupported_form: This Workday site did not show an application form Nori can fill. Open the posting and apply yourself."
+   ],
+   "ms": 12989
+  },
+  {
+   "company": "American Bankers Association",
+   "tenant": "aba",
+   "wd": "wd1",
+   "id": "/job/US-DC-Main-Office/Program-Manager--Member-Sales_R638",
+   "url": "https://aba.wd1.myworkdayjobs.com/ABA/job/US-DC-Main-Office/Program-Manager--Member-Sales_R638",
+   "title": "Program Manager, Member Sales",
+   "location": "US DC Main Office",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "account",
+    "reason": "One step left: Workday asks you to sign in or create an account with this employer. Press Finish and sign in yourself in Nori's live view; Nori fills the form and sends it. Nori never creates accounts and never stores your password."
+   },
+   "reachable": true,
+   "parkedAccount": true,
+   "steps": {
+    "index": 1,
+    "total": 6,
+    "name": ""
+   },
+   "sections": [],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [],
+   "ms": 9938
+  },
+  {
+   "company": "American Bankers Association",
+   "tenant": "aba",
+   "wd": "wd1",
+   "id": "/job/US-DC-Main-Office/Senior-Administrative-Assistant_R639",
+   "url": "https://aba.wd1.myworkdayjobs.com/ABA/job/US-DC-Main-Office/Senior-Administrative-Assistant_R639",
+   "title": "Senior Administrative Assistant",
+   "location": "US DC Main Office",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "account",
+    "reason": "One step left: Workday asks you to sign in or create an account with this employer. Press Finish and sign in yourself in Nori's live view; Nori fills the form and sends it. Nori never creates accounts and never stores your password."
+   },
+   "reachable": true,
+   "parkedAccount": true,
+   "steps": {
+    "index": 1,
+    "total": 6,
+    "name": ""
+   },
+   "sections": [],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [],
+   "ms": 10548
+  },
+  {
+   "company": "Abcfws",
+   "tenant": "abcfws",
+   "wd": "wd1",
+   "id": "/job/Winter-Park-FL/Team-Member_JR108207",
+   "url": "https://abcfws.wd1.myworkdayjobs.com/abcfws/job/Winter-Park-FL/Team-Member_JR108207",
+   "title": "Team Member",
+   "location": "Winter Park, FL",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "account",
+    "reason": "One step left: Workday asks you to sign in or create an account with this employer. Press Finish and sign in yourself in Nori's live view; Nori fills the form and sends it. Nori never creates accounts and never stores your password."
+   },
+   "reachable": true,
+   "parkedAccount": true,
+   "steps": {
+    "index": 1,
+    "total": 6,
+    "name": ""
+   },
+   "sections": [],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [],
+   "ms": 9968
+  },
+  {
+   "company": "Abcfws",
+   "tenant": "abcfws",
+   "wd": "wd1",
+   "id": "/job/Deland-FL/Team-Member_JR108208",
+   "url": "https://abcfws.wd1.myworkdayjobs.com/abcfws/job/Deland-FL/Team-Member_JR108208",
+   "title": "Team Member",
+   "location": "Deland, FL",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "account",
+    "reason": "One step left: Workday asks you to sign in or create an account with this employer. Press Finish and sign in yourself in Nori's live view; Nori fills the form and sends it. Nori never creates accounts and never stores your password."
+   },
+   "reachable": true,
+   "parkedAccount": true,
+   "steps": {
+    "index": 1,
+    "total": 6,
+    "name": ""
+   },
+   "sections": [],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [],
+   "ms": 10421
+  },
+  {
+   "company": "ABC Supply",
+   "tenant": "abcsupply",
+   "wd": "wd1",
+   "id": "/job/Beloit-WI/Field-Auditor-I--903-_67678",
+   "url": "https://abcsupply.wd1.myworkdayjobs.com/ABCSupplyCareers/job/Beloit-WI/Field-Auditor-I--903-_67678",
+   "title": "Field Auditor I (903)",
+   "location": "2 Locations",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "questions",
+    "reason": "Workday asks 2 required questions Nori has no answer for."
+   },
+   "reachable": true,
+   "parkedAccount": false,
+   "steps": {
+    "index": 1,
+    "total": 5,
+    "name": ""
+   },
+   "sections": [
+    "Workday step 1 of 5"
+   ],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [
+    "How Did You Hear About Us?",
+    "Country"
+   ],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [
+    "field_error: Could not fill \"Country\": the list did not open"
+   ],
+   "ms": 11108
+  },
+  {
+   "company": "ABC Supply",
+   "tenant": "abcsupply",
+   "wd": "wd1",
+   "id": "/job/Beloit-WI/Mail-Clerk--932-_68832",
+   "url": "https://abcsupply.wd1.myworkdayjobs.com/ABCSupplyCareers/job/Beloit-WI/Mail-Clerk--932-_68832",
+   "title": "Mail Clerk (932)",
+   "location": "Beloit, WI",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "questions",
+    "reason": "Workday asks 1 required question Nori has no answer for."
+   },
+   "reachable": true,
+   "parkedAccount": false,
+   "steps": {
+    "index": 1,
+    "total": 5,
+    "name": ""
+   },
+   "sections": [
+    "Workday step 1 of 5"
+   ],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [
+    "Country"
+   ],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [
+    "field_error: Could not fill \"Country\": the list did not open"
+   ],
+   "ms": 10942
+  },
+  {
+   "company": "Abglobal",
+   "tenant": "abglobal",
+   "wd": "wd1",
+   "id": "/job/Nashville-Tennessee/Investment-Product-Strategy---Development_R0020291-2",
+   "url": "https://abglobal.wd1.myworkdayjobs.com/alliancebernsteincareers/job/Nashville-Tennessee/Investment-Product-Strategy---Development_R0020291-2",
+   "title": "Investment Product Strategy & Development",
+   "location": "Nashville, Tennessee",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "account",
+    "reason": "One step left: Workday asks you to sign in or create an account with this employer. Press Finish and sign in yourself in Nori's live view; Nori fills the form and sends it. Nori never creates accounts and never stores your password."
+   },
+   "reachable": true,
+   "parkedAccount": true,
+   "steps": {
+    "index": 1,
+    "total": 6,
+    "name": ""
+   },
+   "sections": [],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [],
+   "ms": 10949
+  },
+  {
+   "company": "Abglobal",
+   "tenant": "abglobal",
+   "wd": "wd1",
+   "id": "/job/Nashville-Tennessee/Fixed-Income-Associate-Portfolio-Manager_R0020419-1",
+   "url": "https://abglobal.wd1.myworkdayjobs.com/alliancebernsteincareers/job/Nashville-Tennessee/Fixed-Income-Associate-Portfolio-Manager_R0020419-1",
+   "title": "Fixed Income Associate Portfolio Manager",
+   "location": "Nashville, Tennessee",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "unsupported",
+    "reason": "This Workday site did not show an application form Nori can fill. Open the posting and apply yourself."
+   },
+   "reachable": true,
+   "parkedAccount": false,
+   "steps": {
+    "index": 0,
+    "total": 0,
+    "name": ""
+   },
+   "sections": [],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [
+    "unsupported_form: This Workday site did not show an application form Nori can fill. Open the posting and apply yourself."
+   ],
+   "ms": 13082
+  },
+  {
+   "company": "AB InBev",
+   "tenant": "abinbev",
+   "wd": "wd1",
+   "id": "/job/Jacksonville-Florida/Utilities-Operator_30106654",
+   "url": "https://abinbev.wd1.myworkdayjobs.com/USA/job/Jacksonville-Florida/Utilities-Operator_30106654",
+   "title": "Utilities Operator",
+   "location": "Jacksonville, Florida",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "questions",
+    "reason": "Workday asks 7 required questions Nori has no answer for."
+   },
+   "reachable": true,
+   "parkedAccount": false,
+   "steps": {
+    "index": 1,
+    "total": 6,
+    "name": ""
+   },
+   "sections": [
+    "Workday step 1 of 6"
+   ],
+   "fieldsFilled": 4,
+   "files": 0,
+   "pending": [
+    "Have you previously worked for AB InBev or any of AB InBev partners?",
+    "Address Line 1",
+    "City",
+    "Postal Code",
+    "How Did You Hear About Us?",
+    "Prefix",
+    "State"
+   ],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [],
+   "ms": 15121
+  },
+  {
+   "company": "AB InBev",
+   "tenant": "abinbev",
+   "wd": "wd1",
+   "id": "/job/Medford-Oregon/Merchandiser_30106712",
+   "url": "https://abinbev.wd1.myworkdayjobs.com/USA/job/Medford-Oregon/Merchandiser_30106712",
+   "title": "Merchandiser",
+   "location": "Medford, Oregon",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "unsupported",
+    "reason": "This Workday site did not show an application form Nori can fill. Open the posting and apply yourself."
+   },
+   "reachable": true,
+   "parkedAccount": false,
+   "steps": {
+    "index": 1,
+    "total": 6,
+    "name": ""
+   },
+   "sections": [
+    "Workday step 1 of 6"
+   ],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [
+    "unsupported_form: This Workday site did not show an application form Nori can fill. Open the posting and apply yourself."
+   ],
+   "ms": 13021
+  },
+  {
+   "company": "Academy® Sports + Outdoors",
+   "tenant": "academy",
+   "wd": "wd1",
+   "id": "/job/Store-258---Liberty---Liberty-MO/Store-Sales-Manager----258---Liberty--MO_R341459",
+   "url": "https://academy.wd1.myworkdayjobs.com/careers/job/Store-258---Liberty---Liberty-MO/Store-Sales-Manager----258---Liberty--MO_R341459",
+   "title": "Store Sales Manager - #258 - Liberty, MO",
+   "location": "Store 258 - Liberty - Liberty, MO",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "unsupported",
+    "reason": "This Workday site did not show an application form Nori can fill. Open the posting and apply yourself."
+   },
+   "reachable": true,
+   "parkedAccount": false,
+   "steps": {
+    "index": 1,
+    "total": 6,
+    "name": ""
+   },
+   "sections": [
+    "Workday step 1 of 6"
+   ],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [
+    "unsupported_form: This Workday site did not show an application form Nori can fill. Open the posting and apply yourself."
+   ],
+   "ms": 12991
+  },
+  {
+   "company": "Academy® Sports + Outdoors",
+   "tenant": "academy",
+   "wd": "wd1",
+   "id": "/job/Twiggs-DC---Jeffersonville-GA/Auditor-DC-Inventory-Control_R341631",
+   "url": "https://academy.wd1.myworkdayjobs.com/careers/job/Twiggs-DC---Jeffersonville-GA/Auditor-DC-Inventory-Control_R341631",
+   "title": "Auditor DC Inventory Control",
+   "location": "Twiggs DC - Jeffersonville, GA",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "account",
+    "reason": "One step left: Workday asks you to sign in or create an account with this employer. Press Finish and sign in yourself in Nori's live view; Nori fills the form and sends it. Nori never creates accounts and never stores your password."
+   },
+   "reachable": true,
+   "parkedAccount": true,
+   "steps": {
+    "index": 1,
+    "total": 6,
+    "name": ""
+   },
+   "sections": [],
+   "fieldsFilled": 0,
+   "files": 0,
+   "pending": [],
+   "questions": {
+    "required": 0,
+    "answeredByProfile": 0,
+    "toThePerson": []
+   },
+   "problems": [],
+   "ms": 12084
+  }
+ ]
+}

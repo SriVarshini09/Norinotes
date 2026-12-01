@@ -299,25 +299,46 @@ async function yesNoButtons(page: Page, f: DiscoveredField, value: string): Prom
  */
 const PLACEHOLDER_OPTION = /^(select one|select\.{0,3}|choose\b.*|--+)$/i;
 
+const OPEN_OPTIONS = '[role="listbox"]:visible [role="option"], [data-automation-id="activeListContainer"]:visible [role="option"], ul[role="listbox"]:visible li[role="option"]';
+
 async function buttonSelect(page: Page, f: DiscoveredField, value: string): Promise<string> {
   const button = page.locator(f.selector).first();
+  // A prefilled menu (Workday's country, from the browser's locale) already holds an answer: reading it beats opening it.
+  const shown = norm(await button.innerText().catch(() => ""));
+  const same = (a: string, b: string) => a === b || (a.length >= 4 && b.length >= 4 && (a.includes(b) || b.includes(a)));
+  if (value !== DECLINE_MARK && shown && same(shown, norm(value))) return await button.innerText();
   const wanted = value === DECLINE_MARK ? [DECLINE_MARK] : value.split(MULTI_SPLIT).filter(Boolean);
   const chosen: string[] = [];
   for (const want of wanted) {
     let done = false;
     let lastError = "";
     for (let attempt = 0; attempt < 2 && !done; attempt++) {
-      await button.click({ timeout: 4000 }).catch(() => {});
-      const opts = page.locator('[role="listbox"]:visible [role="option"], [data-automation-id="activeListContainer"]:visible [role="option"]');
-      await until(async () => (await opts.count().catch(() => 0)) > 0, 2500);
+      await button.scrollIntoViewIfNeeded().catch(() => {});
+      await button.click({ timeout: 5000, force: attempt > 0 }).catch(() => {});
+      const opts = page.locator(OPEN_OPTIONS);
+      if (!(await until(async () => (await opts.count().catch(() => 0)) > 0, 5000))) {
+        // Some menus answer the keyboard before the pointer (a widget that keeps focus on the button).
+        await button.press("ArrowDown").catch(() => {});
+        await until(async () => (await opts.count().catch(() => 0)) > 0, 2000);
+      }
       const texts = (await opts.allInnerTexts().catch(() => [] as string[])).map(clean).filter((t) => t && !PLACEHOLDER_OPTION.test(t));
       if (!texts.length) { lastError = "the list did not open"; await page.keyboard.press("Escape").catch(() => {}); continue; }
       let i = want === DECLINE_MARK ? texts.findIndex((t) => DECLINE_RE.test(t)) : pickOption(texts, want);
       if (i < 0 && attempt === 1) i = texts.findIndex((t) => norm(t).includes(norm(want).slice(0, 24)));
       if (i < 0) { lastError = `no option matching "${want}" among ${texts.length}`; await page.keyboard.press("Escape").catch(() => {}); continue; }
       const picked = texts[i]!;
+      const before = await button.evaluate((el) => `${el.getAttribute("value") ?? ""}|${el.getAttribute("aria-label") ?? ""}`).catch(() => "");
       await opts.nth(i).click({ timeout: 3000 }).catch(() => {});
-      if (await until(async () => norm(await button.innerText().catch(() => "")).includes(norm(picked).slice(0, 24)), 2000)) { chosen.push(picked); done = true; }
+      // Read back by the button's text, its label, or a changed value: a state menu may show "WI" for "Wisconsin".
+      const readsBack = async () => {
+        const text = norm(await button.innerText().catch(() => ""));
+        const label = norm(await button.getAttribute("aria-label").catch(() => "") ?? "");
+        const k = norm(picked).slice(0, 24);
+        if (text.includes(k) || label.includes(k)) return true;
+        const after = await button.evaluate((el) => `${el.getAttribute("value") ?? ""}|${el.getAttribute("aria-label") ?? ""}`).catch(() => "");
+        return after !== before && text !== "" && !PLACEHOLDER_OPTION.test(text);
+      };
+      if (await until(readsBack, 2000)) { chosen.push(picked); done = true; }
       else lastError = `"${picked}" did not read back`;
     }
     if (!done) throw new Error(lastError || `could not pick "${want}"`);
@@ -352,6 +373,24 @@ async function promptPick(page: Page, f: DiscoveredField, value: string): Promis
     if (!done) throw new Error(lastError || `could not pick "${want}"`);
   }
   return chosen.join(", ");
+}
+
+/**
+ * Set a phone number as a person types it, without the country code: some widgets keep a separate dialing-code field and
+ * clear a value that arrives with the code in it. Null when the plain set was taken as it stands.
+ */
+async function typePhone(page: Page, f: DiscoveredField, value: string): Promise<string | null> {
+  const digits = value.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+  if (digits.length < 7) return null;
+  const loc = page.locator(f.selector).first();
+  const bad = await loc.evaluate((el) => el.getAttribute("aria-invalid") === "true").catch(() => false);
+  if (!bad) return null;
+  await loc.fill("").catch(() => {});
+  await loc.click().catch(() => {});
+  await loc.pressSequentially(digits, { delay: 10 }).catch(() => {});
+  await loc.blur().catch(() => {});
+  const now = (await loc.inputValue().catch(() => "")).trim();
+  return now && now.replace(/\D/g, "").length >= 7 ? now : null;
 }
 
 const US_STATES: Record<string, string> = {
@@ -472,8 +511,8 @@ async function fillWith(page: Page, s: WidgetStrategy, f: DiscoveredField, value
 async function buttonOptions(page: Page, selector: string): Promise<string[]> {
   const button = page.locator(selector).first();
   await button.click({ timeout: 3000 }).catch(() => {});
-  const opts = page.locator('[role="listbox"]:visible [role="option"], [data-automation-id="activeListContainer"]:visible [role="option"]');
-  await until(async () => (await opts.count().catch(() => 0)) > 0, 1500);
+  const opts = page.locator(OPEN_OPTIONS);
+  await until(async () => (await opts.count().catch(() => 0)) > 0, 2000);
   const texts = (await opts.allInnerTexts().catch(() => [] as string[])).map(clean).filter((t) => t && !PLACEHOLDER_OPTION.test(t));
   await page.keyboard.press("Escape").catch(() => {});
   return [...new Set(texts)];
@@ -544,6 +583,11 @@ export async function fillFields(page: Page, ctx: DriverContext, fields: Discove
   if (texts.length) {
     const after = await runScript<(string | null)[]>(page, BATCH_SET_SCRIPT, texts.map((r) => [r.field.selector, r.value])).catch(() => texts.map(() => null));
     for (const [i, r] of texts.entries()) {
+      // A phone widget with a country code beside it empties a value set with the code in it: type the digits instead.
+      if (after[i] === r.value && classifyField(r.field) === "phone") {
+        const typed = await typePhone(page, r.field, r.value);
+        if (typed !== null) { record(r, typed, "text"); continue; }
+      }
       if (after[i] === r.value) { record(r, r.value, "text"); continue; }
       try {
         const loc = page.locator(r.field.selector).first();
@@ -588,7 +632,11 @@ export async function fillFields(page: Page, ctx: DriverContext, fields: Discove
     for (const e of errors) {
       const r = todo.find((x) => x.field.selector === e.selector);
       if (!r) continue;
-      await fillOne(page, r.field, r.value).catch(() => null);
+      // A form that refuses a formatted phone number usually takes the digits alone, without the country code.
+      const digits = r.value.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+      const retry = classifyField(r.field) === "phone" && digits !== r.value ? digits : r.value;
+      const got = await fillOne(page, r.field, retry).catch(() => null);
+      if (got) { r.value = retry; const entry = filled.find((x) => x.label === r.field.label); if (entry) entry.value = got.value; }
     }
     errors = await runScript<{ selector: string; error: string }[]>(page, VALIDATION_SCRIPT, filledSelectors).catch(() => []);
     for (const e of errors) {

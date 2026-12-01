@@ -227,7 +227,7 @@ export async function workdayFields(page: Page): Promise<DiscoveredField[]> {
   for (const f of info.extra) if (f.label && !taken.has(f.selector)) fields.push(f);
   // The dialing code beside the phone number is the phone country picker, as it is on every form.
   for (const f of fields) {
-    if (/^(country )?phone code$|^country code$/i.test(f.label) || /countryPhoneCode$/i.test(f.key ?? "")) {
+    if (/^(country )?phone( country)? code$/i.test(f.label) || /^(country|phone) code$/i.test(f.label) || /countryPhoneCode$/i.test(f.key ?? "")) {
       f.group = "phone_country";
       f.label = "Phone country code";
     }
@@ -251,15 +251,23 @@ async function onWizard(page: Page): Promise<boolean> {
   return (await page.locator('[data-automation-id="applyFlowPage"], [data-automation-id="pageFooterNextButton"]').count().catch(() => 0)) > 0;
 }
 
-const settle = async (page: Page, ms = 6000): Promise<void> => {
+/** A page Workday has finished drawing: a field of any shape, a password box, or the tenant's sign-in buttons. */
+const DRAWN = 'input:not([type=hidden]), textarea, select, [data-automation-id^="formField-"], input[type=password], [data-automation-id="SignInWithEmailButton"]';
+
+const settle = async (page: Page, ms = 10_000): Promise<void> => {
   await page.waitForLoadState("domcontentloaded", { timeout: 15_000 }).catch(() => {});
   // Workday renders its wizard after the shell loads: wait for a field, a wall or the flow page, never for network idle.
-  await Promise.race([
-    page.locator('[data-automation-id^="formField-"], input[type=password], [data-automation-id="SignInWithEmailButton"]').first()
-      .waitFor({ state: "attached", timeout: ms }).catch(() => {}),
-    page.waitForTimeout(ms),
-  ]);
+  await page.locator(DRAWN).first().waitFor({ state: "attached", timeout: ms }).catch(() => {});
 };
+
+/** False when the page drew nothing yet: Workday sometimes needs a beat after the flow page's own heading appears. */
+async function waitForFields(page: Page, ms = 10_000): Promise<void> {
+  const until = Date.now() + ms;
+  while (Date.now() < until) {
+    if ((await page.locator(DRAWN).count().catch(() => 0)) > 0) return;
+    await page.waitForTimeout(300);
+  }
+}
 
 /** What clicking "Apply" landed on: the wizard, a sign-in wall, or a page with neither. */
 type Entry = "wizard" | "wall" | "missing";
@@ -381,6 +389,11 @@ async function fillWorkday(page: Page, ctx: DriverContext): Promise<FillResult> 
     ctx.onEvent("workday_step", `Workday step ${step.index || pageNo}${step.total ? ` of ${step.total}` : ""}${step.name ? `: ${step.name}` : ""}`, { step, sections });
 
     let fields = await workdayFields(page);
+    if (!fields.length) {
+      // A page still drawing its fields is not a page without a form.
+      await waitForFields(page);
+      fields = await workdayFields(page);
+    }
     if (!fields.length) break;
     ctx.onEvent("discovered", `Found ${fields.length} fields on ${step.name || `step ${pageNo}`}`, {
       fields: fields.map((f) => ({ label: f.label, kind: f.kind, required: f.required, widget: f.widget, key: f.key })),
