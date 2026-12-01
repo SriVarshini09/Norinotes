@@ -92,6 +92,21 @@ async function botWall(page: Page, status: number | undefined): Promise<"captcha
 }
 
 /**
+ * A bot check where the form should be: Cloudflare's / Turnstile's interstitial, a challenge frame, "verify you are
+ * human", "press and hold". The text cap keeps a form that merely mentions a captcha from counting; the challenge frame
+ * and the title are checked whatever the page's length.
+ */
+async function botWallInsteadOfForm(page: Page, status: number | undefined): Promise<boolean> {
+  if (status === 401 || status === 403 || status === 429) return false;
+  const title = await page.title().catch(() => "");
+  if (BOT_CHECK_RE.test(title)) return true;
+  const challenge = page.frames().some((f) => f !== page.mainFrame() && /challenges\.cloudflare\.com|turnstile|hcaptcha\.com\/captcha|recaptcha\/(api2|enterprise)\/anchor/i.test(f.url()) && !/size=invisible/i.test(f.url()));
+  if (challenge) return true;
+  const text = await bodyText(page);
+  return text.length < 4000 && BOT_CHECK_RE.test(text);
+}
+
+/**
  * A server-rendered form (Greenhouse's Remix boards, Next.js pages) shows its fields before React has attached its
  * handlers: an upload or a menu used before then is silently ignored. Wait for the load event (fast: heavy resources are
  * blocked), then for React's own marker on a form field. Pages rendered on the client already pass.
@@ -104,6 +119,21 @@ async function waitForHydration(page: Page): Promise<void> {
     var el = document.querySelector('form input:not([type=hidden]), form textarea');
     return !el || Object.keys(el).some(function (k) { return k.indexOf('__react') === 0; });
   })()`, undefined, { timeout: 5000, polling: 100 }).catch(() => {});
+}
+
+/**
+ * A page can report loaded before its application form mounts (Ashby renders it from script a beat later). Wait, bounded,
+ * for evidence of a form: a resume upload, an email box, an Ashby question entry or a form element. Polled with a plain
+ * expression rather than page.waitForFunction, whose injected script some sites' CSP refuses.
+ */
+async function waitForFormMount(page: Page): Promise<void> {
+  const mounted = () => page.evaluate(`document.querySelectorAll('[data-field-path], input[type=file], input[type=email], form').length`)
+    .then((n) => Number(n) > 0, () => false);
+  const deadline = Date.now() + 8000;
+  while (Date.now() < deadline) {
+    if (await mounted()) return;
+    await page.waitForTimeout(200);
+  }
 }
 
 /** Decline a cookie banner when one covers the form: the privacy-preserving choice, never "accept". */
@@ -206,10 +236,26 @@ export async function fillFlow(page: Page, ctx: DriverContext, opts: FlowOptions
 
     const td = Date.now();
     fields = await discoverFields(page, preferred);
+    if (!fields.length) {
+      // A client-rendered form (Ashby) can still be mounting when the page reports loaded: give it a moment and look
+      // again before calling the form missing. The wait is for evidence of an application form (a resume upload, an
+      // email box, an Ashby question entry), not just any input — a jobs page's search box is not the form.
+      await waitForFormMount(page);
+      await waitForHydration(page);
+      fields = await discoverFields(page, preferred);
+    }
     timings.discoverMs = Date.now() - td;
     ctx.onEvent("discovered", `Found ${fields.length} fields`, { fields: fields.map((f) => ({ label: f.label, kind: f.kind, required: f.required, widget: f.widget })) });
     if (fields.length) break;
 
+    // No fields can also mean the page is a bot check that rendered in place of the form, or one whose interstitial
+    // words are wrapped in the site's own chrome. That is the person's to pass, never a failed run.
+    if (await botWallInsteadOfForm(page, status)) {
+      ctx.onEvent("captcha", "The page shows a bot check instead of the form; leaving it for the user", undefined, "warn");
+      if (!(await handOff(ctx, "captcha"))) return needsUser("captcha", CAPTCHA_REASON);
+      fields = await discoverFields(page, preferred);
+      if (fields.length) break;
+    }
     if (BLOCKED_RE.test(await bodyText(page))) {
       ctx.onEvent("needs_user", "The site turned automated access away; Norinote does not try to get around that", undefined, "warn");
       return needsUser("blocked", BLOCKED_REASON);

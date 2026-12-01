@@ -8,6 +8,8 @@ import type { ApplicantProfile } from "./types.js";
 /** Everything the driver needs, read from the database at the moment the browser step starts. */
 export type ApplyInputs = {
   applyUrl: string;
+  /** The job's stored ATS ("ashby", "greenhouse", …): how a posting kept on the company's own site finds its driver. */
+  atsType?: string;
   jobTitle: string;
   companyName: string;
   profile: ApplicantProfile;
@@ -79,7 +81,7 @@ export class MissingInputError extends Error {}
 
 export async function loadApplyInputs(db: Db, applicationId: string): Promise<ApplyInputs> {
   const [row] = await db.select({
-    app: applications, applyUrl: jobs.applyUrl, title: jobs.title, companyName: companies.name, companyId: companies.id,
+    app: applications, applyUrl: jobs.applyUrl, atsType: jobs.atsType, title: jobs.title, companyName: companies.name, companyId: companies.id,
   }).from(applications)
     .innerJoin(jobs, eq(jobs.id, applications.jobId))
     .innerJoin(companies, eq(companies.id, jobs.companyId))
@@ -108,6 +110,7 @@ export async function loadApplyInputs(db: Db, applicationId: string): Promise<Ap
     ...(fingerprint ? { fingerprint } : {}),
     ...(Object.keys(strategyHints).length ? { strategyHints } : {}),
     applyUrl: row.applyUrl,
+    ...(row.atsType ? { atsType: row.atsType } : {}),
     jobTitle: row.title,
     companyName: row.companyName,
     profile: profileFromRows(user, profile ?? null),

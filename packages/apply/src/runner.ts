@@ -2,7 +2,7 @@ import type { ApplicationStatus } from "@norinote/shared";
 import { and, applications, asc, desc, eq, inArray, lt, runEvents, sql } from "@norinote/db";
 import type { Db } from "@norinote/db";
 import type { Payload } from "@norinote/queue";
-import { defaultUnknownFormHandler, detectDriver, DRIVERS } from "./drivers/index.js";
+import { defaultUnknownFormHandler, driverForPosting, DRIVERS } from "./drivers/index.js";
 import { FINISH_ACCOUNT_REASON, FINISH_CAPTCHA_REASON, submitAllowed } from "./flow.js";
 import { loadApplyInputs, type ApplyInputs } from "./inputs.js";
 import { PoolRunError, type BrowserPool, type PoolArtifacts } from "./pool.js";
@@ -310,7 +310,9 @@ async function applyStepInner(db: Db, row: ApplicationRow, deps: ApplyDeps, sess
   }
 
   const drivers = deps.drivers ?? DRIVERS;
-  const driver = detectDriver(inputs.applyUrl, drivers);
+  // A posting kept on the company's own careers site has no ATS in its address: the job's stored ATS picks the driver,
+  // which follows the page's Apply step (an Ashby job on a company page, as a Greenhouse one is followed today).
+  const driver = driverForPosting(inputs.applyUrl, inputs.atsType, drivers);
   const unknownForm = deps.unknownForm ?? defaultUnknownFormHandler;
   // Real submission only when ALLOW_REAL_SUBMIT is exactly "true" (checked again by the driver before the click).
   const dryRun = process.env.ALLOW_REAL_SUBMIT !== "true";

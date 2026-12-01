@@ -153,6 +153,17 @@ export async function revealIframe(page: Page, frame: Frame): Promise<void> {
   await onTop();
 }
 
+/**
+ * An Ashby posting kept on the company's own careers site: the address is not Jobs.Ashby's, so nothing in the URL says
+ * which driver fills it. The job's stored ATS picks the Ashby driver, which follows the page's Apply step (the way a
+ * Greenhouse posting on a company page is followed) and fills the Ashby form where it lands. `addJobByUrl` stores such a
+ * job as `unknown`, so this is only reached for a job whose ATS is known to be Ashby.
+ */
+export function ashbyOffSite(url: string): boolean {
+  const u = parseHttpUrl(url);
+  return !!u && !/^jobs\.ashbyhq\.com$/i.test(u.hostname);
+}
+
 /** What the current page is, without leaving it. */
 export async function classifyPage(page: Page, response: Response | null, opts: Pick<FollowOptions, "detect">): Promise<Omit<CareerSite, "hops">> {
   const url = page.url();

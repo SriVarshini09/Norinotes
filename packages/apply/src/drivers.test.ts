@@ -86,6 +86,15 @@ describe("field classification and labels", () => {
     expect(c("Where are you currently located?")).toBe("location");
   });
 
+  it("never takes a value from a question that only mentions it", () => {
+    // Seen on live Ashby forms: "excellent" matched a phone rule, and a hear-about question's example list matched LinkedIn.
+    expect(classifyField({ label: "Describe a community you consider a top 1% one. What makes it excellent?", kind: "textarea" })).toBe("custom");
+    expect(c("How did you hear about Hex? (eg LinkedIn, Friend, Product Hunt, etc.)")).toBe("custom");
+    expect(c("Where did you first hear about us?")).toBe("custom");
+    expect(c("Cell phone")).toBe("phone");
+    expect(c("Mobile number")).toBe("phone");
+  });
+
   it("cleans decorated labels", () => {
     expect(cleanLabel("Full name✱")).toBe("Full name");
     expect(cleanLabel("Email address *")).toBe("Email address");

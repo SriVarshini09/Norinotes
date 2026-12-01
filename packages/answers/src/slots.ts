@@ -62,6 +62,8 @@ const KEY_SLOTS: Record<string, Slot> = {
   // Ashby
   _systemfield_name: "full_name", _systemfield_email: "email", _systemfield_phone: "phone", _systemfield_resume: "resume",
   _systemfield_location: "location", _systemfield_linkedin: "linkedin", _systemfield_github: "github", _systemfield_website: "website",
+  _systemfield_eeoc_gender: "eeo_gender", _systemfield_eeoc_race: "eeo_race", _systemfield_eeoc_veteran_status: "eeo_veteran",
+  _systemfield_recording_consent: "consent",
   smsconsent: "sms_consent", whatsappconsent: "sms_consent", communicationconsent: "sms_consent",
 };
 
@@ -131,6 +133,13 @@ const LABEL_RULES: [RegExp, Slot, ((f: SlotField) => boolean)?][] = [
 /** Deterministic slot for a field, or "custom" when nothing identifies it. */
 export function classifySlot(f: SlotField): Slot {
   const keys = [f.key, f.name, f.id].filter((k): k is string => !!k).map((k) => k.toLowerCase());
+  // Ashby's name entry is keyed `_systemfield_name` whether it holds the whole name or only the first or last of it: the
+  // label says which, so "First name" never gets "Ada Lovelace" and "Last name" never gets the whole name.
+  if (keys.includes("_systemfield_name")) {
+    const l = lc(f.label).replace(/\*/g, "").trim();
+    if (/^(first|given) name\b|^forename\b/.test(l)) return "first_name";
+    if (/^(last|family) name\b|^surname\b/.test(l)) return "last_name";
+  }
   for (const k of keys) {
     const s = KEY_SLOTS[k];
     if (s) return s;

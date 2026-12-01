@@ -82,6 +82,17 @@ export const DISCOVER_SCRIPT = String.raw`function (preferred) {
     pool.sort(function (a, b) { return countFields(b) - countFields(a); });
     root = pool[0] || document.body;
   }
+  // Ashby renders its voluntary self-identification questions beside the form (its own survey section), so the form
+  // root does not hold every question on the page. Widen the root to cover those entries too; they are questions, and
+  // leaving them out means the person answers them after the click, or never sees them.
+  (function () {
+    var outside = Array.prototype.slice.call(document.querySelectorAll('[data-field-path]'))
+      .filter(function (e) { return !root.contains(e) && e.querySelector(FIELD_SEL) && visible(e); });
+    if (!outside.length) return;
+    var wide = root;
+    for (var i = 0; i < outside.length; i++) while (wide && !wide.contains(outside[i]) && wide.parentElement) wide = wide.parentElement;
+    if (wide && wide !== document.body && root.contains(wide) === false && wide.querySelectorAll(FIELD_SEL).length < 200) root = wide;
+  })();
   document.querySelectorAll('[data-norinote-form]').forEach(function (e) { e.removeAttribute('data-norinote-form'); });
   root.setAttribute('data-norinote-form', '1');
 
@@ -162,6 +173,16 @@ export const DISCOVER_SCRIPT = String.raw`function (preferred) {
   function isHoneypot(el) {
     var s = [el.id, el.getAttribute('name'), typeof el.className === 'string' ? el.className : ''].join(' ');
     return /honeypot|hp_field|do[-_]?not[-_]?fill/i.test(s);
+  }
+  // A date picker takes a date, not a sentence: Ashby's field is a text input that opens a calendar, and offers no
+  // choices of its own, so it would otherwise be filled with whatever the profile says ("Two weeks after an offer").
+  function isDateInput(el) {
+    var ty = (el.getAttribute('type') || '').toLowerCase();
+    if (ty === 'date' || ty === 'month') return true;
+    var cls = typeof el.className === 'string' ? el.className : '';
+    if (/ashby-application-form-input-date|react-datepicker/i.test(cls)) return true;
+    var ph = clean(el.getAttribute('placeholder') || '');
+    return /^(pick a date|pick date|select a date|mm\/?dd\/?yyyy|dd\/?mm\/?yyyy|mm\/yyyy|yyyy-mm-dd)$/i.test(ph);
   }
   function isPhoneInput(e) {
     if ((e.getAttribute('type') || '').toLowerCase() === 'tel') return true;
@@ -308,6 +329,7 @@ export const DISCOVER_SCRIPT = String.raw`function (preferred) {
     if (combo) { f.combobox = true; f.widget = 'combobox'; }
     else if (kind === 'select') { f.widget = 'native-select'; if (el.multiple) f.multiple = true; }
     else if (kind === 'file') f.widget = 'file';
+    else if (isDateInput(el)) f.widget = 'date';
     else f.widget = 'text';
     var where = [rawLabel, el.getAttribute('name') || '', el.id || '', (entryOf(el) && entryOf(el).getAttribute('data-field-path')) || ''].join(' ');
     var autocompleting = combo || !!el.getAttribute('aria-autocomplete') || /location/i.test(el.getAttribute('name') || '');

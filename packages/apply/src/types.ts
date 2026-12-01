@@ -126,6 +126,12 @@ export interface Driver {
   fill(page: Page, ctx: DriverContext): Promise<FillResult>;
   /** Click submit (only when allowed), handle the verification code step, read the confirmation. */
   submit(page: Page, ctx: DriverContext): Promise<SubmitResult>;
+  /**
+   * Set when this driver fills postings kept on the company's own site: given an apply URL with no job system in it, it
+   * walks the page's Apply step to the form. Only such a driver may be chosen from a job's stored ATS when its address
+   * says nothing (an Ashby posting on a company careers page).
+   */
+  followsCompanySite?: (url: string) => boolean | Promise<boolean>;
 }
 
 export type DriverName = "greenhouse" | "lever" | "ashby" | "workday" | "smartrecruiters" | "workable" | "icims";

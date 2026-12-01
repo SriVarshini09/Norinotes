@@ -66,6 +66,25 @@ export function pickOption(texts: string[], value: string): number {
   return -1;
 }
 
+/**
+ * A date from an answer, or null when the answer is not one. "Two weeks after an offer" is a sentence about a start, not
+ * a date, so a date picker asked for one goes to the person rather than taking the sentence the site will reject.
+ */
+export function parseDateValue(value: string): Date | null {
+  const v = value.trim();
+  const iso = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(v);
+  if (iso) return new Date(Date.UTC(Number(iso[1]), Number(iso[2]) - 1, iso[3] ? Number(iso[3]) : 1));
+  const us = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v);
+  if (us) return new Date(Date.UTC(Number(us[3]), Number(us[1]) - 1, Number(us[2])));
+  const parsed = Date.parse(v);
+  return Number.isNaN(parsed) ? null : new Date(parsed);
+}
+
+const dateText = (d: Date, iso: boolean): string => {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return iso ? `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}` : `${pad(d.getUTCMonth() + 1)}/${pad(d.getUTCDate())}/${d.getUTCFullYear()}`;
+};
+
 /** Lookup of a prepared value: `field:<key|name|id>`, then question id, then the label text. */
 function valueLookup(answers: Record<string, string>): (f: DiscoveredField) => string | undefined {
   const map = new Map<string, string>();
@@ -115,6 +134,9 @@ function resolve(ctx: DriverContext, fields: DiscoveredField[]): { todo: Resolve
     if (value === undefined) { value = eeoValue(cls, ctx.profile, field.options); source = "eeo"; }
     // An EEO menu whose options are only known once it opens: its own decline option, picked on the page.
     if (value === undefined && field.required && EEO_CLASSES.has(cls) && !(field.options?.length)) { value = DECLINE_MARK; source = "eeo"; }
+    // A date picker takes a date. An answer that is not one (a notice period, "two weeks after an offer") is the
+    // person's to give: typing the sentence into the calendar fails at submit.
+    if (field.widget === "date" && value !== undefined && !parseDateValue(value)) value = undefined;
     if (value === undefined || value === "") {
       if (field.required) pending.push(pendingFromField(field));
       else skipped.push(field);
@@ -453,9 +475,11 @@ async function location(page: Page, f: DiscoveredField, value: string): Promise<
     await until(async () => { const n = await suggestions.count(); const settled = n > 0 && n === last; last = n; count = n; return settled; }, 6000, 250);
     if (count === 0) { lastError = `no suggestions for "${query}"`; continue; }
     const texts = (await suggestions.allInnerTexts()).map(clean);
+    // Only a suggestion that matches the value is a choice: the first one in the list is whatever the town is (once
+    // "San Francisco" became "Francisco Morazán, Honduras"). No match means the typed text stands, or the field fails.
     let i = pickLocation(texts, value);
     if (i < 0) i = pickOption(texts, value);
-    if (i < 0) i = 0;
+    if (i < 0) { lastError = `no suggestion matching "${value}" among ${texts.length}`; continue; }
     const picked = texts[i]!;
     await suggestions.nth(i).click({ timeout: 3000 }).catch(() => {});
     if (await isReactSelect(input)) {
@@ -468,15 +492,31 @@ async function location(page: Page, f: DiscoveredField, value: string): Promise<
     if (clean(now)) return clean(now).slice(0, 120);
   }
   if (!(await isReactSelect(input))) {
-    // A text box with optional suggestions (Ashby): the typed location stands on its own.
+    // A text box with optional suggestions (Ashby): the typed location stands on its own. Never arrow-down into the
+    // first suggestion — that is how a city becomes whatever the list happens to start with.
     await input.fill("").catch(() => {});
     await input.pressSequentially(clean(value).slice(0, 40), { delay: 15 }).catch(() => {});
-    if (await input.getAttribute("aria-autocomplete").catch(() => null)) { await input.press("ArrowDown").catch(() => {}); await input.press("Enter").catch(() => {}); }
     const now = (await input.inputValue().catch(() => "")) || (await chosenText(page, f.selector)) || (await blockText(page, f.selector));
     if (clean(now)) return clean(now).slice(0, 120);
   }
   await input.press("Escape").catch(() => {});
   throw new Error(`the location was not accepted (${lastError})`);
+}
+
+/** A date picker: type the date in the field's own format, then read it back. */
+async function dateField(page: Page, f: DiscoveredField, value: string): Promise<string> {
+  const parsed = parseDateValue(value);
+  if (!parsed) throw new Error(`"${value}" is not a date`);
+  const input = page.locator(f.selector).first();
+  const iso = (await input.getAttribute("type").catch(() => "")) === "date";
+  const text = dateText(parsed, iso);
+  await input.click({ timeout: 4000 }).catch(() => input.focus());
+  await input.fill("").catch(() => {});
+  await input.pressSequentially(text, { delay: 25 });
+  await input.press("Escape").catch(() => {});
+  const now = (await input.inputValue().catch(() => "")).trim();
+  if (!now || !/\d{4}/.test(now)) throw new Error("the date did not read back");
+  return now;
 }
 
 async function strategyFor(page: Page, f: DiscoveredField): Promise<WidgetStrategy> {
@@ -496,6 +536,7 @@ async function fillWith(page: Page, s: WidgetStrategy, f: DiscoveredField, value
     case "combobox": case "phone-country": return combobox(page, f, value);
     case "radio-label": case "checkbox-label": case "checkbox": return choiceGroup(page, f, value);
     case "yesno": return yesNoButtons(page, f, value);
+    case "date": return dateField(page, f, value);
     case "button-select": return buttonSelect(page, f, value);
     case "prompt": return promptPick(page, f, value);
     case "location": return location(page, f, value);
@@ -519,7 +560,7 @@ async function buttonOptions(page: Page, selector: string): Promise<string[]> {
 }
 
 const FALLBACK: Partial<Record<WidgetStrategy, WidgetStrategy>> = {
-  location: "text", combobox: "native-select", "native-select": "combobox", "phone-country": "native-select", prompt: "text",
+  location: "text", date: "text", combobox: "native-select", "native-select": "combobox", "phone-country": "native-select", prompt: "text",
 };
 
 /** Strategy, then one heal with the alternative when the first fails. */

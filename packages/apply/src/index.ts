@@ -13,13 +13,13 @@ export type { ApplyDeps, FinishDeps, StaleRun, StepResult, WaitingFor } from "./
 export { LiveInput, LIVE_KEYS, applyLiveInput, createMemoryInputBus, createPgInputBus, liveInputBusFor, sharedMemoryInputBus, type LiveInputBus, type LiveInputHandler } from "./control.js";
 export { createBrowserPool, PoolRunError } from "./pool.js";
 export type { BrowserPool, BrowserPoolOptions, PoolArtifacts, PoolRunOptions, PoolRunResult, PoolStats, RunHandle } from "./pool.js";
-export { DRIVERS, detectDriver, defaultUnknownFormHandler, UNSUPPORTED_FORM_REASON, greenhouseDriver, leverDriver, ashbyDriver, greenhouseFormUrl, leverFormUrl, ashbyFormUrl } from "./drivers/index.js";
+export { DRIVERS, detectDriver, driverForPosting, defaultUnknownFormHandler, UNSUPPORTED_FORM_REASON, greenhouseDriver, leverDriver, ashbyDriver, greenhouseFormUrl, leverFormUrl, ashbyFormUrl } from "./drivers/index.js";
 export { submitAllowed } from "./flow.js";
 export { buildReceipt, formatReceipt, groupFields, sectionFor, RECEIPT_SECTIONS } from "./receipt.js";
 export type { ApplicationReceipt, DraftedAnswer, ReceiptField, ReceiptSection, ReceiptSectionName } from "./receipt.js";
 export { loadApplyInputs, profileFromRows, MissingInputError } from "./inputs.js";
 export type { ApplyInputs } from "./inputs.js";
-export { questionId, classifyField, cleanLabel, phoneCountryValue } from "./form.js";
+export { questionId, classifyField, cleanLabel, foreignWorkCountry, phoneCountryValue } from "./form.js";
 export { workdayDriver, workdaySite, workdayApplyUrl, readWorkdayStep, workdayFields, smartRecruitersDriver, workableDriver, icimsDriver, WORKDAY_REASON, WORKDAY_SIGN_IN_REASON, NOT_YET_REASON } from "./drivers/index.js";
 export { fillFields, pickOption } from "./fill.js";
 export type { FillOutcome, FillTimings } from "./fill.js";

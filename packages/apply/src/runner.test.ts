@@ -336,6 +336,28 @@ describe("approveAndSubmit", () => {
 });
 
 describe("applying", () => {
+  it("uses the job's stored ATS for a posting kept on the company's own careers site", async () => {
+    const { driver, calls } = fakeDriver({ detect: (u) => /ashbyhq\.com/.test(u) });
+    const ashby: Driver = { ...driver, name: "ashby", followsCompanySite: () => true };
+    const { app } = await prepared(deps({ driver: ashby }));
+    const d = deps({ driver: ashby, loadInputs: async () => inputs({ applyUrl: "https://acme.test/careers/engineer-1", atsType: "ashby" }) });
+    await approveAndSubmit(t.db, app.id);
+    expect(await runApplication(t.db, app.id, d)).toMatchObject({ status: "prepared", advanced: true });
+    expect(calls.fill).toHaveLength(1);
+    expect(calls.fill[0]!.applyUrl).toBe("https://acme.test/careers/engineer-1");
+  });
+
+  it("does not hand a company page to a driver that cannot walk it, even when the job says Ashby", async () => {
+    const { driver, calls } = fakeDriver({ detect: (u) => /ashbyhq\.com/.test(u) });
+    const ashby: Driver = { ...driver, name: "ashby" };
+    const { app } = await prepared(deps({ driver: ashby }));
+    const d = deps({ driver: ashby, loadInputs: async () => inputs({ applyUrl: "https://acme.test/careers/engineer-1", atsType: "ashby" }) });
+    await approveAndSubmit(t.db, app.id);
+    // No driver recognises the address and the job's ATS driver cannot walk a company page: the unknown-form handler parks it.
+    expect((await runApplication(t.db, app.id, d)).status).not.toBe("failed");
+    expect(calls.fill).toHaveLength(0);
+  });
+
   it("dry run (ALLOW_REAL_SUBMIT unset): fills, never submits, records a dry-run receipt and returns to prepared", async () => {
     const { driver, calls } = fakeDriver();
     const { app, d } = await prepared(deps({ driver }));

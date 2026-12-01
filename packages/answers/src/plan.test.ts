@@ -30,6 +30,10 @@ describe("classifySlot: deterministic, from name, id, autocomplete and label", (
     expect(classifySlot(f("org", "Current company"))).toBe("current_company");
     expect(classifySlot(f("eeo[veteran]", "Veteran status", "select", ["I am a veteran", "Decline to self-identify"]))).toBe("eeo_veteran");
     expect(classifySlot(f("_systemfield_name", "Legal Name"))).toBe("full_name");
+    // Ashby keys every name box alike: the label says whether it is the whole name or one part of it.
+    expect(classifySlot(f("_systemfield_name", "First name"))).toBe("first_name");
+    expect(classifySlot(f("_systemfield_name", "Last name"))).toBe("last_name");
+    expect(classifySlot(f("0d9b-uuid", "Last name"))).toBe("last_name");
     expect(classifySlot(f("x1", "Your answer", "text", [], true, { autocomplete: "family-name" }))).toBe("last_name");
     expect(classifySlot(f("gdpr_demographic_data_consent_given", "By checking this box ...", "checkbox"))).toBe("consent");
   });

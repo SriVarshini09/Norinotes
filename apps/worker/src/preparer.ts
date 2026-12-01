@@ -47,8 +47,8 @@ export function createPreparer(db: Db, deps: PreparerDeps = {}): Preparer {
 
       // A job whose form Nori never fills is parked first: tailoring it would spend the model budget on an application
       // nobody sends.
-      const [job] = await db.select({ applyUrl: jobs.applyUrl }).from(jobs).innerJoin(companies, eq(companies.id, jobs.companyId)).where(eq(jobs.id, app.jobId)).limit(1);
-      const applyYourself = job ? applyYourselfReason(job.applyUrl) : null;
+      const [job] = await db.select({ applyUrl: jobs.applyUrl, atsType: jobs.atsType }).from(jobs).innerJoin(companies, eq(companies.id, jobs.companyId)).where(eq(jobs.id, app.jobId)).limit(1);
+      const applyYourself = job ? applyYourselfReason(job.applyUrl, job.atsType) : null;
       if (applyYourself) {
         await logEvent(db, applicationId, "prepare_parked", applyYourself, { level: "warn" });
         return { outcome: "needs_user", reason: applyYourself };

@@ -34,8 +34,18 @@ export async function onCareerSite(url: string): Promise<boolean> {
   return !!m && (await greenhouseFormIsOffsite(m[1]!, m[2]!)) === true;
 }
 
-/** The Greenhouse driver, extended to follow a posting to the company's careers site and on to the real form. */
-export function withCareerSites(hosted: Driver, others: readonly Driver[]): Driver {
+export type CareerSiteOptions = {
+  /**
+   * Whether this posting lives on the company's own careers site. Default: the Greenhouse rule (a link with ?gh_jid=, or
+   * a hosted page that redirects away). Ashby passes `ashbyOffSite`: the driver was chosen from the job's stored ATS, so
+   * any address that is not Ashby's own is a company page to walk from.
+   */
+  follow?: (url: string) => Promise<boolean> | boolean;
+};
+
+/** A driver, extended to follow a posting to the company's careers site and on to the real form. */
+export function withCareerSites(hosted: Driver, others: readonly Driver[], opts: CareerSiteOptions = {}): Driver {
+  const follow = opts.follow ?? onCareerSite;
   const delegated = new WeakMap<Page, { driver: Driver; ctx: DriverContext } | "embedded">();
   const all = [hosted, ...others];
   const detect = (url: string) => all.find((d) => d.detect(url))?.name ?? null;
@@ -43,9 +53,10 @@ export function withCareerSites(hosted: Driver, others: readonly Driver[]): Driv
     name: hosted.name,
     detect: hosted.detect,
     formUrl: hosted.formUrl,
+    ...(opts.follow ? { followsCompanySite: opts.follow } : {}),
     async fill(page, ctx) {
       delegated.delete(page);
-      if (!(await onCareerSite(ctx.applyUrl))) return hosted.fill(page, ctx);
+      if (!(await follow(ctx.applyUrl))) return hosted.fill(page, ctx);
       const started = Date.now();
       let site = await followToForm(page, ctx.applyUrl, { detect, onEvent: ctx.onEvent });
       // In a Finish session the person passes a bot check in the live view; then the walk starts again, once.

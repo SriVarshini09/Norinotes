@@ -23,7 +23,7 @@ export type DiscoveredField = FormField & {
   autocomplete?: string;
   placeholder?: string;
   /** How the filler should set it (see WidgetStrategy in recipes.ts). */
-  widget?: "text" | "native-select" | "combobox" | "radio-label" | "checkbox-label" | "checkbox" | "yesno" | "file" | "location" | "phone-country"
+  widget?: "text" | "native-select" | "combobox" | "radio-label" | "checkbox-label" | "checkbox" | "yesno" | "file" | "location" | "phone-country" | "date"
     | "button-select" | "prompt";
   multiple?: boolean;
 };
@@ -74,6 +74,9 @@ export function classifyField(field: Pick<FormField, "label" | "kind">): FieldCl
   const has = (re: RegExp) => re.test(l);
   if (has(/cover letter/)) return "cover_letter";
   if (has(/\bresume\b|\bcv\b|résumé|curriculum vitae/)) return "resume";
+  // A long answer is never a contact box: a story or motivation question that happens to mention a phone, a link or a
+  // city ("describe a community you consider excellent") takes the person's words, not a profile value.
+  if (field.kind === "textarea") return "custom";
   // A follow-up ("If yes, what type of sponsorship?"), an agreement or acknowledgement ("By providing your phone number
   // you agree…", "I understand that next steps will be sent via email") and a question asked the other way round ("authorized
   // to work without sponsorship?") are not the profile field their words mention: the plan answers them or the person does.
@@ -87,6 +90,9 @@ export function classifyField(field: Pick<FormField, "label" | "kind">): FieldCl
   if (has(/disabilit/)) return "disability";
   if (has(/\bgender\b|\bsex\b/) && !has(/pronoun/)) return "gender";
   if (has(/\brace\b|ethnic/)) return "race";
+  // "How did you hear about us (eg LinkedIn, a friend)?" names a source in its example list: the profile's link is not
+  // the answer. The plan answers it from the person's own answers, or it goes to them.
+  if (has(/(how|where) did you (first )?(hear|find|learn|discover|come across)|hear about (us|this|the|our)|referral source|source of (this )?application/)) return "custom";
   if (has(/linkedin/)) return "linkedin";
   if (has(/github/)) return "github";
   if (has(/twitter|\bx\.com\b|\bx (handle|profile)\b|gitlab|mastodon|bluesky|dribbble|behance|stack ?overflow|facebook|instagram|tiktok/)) return "social";
@@ -94,7 +100,9 @@ export function classifyField(field: Pick<FormField, "label" | "kind">): FieldCl
   if (has(/first name|given name|forename/)) return "first_name";
   if (has(/last name|surname|family name/)) return "last_name";
   if (has(/full name|legal name/) || /^(your )?name$/.test(l)) return "full_name";
-  if (has(/phone|mobile|telephone|cell/)) return "phone";
+  // Whole words: "cell" inside "excellent" is not a phone number, and a long answer that mentions "mobile" is not the
+  // phone field.
+  if (has(/\b(phone|telephone|cell|cellular|cellphone|mobile)\b/)) return "phone";
   if (has(/website|portfolio|personal (site|url|page)|^url$|blog/)) return "website";
   if (/^country\b/.test(l) || has(/country of residence|which country/)) return "country";
   // Where the person lives, never the job's location or an office ("Which location are you applying for?"), and never a

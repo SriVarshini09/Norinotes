@@ -7,7 +7,7 @@
 import { fieldAnswerKey, planForm, type FormPlan, type Slot } from "@norinote/answers";
 import { applications, companies, eq, jobs, type Db } from "@norinote/db";
 import type { PendingQuestion } from "@norinote/shared";
-import { detectDriver } from "./drivers/index.js";
+import { detectDriver, driverForPosting } from "./drivers/index.js";
 import { NOT_YET_REASON } from "./drivers/stubs.js";
 import { discoverFields, PREFERRED_FORM_SELECTORS } from "./form.js";
 import type { BrowserPool } from "./pool.js";
@@ -72,8 +72,10 @@ export async function loadFormSchema(applyUrl: string, deps: PrepareFormDeps): P
  * not tailored for a job Nori will only ever hand to the person. Workday is filled now: its form cannot be read ahead of
  * the click, but the driver fills the tenant's wizard after the person signs in.
  */
-export function applyYourselfReason(applyUrl: string): string | null {
-  const driver = detectDriver(applyUrl);
+export function applyYourselfReason(applyUrl: string, atsType?: string | null): string | null {
+  // A job whose stored ATS Nori fills is fillable even when its address is the company's own page: the driver follows
+  // that page to the form (an Ashby posting on a company careers site, an embedded Ashby form).
+  const driver = driverForPosting(applyUrl, atsType);
   if (driver && ["smartrecruiters", "workable", "icims"].includes(driver.name)) {
     return NOT_YET_REASON(driver.name === "icims" ? "iCIMS" : driver.name === "smartrecruiters" ? "SmartRecruiters" : "Workable");
   }
@@ -86,10 +88,10 @@ export async function prepareForm(db: Db, applicationId: string, deps: PrepareFo
   const timings: Record<string, number> = {};
   const row = await loadApplication(db, applicationId);
   if (!row) return { outcome: "failed", reason: "application not found", pending: [], timings };
-  const [job] = await db.select({ applyUrl: jobs.applyUrl, company: companies.name }).from(jobs).innerJoin(companies, eq(companies.id, jobs.companyId)).where(eq(jobs.id, row.jobId)).limit(1);
+  const [job] = await db.select({ applyUrl: jobs.applyUrl, atsType: jobs.atsType, company: companies.name }).from(jobs).innerJoin(companies, eq(companies.id, jobs.companyId)).where(eq(jobs.id, row.jobId)).limit(1);
   if (!job) return { outcome: "failed", reason: "job not found", pending: [], timings };
 
-  const unsupported = applyYourselfReason(job.applyUrl);
+  const unsupported = applyYourselfReason(job.applyUrl, job.atsType);
   if (unsupported) return { outcome: "needs_user", reason: unsupported, pending: [], timings };
 
   // A Greenhouse job whose hosted page sends people to the company's own site: which form is there (Lever, Ashby, an

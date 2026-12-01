@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import type { Page } from "playwright";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { followToForm, isGreenhouseEmbed } from "./careers.js";
+import { ashbyOffSite, followToForm, isGreenhouseEmbed } from "./careers.js";
 import { EMBEDDED_GREENHOUSE_FLAG, POSTING_GONE_REASON, withCareerSites } from "./drivers/career-site.js";
 import { createBrowserPool, type BrowserPool, type Driver, type DriverContext, type DriverName, type FillResult } from "./index.js";
 import { OFFSITE_FORM_REASON } from "./schema.js";
@@ -106,6 +106,36 @@ describe.skipIf(!run)("following a posting to the company's careers site", () =>
     expect(await follow("/private/job")).toMatchObject({ kind: "robots", hops: 0 });
     expect(server.hits).not.toContain("GET /private/job");
   }, TIMEOUT);
+
+  describe("the Ashby driver on a careers site", () => {
+    const calls: { name: string; url: string; step: "fill" | "submit" }[] = [];
+    const fake = (name: DriverName, matches: (url: string) => boolean): Driver => ({
+      name, detect: matches, formUrl: () => null,
+      fill: async (_p, ctx) => { calls.push({ name, url: ctx.applyUrl, step: "fill" }); return { status: "filled", formUrl: ctx.applyUrl, fields: [], files: [], pending: [], durationMs: 0 } satisfies FillResult; },
+      submit: async (_p, ctx) => { calls.push({ name, url: ctx.applyUrl, step: "submit" }); return { status: "failed", submitClicked: false, durationMs: 0 }; },
+    });
+    // The Ashby driver is chosen from the job's stored ATS, so its own detect (Ashby's address) does not match the posting.
+    const driver = withCareerSites(fake("ashby", (u) => /jobs\.ashbyhq\.com/.test(u)), [fake("lever", (u) => /\/lever\//.test(u))], { follow: ashbyOffSite });
+    const ctxFor = (p: string): DriverContext => ({
+      applicationId: "app-1", applyUrl: `${server.origin}${p}`, resumePdfPath: resumePath, answers: {}, dryRun: true, onEvent: () => {},
+      recordSubmitClick: async () => { throw new Error("never submits"); },
+      profile: { fullName: "Ada Lovelace", firstName: "Ada", lastName: "Lovelace", email: "ada@example.com", workAuth: {} },
+    });
+
+    it("follows the company page's Apply step to the form and fills it there", async () => {
+      calls.length = 0;
+      const fill = await withPage((p) => driver.fill(p, ctxFor("/jobs/to-lever")));
+      expect(fill.status).toBe("filled");
+      expect(calls).toEqual([{ name: "lever", url: `${server.origin}/lever/acme/1`, step: "fill" }]);
+    }, TIMEOUT);
+
+    it("does not walk from Ashby's own address", async () => {
+      calls.length = 0;
+      const ctx = { ...ctxFor("/jobs/to-lever"), applyUrl: "https://jobs.ashbyhq.com/acme/1f2e" };
+      await withPage((p) => driver.fill(p, ctx));
+      expect(calls).toEqual([{ name: "ashby", url: "https://jobs.ashbyhq.com/acme/1f2e", step: "fill" }]);
+    }, TIMEOUT);
+  });
 
   describe("the Greenhouse driver on a careers site", () => {
     const calls: { name: string; url: string; step: "fill" | "submit" }[] = [];

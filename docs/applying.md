@@ -120,7 +120,9 @@ copy later.
   open the form if it hides behind "Apply".
 - **Company careers sites** (careers.ts, drivers/career-site.ts): a Greenhouse posting whose link is the company's own
   page (`?gh_jid=`) or whose hosted page redirects there is followed from the posting through redirects and the page's
-  Apply link or button (up to 3 hops, robots.txt checked for every page opened). What it reaches decides the driver:
+  Apply link or button (up to 3 hops, robots.txt checked for every page opened). An Ashby posting kept on a company's own
+  site is followed the same way: nothing in such an address says which system fills it, so the job's stored ATS picks the
+  driver (`ApplyInputs.atsType`, `ashbyOffSite`) and the walk starts from the company page. What it reaches decides the driver:
   Lever, Ashby or a Greenhouse page are filled by their drivers (submit goes to the same driver); Workday and the other
   stubs park as usual; a bot check (Cloudflare "Performing security verification") is a captcha for the person; Access
   Denied or a 403 is blocked; a gone posting fails. A Greenhouse form embedded in an iframe on the company page is
@@ -148,9 +150,14 @@ copy later.
   - uploads with `setInputFiles`, verified by the filename chip (or the chip that replaces the input);
   - location autocompletes: type, let suggestions settle, pick the best, read back;
   - the phone country picker from the profile phone's dialing code.
+  - date pickers (Ashby's "Pick date..." box, `input[type=date]`): the answer is typed as MM/DD/YYYY and read back. An
+    answer that is not a date — a notice period, "two weeks after an offer" — becomes the person's question instead of a
+    sentence the calendar rejects at submit. A location suggestion is taken only when it matches the answer ("San
+    Francisco" is never "Francisco Morazán"), otherwise the typed text stands.
   Then a re-read of text values, a validation scan (`aria-invalid`, error text) with one fix, follow-up fields an answer
   revealed (Greenhouse's Race after Hispanic/Latino), and a multi-page loop (Next, new fields, cap of 5 pages).
-- **Stops** (needs_user, nothing guessed): an emailed-code prompt, a site that turns automation away, required questions
+- **Stops** (needs_user, nothing guessed): an emailed-code prompt, a site that turns automation away, a bot check that
+  renders in place of the form (its interstitial text wrapped in the site's own chrome counts too), required questions
   without an answer or that could not be set. A visible captcha challenge (the invisible reCAPTCHA Enterprise badge of
   Greenhouse and Ashby and Lever's invisible hCaptcha are not challenges) or a password or account wall, with every
   question answered, parks as `ready_to_finish` ("one step left"): the person solves it or signs in themselves in Nori's
@@ -212,3 +219,34 @@ replays three tenants' wizards locally: six steps with an address block and disc
 different required fields, and seven steps with two question pages and a Self Identify page. Results of run 1 (18 fresh US
 postings): docs/eval/workday-run1.md. Spend for all of it is capped at $0.30 by
 `scripts/eval/results/apply-spend-ledger.json`.
+
+Per-system readiness on live postings, dry run only: `npx tsx scripts/eval/lever-targets.mts` then
+`scripts/eval/lever-live.mts` for Lever, and `npx tsx scripts/eval/ashby-targets.mts 36 out.json [--shuffle]` then
+`scripts/eval/ashby-live.mts --targets out.json [--json results.json] [--html dir]` for Ashby. Both prepare and fill for
+real against fresh postings and stop before submit; Ashby's targets come from the public posting API
+(`api.ashbyhq.com/posting-api/job-board`, never `jobs.ashbyhq.com/api/`) and its form is read from the page. Per form
+they count required fields found and filled, the required fields asked of the person (correctly routed: factual, legal,
+consent and custom questions are never drafted), wrong fills, and question entries on the page that no discovered field
+covers. Results: docs/eval/ashby-run1.md.
+
+## Known limits (Ashby, measured 1 Dec 2026)
+
+36 fresh public Ashby postings, dry run, no model key. What the driver does not do, and why (measured where the run shows
+it, and otherwise by what the driver is built to do):
+
+- **A required upload that is not the resume** goes to the person. Nori holds one file, the tailored resume; putting it
+  into a "portfolio" or "screenshot" slot would send the wrong document.
+- **Long answers are not drafted without a model key.** The rule-based fallback never writes prose, and a required long
+  answer becomes a pending question. With a key, only story and motivation questions are drafted (the three-part format
+  above); factual ones still go to the person.
+- **A start date the profile states as a sentence** ("two weeks after an offer") cannot be typed into Ashby's date
+  picker, which takes a date: the question goes to the person rather than a value the site rejects at submit.
+- **"How did you hear about us"** is never answered from the profile's links. It is the person's own account of a
+  channel, so it goes to them unless the answer bank already holds an answer they gave.
+- **A choice question that only mentions the person's city** ("comfortable commuting to this job's location?") is the
+  person's to answer: the profile's city is not an answer to a yes/no question about it.
+- **Bot checks are never solved.** A check that stays up (Cloudflare "Performing security verification", Turnstile, a
+  "verify you are human" interstitial) parks as `needs_user` captcha and the person passes it in Nori's live view, or
+  with Finish. A site that refuses the browser outright (403, Access Denied) parks as `blocked`. Neither is a failed run.
+- **The model-drafted answers, the answer bank and the recipe cache cost nothing here**: this measurement ran with
+  `AI_DAILY_TOKEN_BUDGET=0`, so it shows the worst case for long questions, not the daily one.
