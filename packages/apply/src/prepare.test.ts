@@ -175,10 +175,13 @@ describe("recipes and prepareForm (database)", () => {
     expect(await drafted()).toEqual([]);
   });
 
-  it("parks Workday at prepare time with the reason, without touching the browser", async () => {
+  it("prepares a Workday application without reading its form: the wizard is behind the tenant's sign-in", async () => {
     const s = await seed("wd", "https://acme.wd1.myworkdayjobs.com/External/job/NYC/Engineer_R1");
     const r = await prepareForm(t.db, s.appId, {});
-    expect(r).toMatchObject({ outcome: "needs_user", pending: [] });
-    expect(r.reason).toMatch(/account/);
+    // No schema, no browser read and no questions: the driver fills the wizard's pages after the person signs in.
+    expect(r).toMatchObject({ outcome: "prepared", pending: [] });
+    expect(r.schema).toBeUndefined();
+    const events = await t.db.select().from(runEvents).where(eq(runEvents.applicationId, s.appId));
+    expect(events.find((e) => e.step === "prepare_form")?.message).toMatch(/read at the click/i);
   });
 });

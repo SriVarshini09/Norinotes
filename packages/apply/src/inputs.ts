@@ -49,6 +49,13 @@ export function profileFromRows(user: { email: string }, profile: {
   const fullName = full ?? [first, last].filter(Boolean).join(" ");
   const location = str(profile?.location, contact.location, contact.city);
   const country = str(contact.country) ?? (location && COUNTRY_TAIL.test(location) ? "US" : undefined);
+  // The parts of the address some forms ask for one box at a time (Workday's address section).
+  const address = {
+    line1: str(contact.address1, contact.addressLine1, contact.street, contact.address),
+    city: str(contact.city) ?? location?.split(",")[0]?.trim(),
+    state: str(contact.state, contact.stateProvince, contact.region),
+    zip: str(contact.zip, contact.postalCode, contact.postcode),
+  };
 
   const us = parseWorkAuthMap(profile?.workAuth).US;
   return {
@@ -59,6 +66,7 @@ export function profileFromRows(user: { email: string }, profile: {
     website: str(contact.website, contact.portfolio, contact.site),
     github: str(contact.github),
     location, country,
+    ...(Object.values(address).some(Boolean) ? { address } : {}),
     workAuth: {
       authorizedUS: us?.authorized ?? undefined,
       needsSponsorship: us?.needsSponsorship ?? undefined,

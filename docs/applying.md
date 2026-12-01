@@ -27,9 +27,9 @@ logged as an `apply_decision` run event. Otherwise it stays prepared for the per
 "Your call" with the decision's reason; a hard no gets no alert. `scripts/measure-fast-path.mts` times first_seen_at to the
 shortlist and to prepared.
 
-A job Nori never fills is settled before any of that: `applyYourselfReason` reads the apply URL (Workday, SmartRecruiters,
-Workable, iCIMS, a form with no driver) and the preparer parks the application with the plain reason, so no resume is
-tailored and no model call is made for a job the person sends themselves. Their resume for it is made only if they ask
+A job Nori never fills is settled before any of that: `applyYourselfReason` reads the apply URL (SmartRecruiters, Workable,
+iCIMS, a form with no driver) and the preparer parks the application with the plain reason, so no resume is tailored and no
+model call is made for a job the person sends themselves. Their resume for it is made only if they ask
 (`POST /api/applications/:id/resume`, queue `prepare.resume`, `tailorForApplication`), which is also how they get a fresh
 copy later.
 
@@ -115,8 +115,9 @@ copy later.
   polite `NorinoteJobAgent/1.0 (+https://norinote.xyz)`. No stealth plugins, no fingerprint tricks. A Playwright trace
   (DOM snapshots) is recorded per run.
 - **Open**: straight to the form URL (`job-boards.greenhouse.io/{token}/jobs/{id}` for both Greenhouse hosts, never
-  `/embed/`; Lever `/apply`; Ashby `/application`), wait for the first field (never network idle), then for React
-  hydration on server-rendered boards (Greenhouse), decline a cookie banner, open the form if it hides behind "Apply".
+  `/embed/`; Lever `/apply`; Ashby `/application`; Workday the posting's own `/apply/applyManually`), wait for the first
+  field (never network idle), then for React hydration on server-rendered boards (Greenhouse), decline a cookie banner,
+  open the form if it hides behind "Apply".
 - **Company careers sites** (careers.ts, drivers/career-site.ts): a Greenhouse posting whose link is the company's own
   page (`?gh_jid=`) or whose hosted page redirects there is followed from the posting through redirects and the page's
   Apply link or button (up to 3 hops, robots.txt checked for every page opened). What it reaches decides the driver:
@@ -126,6 +127,18 @@ copy later.
   filled and sent in place, inside that page (Prem, 2026-11-26; `APPLY_EMBEDDED_GREENHOUSE=false` turns it off). The
   submit click is stored first, as everywhere. `/embed/` addresses are never opened. Other job systems, forms of the company's own and
   pages without a form are left to the person (the future AI filler plugs in at `AiBrowserFallback`).
+- **Workday** (drivers/workday.ts): a tenant's wizard is a sequence of pages (Create Account/Sign In, My Information, My
+  Experience, Application Questions, Voluntary Disclosures, Review), and every tenant lays them out its own way, so there
+  is no per-tenant field map. The driver opens the posting's `/apply/applyManually` (falling back to the posting's Apply
+  button and "Apply Manually"), and for each page reads the fields with the generic discovery (labels, required marks,
+  options) plus the two widget shapes Workday renders that no other driver has: a dropdown is a button that opens a
+  listbox (`button-select`), and a search prompt is an input that picks an item (`prompt`). Each field keeps Workday's own
+  stable id (`data-fkit-id`), so an answer saved on one page matches the same question on the next, and the current
+  step's name (from the progress bar) is logged as `workday_step`. It fills the page, follows fields an answer revealed
+  (the address after the country), reads back, and presses Save and Continue until Review, where it stops for the submit.
+  The wizard's first page is the tenant's sign-in: Norinote never types a password and never creates an account, so it
+  parks as one step left with kind `account` (docs/state-machines.md). A tenant whose flow shows no form at all parks as
+  `needs_user` with the clear message to apply there (`WORKDAY_REASON`), so nothing regresses for it.
 - **Fill** (fill.ts), in this order: files first (Lever and Ashby re-parse the resume and autofill over typed text),
   every text field in one round trip (native setter + input/change/blur), then choices one at a time:
   - react-select comboboxes: click, type a filter, wait for the visible `role=listbox`, click the option by its text,
@@ -141,12 +154,15 @@ copy later.
   without an answer or that could not be set. A visible captcha challenge (the invisible reCAPTCHA Enterprise badge of
   Greenhouse and Ashby and Lever's invisible hCaptcha are not challenges) or a password or account wall, with every
   question answered, parks as `ready_to_finish` ("one step left"): the person solves it or signs in themselves in Nori's
-  live view and Nori finishes. Nori never solves captchas, never creates accounts and never stores passwords.
+  live view and Nori finishes. Workday's own sign-in step counts as an account wall, whether it shows a password box or
+  only the tenant's Google, LinkedIn and email sign-in buttons. Nori never solves captchas, never creates accounts and never stores passwords.
 - **Questions raised at the click**: after the run, the worker answers them only from the person's own data (`planForm`
   with `ownDataOnly`: their answers, profile slots, and bank answers they typed or saved; no model call and no model draft
   from the bank). Nobody reviews these before they are sent, so when every required one is answered the run starts again;
   otherwise the application stays `needs_user` until the person answers.
 - **Finish** (`finishApplications`, queue `apply.finish`): the person presses Finish on applications with one step left.
+  For Workday that is the wizard's sign-in page: once they are past it the driver opens the application again in their
+  session (the tenant's draft resumes at My Information) and fills the rest.
   One fresh browser context (`personal`: every resource loads so a captcha can show its pictures; no trace, no failure
   screenshot) takes up to 5 in turn. The driver fills the form again; at the wall `DriverContext.handoff` hands the page to
   the person: their clicks and keys arrive through the live input bus (Postgres LISTEN/NOTIFY between API and worker,

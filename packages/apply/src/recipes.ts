@@ -7,7 +7,12 @@ import type { Slot } from "@norinote/answers";
 import { eq, formRecipes, sql, type Db } from "@norinote/db";
 
 /** How a field is filled. Role- and text-based, never a generated element id. */
-export type WidgetStrategy = "text" | "native-select" | "combobox" | "radio-label" | "checkbox-label" | "checkbox" | "yesno" | "file" | "location" | "phone-country";
+export type WidgetStrategy =
+  | "text" | "native-select" | "combobox" | "radio-label" | "checkbox-label" | "checkbox" | "yesno" | "file" | "location" | "phone-country"
+  /** A button that opens the listbox of its options (Workday's dropdowns). */
+  | "button-select"
+  /** A search box that picks an item from a list (Workday's source, school and skills prompts). */
+  | "prompt";
 
 export type RecipeField = {
   /** Normalised label: the question this entry is about. */

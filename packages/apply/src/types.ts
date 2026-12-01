@@ -17,6 +17,8 @@ export type ApplicantProfile = {
   location?: string;
   /** ISO country of residence when known, e.g. "US". */
   country?: string;
+  /** The parts of the home address some forms (Workday) ask for one field at a time. */
+  address?: { line1?: string; city?: string; state?: string; zip?: string };
   workAuth: { authorizedUS?: boolean; needsSponsorship?: boolean };
   /** Equal opportunity defaults: gender, race, veteran, disability. Each value may be "decline". */
   eeo?: Record<string, string>;
@@ -115,6 +117,11 @@ export interface Driver {
   detect(url: string): boolean;
   /** The application form's own address when it can be derived from the posting URL, else null. */
   formUrl(url: string): string | null;
+  /**
+   * Whether the form can be read before the click (default true). False for a site whose form sits behind a sign-in, such
+   * as Workday: there is nothing to read ahead of time, so the plan is filled page by page at the click.
+   */
+  readonly readable?: boolean;
   /** Navigate to the form, fill it in one pass, upload the resume, collect unknown required questions as pending. */
   fill(page: Page, ctx: DriverContext): Promise<FillResult>;
   /** Click submit (only when allowed), handle the verification code step, read the confirmation. */

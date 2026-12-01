@@ -9,7 +9,7 @@ import { runScript, DISCOVER_SCRIPT, FIND_SUBMIT_SCRIPT, CAPTCHA_SCRIPT } from "
 
 export type FieldClass =
   | "first_name" | "last_name" | "full_name" | "email" | "phone" | "linkedin" | "website" | "github" | "social"
-  | "location" | "country" | "resume" | "cover_letter" | "work_auth" | "sponsorship"
+  | "location" | "country" | "address" | "city" | "state" | "zip" | "resume" | "cover_letter" | "work_auth" | "sponsorship"
   | "gender" | "race" | "hispanic" | "veteran" | "disability" | "custom";
 
 /** Discovery output: a FormField plus hints the filler uses (extra props survive as plain JSON). */
@@ -23,7 +23,8 @@ export type DiscoveredField = FormField & {
   autocomplete?: string;
   placeholder?: string;
   /** How the filler should set it (see WidgetStrategy in recipes.ts). */
-  widget?: "text" | "native-select" | "combobox" | "radio-label" | "checkbox-label" | "checkbox" | "yesno" | "file" | "location" | "phone-country";
+  widget?: "text" | "native-select" | "combobox" | "radio-label" | "checkbox-label" | "checkbox" | "yesno" | "file" | "location" | "phone-country"
+    | "button-select" | "prompt";
   multiple?: boolean;
 };
 
@@ -96,9 +97,17 @@ export function classifyField(field: Pick<FormField, "label" | "kind">): FieldCl
   if (has(/phone|mobile|telephone|cell/)) return "phone";
   if (has(/website|portfolio|personal (site|url|page)|^url$|blog/)) return "website";
   if (/^country\b/.test(l) || has(/country of residence|which country/)) return "country";
-  // Where the person lives, never a street address, the job's location or an office ("Which location are you applying
-  // for?"), and never a word that only contains "location" or "city" ("allocation", "ethnicity").
-  if (has(/street|\bzip\b|postal|apply|applying|interested in|work location|office|relocat/)) return "custom";
+  // Where the person lives, never the job's location or an office ("Which location are you applying for?"), and never a
+  // word that only contains "location" or "city" ("allocation", "ethnicity").
+  if (has(/apply|applying|interested in|work location|office|relocat/)) return "custom";
+  // A conditional or future address ("if an offer is extended") is a question about the offer, not this person's address.
+  if (has(/\bif\b|upon (an )?offer|when an offer/)) return "custom";
+  if (has(/address (line )?2|apartment|\bapt\b|\bsuite\b|unit number/)) return "custom";
+  if (has(/address (line )?(1|one)|^address\b|street address|mailing address|^street\b/)) return "address";
+  if (has(/\b(zip|postal)( code)?\b|postcode/)) return "zip";
+  if (has(/^(state|province)\b|state ?\/ ?(province|territory)|^region$/)) return "state";
+  // A bare "City" is the address part; "What is your city of residence?" is the location autocomplete.
+  if (has(/^(city|town|town or city|city or town)\b/)) return "city";
   if (has(/\blocation\b|\bcity\b|where are you (currently )?(based|located)|current address/)) return "location";
   return "custom";
 }
@@ -193,6 +202,10 @@ export function profileValue(cls: FieldClass, profile: ApplicantProfile, resumeP
     case "github": return profile.github;
     case "location": return profile.location;
     case "country": return countryName(profile.country);
+    case "address": return profile.address?.line1;
+    case "city": return profile.address?.city;
+    case "state": return profile.address?.state;
+    case "zip": return profile.address?.zip;
     case "resume": return resumePdfPath;
     case "work_auth": return yesNo(profile.workAuth.authorizedUS);
     case "sponsorship": return yesNo(profile.workAuth.needsSponsorship);

@@ -43,6 +43,8 @@ const CHECK_ON = /^(y|yes|true|1|on|checked|acknowledged?|i acknowledge|agreed?|
 const MULTI_SPLIT = /\s*;\s*/;
 const DECLINE_MARK = "@decline";
 const EEO_CLASSES = new Set(["gender", "race", "hispanic", "veteran", "disability"]);
+/** Address parts, which some forms ask in a menu rather than a text box. */
+const ADDRESS_CLASSES = new Set(["address", "city", "state", "zip", "country"]);
 
 const polarity = (s: string): "yes" | "no" | undefined => (NO.test(s.trim()) ? "no" : YES.test(s.trim()) ? "yes" : undefined);
 
@@ -81,7 +83,7 @@ function valueLookup(answers: Record<string, string>): (f: DiscoveredField) => s
 type Resolved = { field: DiscoveredField; value: string; source: string; cls: string };
 
 const TEXT_KINDS = new Set<DiscoveredField["kind"]>(["text", "email", "tel", "textarea"]);
-const TEXT_VALUED = new Set<string>(["first_name", "last_name", "full_name", "email", "phone", "linkedin", "website", "github", "location"]);
+const TEXT_VALUED = new Set<string>(["first_name", "last_name", "full_name", "email", "phone", "linkedin", "website", "github", "location", "address", "city", "state", "zip"]);
 
 /** Decide every field's value before touching the page. */
 function resolve(ctx: DriverContext, fields: DiscoveredField[]): { todo: Resolved[]; pending: PendingQuestion[]; skipped: DiscoveredField[] } {
@@ -104,8 +106,9 @@ function resolve(ctx: DriverContext, fields: DiscoveredField[]): { todo: Resolve
     if (value === undefined) {
       const foreign = (cls === "work_auth" || cls === "sponsorship") && foreignWorkCountry(field.label);
       // A name, contact, link or place only goes in a box that takes text (or a place autocomplete), never a checkbox or a
-      // menu of other answers.
-      const fits = !TEXT_VALUED.has(cls) || TEXT_KINDS.has(field.kind) || field.widget === "location";
+      // menu of other answers. An address part can be any picker: forms ask the state or the country in a menu.
+      const fits = !TEXT_VALUED.has(cls) || TEXT_KINDS.has(field.kind) || field.widget === "location"
+        || (ADDRESS_CLASSES.has(cls) && field.kind !== "file" && field.widget !== "checkbox" && field.widget !== "radio-label");
       value = foreign || !fits ? undefined : profileValue(cls, ctx.profile, ctx.resumePdfPath);
       source = "profile";
     }
@@ -290,6 +293,67 @@ async function yesNoButtons(page: Page, f: DiscoveredField, value: string): Prom
   return yes ? "Yes" : "No";
 }
 
+/**
+ * A dropdown drawn as a button that opens the listbox it controls (Workday): click, read the options, click the one the
+ * answer names, and read the button back.
+ */
+const PLACEHOLDER_OPTION = /^(select one|select\.{0,3}|choose\b.*|--+)$/i;
+
+async function buttonSelect(page: Page, f: DiscoveredField, value: string): Promise<string> {
+  const button = page.locator(f.selector).first();
+  const wanted = value === DECLINE_MARK ? [DECLINE_MARK] : value.split(MULTI_SPLIT).filter(Boolean);
+  const chosen: string[] = [];
+  for (const want of wanted) {
+    let done = false;
+    let lastError = "";
+    for (let attempt = 0; attempt < 2 && !done; attempt++) {
+      await button.click({ timeout: 4000 }).catch(() => {});
+      const opts = page.locator('[role="listbox"]:visible [role="option"], [data-automation-id="activeListContainer"]:visible [role="option"]');
+      await until(async () => (await opts.count().catch(() => 0)) > 0, 2500);
+      const texts = (await opts.allInnerTexts().catch(() => [] as string[])).map(clean).filter((t) => t && !PLACEHOLDER_OPTION.test(t));
+      if (!texts.length) { lastError = "the list did not open"; await page.keyboard.press("Escape").catch(() => {}); continue; }
+      let i = want === DECLINE_MARK ? texts.findIndex((t) => DECLINE_RE.test(t)) : pickOption(texts, want);
+      if (i < 0 && attempt === 1) i = texts.findIndex((t) => norm(t).includes(norm(want).slice(0, 24)));
+      if (i < 0) { lastError = `no option matching "${want}" among ${texts.length}`; await page.keyboard.press("Escape").catch(() => {}); continue; }
+      const picked = texts[i]!;
+      await opts.nth(i).click({ timeout: 3000 }).catch(() => {});
+      if (await until(async () => norm(await button.innerText().catch(() => "")).includes(norm(picked).slice(0, 24)), 2000)) { chosen.push(picked); done = true; }
+      else lastError = `"${picked}" did not read back`;
+    }
+    if (!done) throw new Error(lastError || `could not pick "${want}"`);
+  }
+  return chosen.join(", ");
+}
+
+/** A search prompt (Workday's "How did you hear about us?", a school, skills): type, then pick the item. */
+async function promptPick(page: Page, f: DiscoveredField, value: string): Promise<string> {
+  if (value === DECLINE_MARK) throw new Error("no decline option to pick");
+  const input = page.locator(f.selector).first();
+  const options = page.locator('[data-automation-id="activeListContainer"]:visible [role="option"], [role="listbox"]:visible [role="option"], [data-automation-id="promptOption"]:visible');
+  const chosen: string[] = [];
+  for (const want of value.split(MULTI_SPLIT).filter(Boolean)) {
+    let done = false;
+    let lastError = "";
+    for (let attempt = 0; attempt < 2 && !done; attempt++) {
+      await input.click({ timeout: 4000 }).catch(() => input.focus());
+      await input.fill("").catch(() => {});
+      await input.pressSequentially(clean(attempt === 0 ? want : want).slice(0, 40), { delay: 20 }).catch(() => {});
+      await until(async () => (await options.count().catch(() => 0)) > 0, 4000);
+      const texts = (await options.allInnerTexts().catch(() => [] as string[])).map(clean).filter(Boolean);
+      if (!texts.length) { lastError = `no suggestions for "${want}"`; continue; }
+      let i = pickOption(texts, want);
+      if (i < 0) i = texts.findIndex((t) => norm(t).includes(norm(want).slice(0, 24)));
+      if (i < 0) { lastError = `no suggestion matching "${want}"`; continue; }
+      const picked = texts[i]!;
+      await options.nth(i).click({ timeout: 3000 }).catch(() => {});
+      if (await until(async () => norm(await blockText(page, f.selector)).includes(norm(picked).slice(0, 24)) || (await input.inputValue().catch(() => "")) !== "", 2000)) { chosen.push(picked); done = true; }
+      else lastError = `"${picked}" did not read back`;
+    }
+    if (!done) throw new Error(lastError || `could not pick "${want}"`);
+  }
+  return chosen.join(", ");
+}
+
 const US_STATES: Record<string, string> = {
   AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware",
   DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa",
@@ -393,6 +457,8 @@ async function fillWith(page: Page, s: WidgetStrategy, f: DiscoveredField, value
     case "combobox": case "phone-country": return combobox(page, f, value);
     case "radio-label": case "checkbox-label": case "checkbox": return choiceGroup(page, f, value);
     case "yesno": return yesNoButtons(page, f, value);
+    case "button-select": return buttonSelect(page, f, value);
+    case "prompt": return promptPick(page, f, value);
     case "location": return location(page, f, value);
     case "text": {
       const loc = page.locator(f.selector).first();
@@ -402,7 +468,20 @@ async function fillWith(page: Page, s: WidgetStrategy, f: DiscoveredField, value
   }
 }
 
-const FALLBACK: Partial<Record<WidgetStrategy, WidgetStrategy>> = { location: "text", combobox: "native-select", "native-select": "combobox", "phone-country": "native-select" };
+/** The options of a button-opened listbox, read without choosing one. */
+async function buttonOptions(page: Page, selector: string): Promise<string[]> {
+  const button = page.locator(selector).first();
+  await button.click({ timeout: 3000 }).catch(() => {});
+  const opts = page.locator('[role="listbox"]:visible [role="option"], [data-automation-id="activeListContainer"]:visible [role="option"]');
+  await until(async () => (await opts.count().catch(() => 0)) > 0, 1500);
+  const texts = (await opts.allInnerTexts().catch(() => [] as string[])).map(clean).filter((t) => t && !PLACEHOLDER_OPTION.test(t));
+  await page.keyboard.press("Escape").catch(() => {});
+  return [...new Set(texts)];
+}
+
+const FALLBACK: Partial<Record<WidgetStrategy, WidgetStrategy>> = {
+  location: "text", combobox: "native-select", "native-select": "combobox", "phone-country": "native-select", prompt: "text",
+};
 
 /** Strategy, then one heal with the alternative when the first fails. */
 async function fillOne(page: Page, f: DiscoveredField, value: string, hint?: WidgetStrategy): Promise<{ value: string; strategy: WidgetStrategy; healed: boolean }> {
@@ -524,6 +603,7 @@ export async function fillFields(page: Page, ctx: DriverContext, fields: Discove
   for (const p of pending) {
     const f = fields.find((x) => pendingFromField(x).id === p.id);
     if (f?.combobox && !p.options.length && f.widget !== "location") p.options = await comboboxOptionTexts(page, f.selector).catch(() => []);
+    if (f?.widget === "button-select" && !p.options.length) p.options = await buttonOptions(page, f.selector).catch(() => []);
   }
   timings.validateMs = Date.now() - t;
   return { filled, pending, files, strategies, unresolved, healed, timings };

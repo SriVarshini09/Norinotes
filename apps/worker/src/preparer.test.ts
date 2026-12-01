@@ -35,7 +35,7 @@ describe("createPreparer", () => {
   });
 
   it("parks a job Nori will not fill before tailoring anything, and says why", async () => {
-    const id = await seedApp(null, "https://acme.wd1.myworkdayjobs.com/en-US/careers/job/123");
+    const id = await seedApp(null, "https://acme.workable.com/j/ABC123");
     const calls: string[] = [];
     const preparer = createPreparer(t.db, {
       tailor: (async () => { calls.push("tailor"); return {} as never; }) as never,
@@ -44,7 +44,7 @@ describe("createPreparer", () => {
     });
     const res = await preparer.prepare(id);
     expect(res.outcome).toBe("needs_user");
-    expect(res.outcome === "needs_user" ? res.reason : "").toMatch(/Workday|account/i);
+    expect(res.outcome === "needs_user" ? res.reason : "").toMatch(/Workable|not supported/i);
     // No model spend, no form read, and the person can still ask for the resume on its own.
     expect(calls).toEqual([]);
     const [row] = await t.db.select().from(applications).where(eq(applications.id, id));

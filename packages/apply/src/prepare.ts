@@ -8,7 +8,7 @@ import { fieldAnswerKey, planForm, type FormPlan, type Slot } from "@norinote/an
 import { applications, companies, eq, jobs, type Db } from "@norinote/db";
 import type { PendingQuestion } from "@norinote/shared";
 import { detectDriver } from "./drivers/index.js";
-import { WORKDAY_REASON, NOT_YET_REASON } from "./drivers/stubs.js";
+import { NOT_YET_REASON } from "./drivers/stubs.js";
 import { discoverFields, PREFERRED_FORM_SELECTORS } from "./form.js";
 import type { BrowserPool } from "./pool.js";
 import type { DraftedAnswer } from "./receipt.js";
@@ -58,6 +58,8 @@ export async function loadFormSchema(applyUrl: string, deps: PrepareFormDeps): P
     if (api && api.fields.length) return api;
   }
   if (!deps.pool || !driver) return null;
+  // A form behind a sign-in (Workday) cannot be read before the click: its pages are filled as they appear.
+  if (driver.readable === false) return null;
   const formUrl = driver.formUrl(applyUrl) ?? applyUrl;
   const fields = await readFormFromPage(deps.pool, formUrl, parsed?.ats ?? "form");
   if (!fields.length) return null;
@@ -65,14 +67,13 @@ export async function loadFormSchema(applyUrl: string, deps: PrepareFormDeps): P
 }
 
 /**
- * Why Nori will not fill this form at all, decided from the apply URL alone: Workday (it needs an account per employer,
- * which Norinote never creates), a job system it does not send through yet, or a form with no driver. Null when the form
- * is one Nori fills. `createPreparer` asks before it tailors, so a resume is not tailored for a job Nori will only ever
- * hand to the person.
+ * Why Nori will not fill this form at all, decided from the apply URL alone: a job system it does not send through yet,
+ * or a form with no driver. Null when the form is one Nori fills. `createPreparer` asks before it tailors, so a resume is
+ * not tailored for a job Nori will only ever hand to the person. Workday is filled now: its form cannot be read ahead of
+ * the click, but the driver fills the tenant's wizard after the person signs in.
  */
 export function applyYourselfReason(applyUrl: string): string | null {
   const driver = detectDriver(applyUrl);
-  if (driver?.name === "workday") return WORKDAY_REASON;
   if (driver && ["smartrecruiters", "workable", "icims"].includes(driver.name)) {
     return NOT_YET_REASON(driver.name === "icims" ? "iCIMS" : driver.name === "smartrecruiters" ? "SmartRecruiters" : "Workable");
   }
