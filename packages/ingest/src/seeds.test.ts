@@ -68,8 +68,9 @@ describe("parseSeedRow per system", () => {
     expect(row("smartrecruiters", "Hooli", "hooli", "https://jobs.smartrecruiters.com/Hooli")?.token).toBe("Hooli");
   });
 
-  it("downloads seed CSVs only for live job systems", () => {
+  it("downloads seed CSVs only for live job systems; careers-site is live but has none (each row would be one company's own site)", () => {
     expect([...SEED_CSV_SYSTEMS].sort()).toEqual(["ashby", "greenhouse", "lever", "rippling", "workable", "workday"]);
+    expect(SEED_CSV_SYSTEMS).not.toContain("careers-site");
   });
 
   it("subdomain systems read the tenant from the host", () => {

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Careers | Initech Example</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "name": "Initech Example" },
+      {
+        "@type": "JobPosting",
+        "title": "Staff Engineer",
+        "url": "https://careers.initech.example/jobs/staff-engineer",
+        "description": "<p>Lead the platform team.</p>",
+        "hiringOrganization": { "@type": "Organization", "name": "Initech Example" },
+        "jobLocation": { "@type": "Place", "address": { "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US" } },
+        "datePosted": "2026-11-29"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/careers">Open roles</a>
+    <a href="https://boards.greenhouse.io/initech/jobs/9001">An ATS board we must never fetch</a>
+  </nav>
+  <main>
+    <h1>Open roles</h1>
+    <ul>
+      <li><a href="/jobs/backend-engineer">Backend Engineer</a></li>
+      <li><a href="/jobs/284/platform-engineer">Platform Engineer</a></li>
+      <li><a href="/jobs/qa-engineer?utm_source=newsletter">QA Engineer</a></li>
+      <li><a href="/positions/data-analyst">Data Analyst</a></li>
+      <li><a href="https://jobs.othertable.example/jobs/not-our-job">Someone else's job</a></li>
+      <li><a href="https://www.linkedin.com/jobs/view/123456">A link we must never fetch</a></li>
+      <li><a href="/blog/engineering-culture">Not a job page</a></li>
+      <li><a href="https://careers.initech.example/jobs/qa-engineer">Same QA job again (deduped)</a></li>
+      <li><a href="/jobs/staff-engineer">Staff Engineer (already embedded on this page)</a></li>
+    </ul>
+    <p class="pagination">
+      <a href="?page=2">Next page</a>
+    </p>
+  </main>
+</body>
+</html>

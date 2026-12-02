@@ -3,6 +3,7 @@ import type { Connector } from "../types.js";
 import { ashby } from "./ashby.js";
 import { bamboohr } from "./bamboohr.js";
 import { breezy } from "./breezy.js";
+import { careersSite } from "./careers-site.js";
 import { greenhouse } from "./greenhouse.js";
 import { icims } from "./icims.js";
 import { lever } from "./lever.js";
@@ -16,12 +17,13 @@ import { teamtailor } from "./teamtailor.js";
 import { workable } from "./workable.js";
 import { workday } from "./workday.js";
 
-export { ashby, bamboohr, breezy, greenhouse, icims, lever, oracle, personio, pinpoint, recruitee, rippling, smartrecruiters, teamtailor, workable, workday };
+export { ashby, bamboohr, breezy, careersSite, greenhouse, icims, lever, oracle, personio, pinpoint, recruitee, rippling, smartrecruiters, teamtailor, workable, workday };
 
 /** Every job system, including parked ones and placeholders (`ready: false`). */
 export const CONNECTORS: Record<AtsType, Connector> = {
   greenhouse, lever, ashby, smartrecruiters, workday, oracle,
   workable, recruitee, teamtailor, personio, bamboohr, breezy, rippling, pinpoint, icims,
+  "careers-site": careersSite,
 };
 
 /** The live job systems (derived from `ready`). Boards of other systems are never polled, seeded or added from a link. */

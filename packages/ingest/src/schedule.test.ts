@@ -26,6 +26,17 @@ describe("pollIntervalMs", () => {
     expect(pollIntervalMs({ atsType: "workday", newJobs7d: 100000, demand: 100, matching7d: 50 })).toBe(6 * HOUR);
     expect(pollIntervalMs({ atsType: "workable", newJobs7d: 0, demand: 1, matching7d: 50 })).toBe(3 * HOUR);
     expect(pollIntervalMs({ atsType: "workable", newJobs7d: 100000 })).toBe(3 * HOUR);
+    // A careers site is a whole listing crawl with a detail page per job: 6 h whatever the demand.
+    expect(pollIntervalMs({ atsType: "careers-site", newJobs7d: 100000, demand: 100, matching7d: 50 })).toBe(6 * HOUR);
+  });
+});
+
+describe("hostKey", () => {
+  it("groups careers sites by the site's own host, and every other system by its feed host", () => {
+    expect(hostKey("careers-site", "https://careers.initech.example/jobs")).toBe("careers.initech.example");
+    expect(hostKey("careers-site", "https://www.acmeo.example/careers")).toBe("www.acmeo.example");
+    expect(hostKey("careers-site", "greenhouse")).toBe("greenhouse"); // unusable token: the system's own group
+    expect(hostKey("greenhouse", "acme")).toBe("boards-api.greenhouse.io");
   });
 });
 

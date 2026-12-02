@@ -1,4 +1,5 @@
 import type { AtsType } from "@norinote/shared";
+import { safeUrl } from "./util.js";
 
 /** Feed host per job system for systems that read from one shared API host. */
 const FEED_HOSTS: Partial<Record<AtsType, string>> = {
@@ -31,6 +32,11 @@ export function hostKey(atsType: AtsType, token?: string | null): string {
   if (atsType === "oracle" && token) {
     const [host, region] = token.split("|");
     if (host && region) return `${host.toLowerCase()}.fa.${region.toLowerCase()}.oraclecloud.com`;
+  }
+  // A careers site is one company's own host: each site is its own politeness group (the token is the site's URL).
+  if (atsType === "careers-site" && token) {
+    const host = safeUrl(token)?.hostname.toLowerCase();
+    if (host) return host;
   }
   return FEED_HOSTS[atsType] ?? atsType;
 }

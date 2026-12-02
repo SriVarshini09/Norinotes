@@ -48,6 +48,9 @@ export {
 export type { NextPollInput } from "./schedule.js";
 export { seedCompanies, nextBoards, maxPollsPerHost, DEFAULT_POLLS_PER_HOST } from "./companies.js";
 export type { DueBoard, NextBoardsOptions, SeedResult } from "./companies.js";
+export { careersSiteDomainTaken, ensureCareersSiteCompany } from "./careers-registry.js";
+export type { CareersSiteCompany, EnsureCareersSiteInput } from "./careers-registry.js";
+export { normaliseCareersToken } from "./connectors/careers-site.js";
 
 export {
   parseCsv, parseSeedCsv, parseOpenAtsFeed, parseSeedRow, importSeeds, SEED_SOURCES, SEED_LICENCES, SEED_CSV_SYSTEMS,

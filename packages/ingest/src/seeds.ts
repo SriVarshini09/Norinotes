@@ -38,8 +38,12 @@ export type SeedCompany = {
   discoveredVia: SeedSource;
 };
 
-/** The job systems read from kalil0321/ats-scrapers' `{system}.csv` (the file name is the system name): the live ones, never a parked one. */
-export const SEED_CSV_SYSTEMS: readonly AtsType[] = ATS_TYPES.filter(isSupportedAts);
+/**
+ * The job systems read from kalil0321/ats-scrapers' `{system}.csv` (the file name is the system name): the live ones,
+ * never a parked one. `careers-site` is live but excluded explicitly: it has no seed CSV — every row is one company's
+ * own careers site, and its tokens come from discovery or a person, not from a per-system list.
+ */
+export const SEED_CSV_SYSTEMS: readonly AtsType[] = ATS_TYPES.filter((t) => t !== "careers-site" && isSupportedAts(t));
 
 // ---------------------------------------------------------------------------------------------------------------------
 // CSV
@@ -153,6 +157,8 @@ function tokenFor(atsType: AtsType, slug: string, link: string): string | null {
     case "breezy": return subdomain(link, /^([a-z0-9-]+)\.breezy\.hr$/) ?? cleanSlug(slug);
     case "pinpoint": return subdomain(link, /^([a-z0-9-]+)\.pinpointhq\.com$/) ?? cleanSlug(slug);
     case "icims": return subdomain(link, /^careers-([a-z0-9-]+)\.icims\.com$/);
+    // No seed CSV lists careers sites; a site's token is its own careers URL (see careers-registry.ts).
+    case "careers-site": return null;
   }
 }
 

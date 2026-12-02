@@ -4,6 +4,7 @@ import { z } from "zod";
 export const ATS_TYPES = [
   "greenhouse", "lever", "ashby", "smartrecruiters", "workday", "oracle",
   "workable", "recruitee", "teamtailor", "personio", "bamboohr", "breezy", "rippling", "pinpoint", "icims",
+  "careers-site",
 ] as const;
 export const AtsType = z.enum(ATS_TYPES);
 export type AtsType = z.infer<typeof AtsType>;

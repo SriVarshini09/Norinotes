@@ -15,7 +15,8 @@ there is no per-user web search.
 
 ## Live and parked job systems
 
-- Live (`SUPPORTED_ATS_TYPES`): Greenhouse, Lever, Ashby, Workday, Workable, Rippling. A connector test pins this set.
+- Live (`SUPPORTED_ATS_TYPES`): Greenhouse, Lever, Ashby, Workday, Workable, Rippling, plus careers-site (companies'
+  own careers pages, below). A connector test pins this set.
 - Parked (`ready: false`, code kept): SmartRecruiters, iCIMS, Oracle Cloud, Recruitee, Teamtailor, Personio, BambooHR,
   Breezy, Pinpoint. A parked system's boards are never polled (`nextBoards`), seeded (`importSeeds`, and its seed CSV is
   not downloaded), or added from a pasted link (`addJobByUrl`). To bring one back, set its connector's `ready` to true.
@@ -71,6 +72,9 @@ posting date, so a few fresh Lever jobs leave the 7-day window early.
   - workday: `tenant|wdN|site` (for example `nvidia|wd5|NVIDIAExternalCareerSite`). Tenant is case-sensitive.
   - oracle: `host|region|siteNumber` (for example `ehtf|us2|CX_1`), from `https://{host}.fa.{region}.oraclecloud.com/hcmUI/CandidateExperience/en/sites/{siteNumber}`.
   - icims: the portal subdomain from `careers-{slug}.icims.com`.
+  - careers-site: the company's careers URL, normalised (`https://acme.com/careers`: lowercase host, no query, no
+    fragment, no trailing slash). `parseUrl` returns null always — a careers URL is not recognisable generically, so a
+    site enters only through the registry (`ensureCareersSiteCompany`), never via `matchJobUrl`.
 
 ## Endpoints (verified by research on 2026-11-02)
 
@@ -117,7 +121,8 @@ Early applicants get far more interviews, so the boards where people's jobs appe
 - Lane demand is worked out just before each poll: the enabled lanes (of any user, read once per 5 minutes) whose
   titles match one of the board's 100 most recent open job titles, and how many of the board's jobs from the last
   7 days (posted, or first seen) match a lane title. A busy board is never read less often because of demand.
-- Politeness stays first. No board is read sooner than its job system allows (Workday, Oracle and iCIMS 6 h, Workable
+- Politeness stays first. No board is read sooner than its job system allows (Workday, Oracle, iCIMS and careers-site
+  6 h — a careers site is a whole listing crawl with a detail page per job —, Workable
   3 h, SmartRecruiters 2 h, the rest 30 minutes), whatever its demand. Per-host limits (`HOST_BOARDS_PER_RUN`,
   `POLLS_PER_HOST`, Workable 2), robots.txt and Crawl-delay (http.ts), Retry-After and the host back-off apply to every
   read. Greenhouse, Lever, Ashby, Breezy, Pinpoint, Teamtailor and Personio are read with If-None-Match, so an hourly
@@ -217,6 +222,44 @@ parked systems.
 - The old path, `npx tsx scripts/import-seeds.mts [--dry-run] [--only workday,oracle] [--include-empty] [--dir folder]`,
   still imports seed rows straight into `companies` as `candidate` (the first poll validates them); it is the only
   way to seed Workday and Oracle tenants.
+
+## Company careers sites (`careers-site`)
+
+Many companies run their hiring entirely on their own careers site — no ATS — and publish schema.org `JobPosting`
+JSON-LD on their pages. This is the largest untapped job source by volume. The `careers-site` connector
+(`packages/ingest/src/connectors/careers-site.ts`) reads such a site the way a careful visitor would; there is no feed
+API. A company enters the registry through discovery wiring or a person's link (`ensureCareersSiteCompany` in
+`packages/ingest/src/careers-registry.ts`); `parseUrl` returns null always, so a pasted random web link is never
+mistaken for a careers site.
+
+- Token: the company's careers URL, normalised — lowercase host, no query (tracking params dropped with it), no
+  fragment, no trailing slash (`normaliseCareersToken`). It is both the listing page the read starts at and the
+  company's identity.
+- A read: the listing page is read for candidate job links (anchors on the site's own host — www optional — whose path
+  looks like a job page: `/job/…`, `/jobs/…`, `/careers/…`, `/position/…`, `/opening/…`, `/vacancy/…`) and for
+  JobPosting JSON-LD already embedded on the page (`@graph`), which needs no extra fetch. Simple pagination
+  (`?page=N`, `/page/N/`) is followed; a 404 pagination page is the end of the paging, not a failure. Each candidate
+  job page is then read and parsed with the shared JSON-LD parser (`jsonld.ts`); pages without a `JobPosting` yield
+  nothing, and closed postings (`validThrough` in the past) are skipped.
+- Caps per read, so one site cannot dominate a poll: 100 candidate links, 60 detail pages, 20 listing pages, detail
+  fetches at concurrency 2 (`maxConcurrencyPerHost`). Hitting a cap marks the read incomplete.
+- Politeness: every request goes through the shared polite layer (robots.txt, our User-Agent, Retry-After,
+  Crawl-delay); links to other hosts are never followed, so a careers page that links to LinkedIn, Indeed or
+  Glassdoor never sends a request there. Each site is its own politeness group (`hostKey` is the site's host).
+- Dedupe by domain (`careersSiteDomainTaken`, `ensureCareersSiteCompany`): a careers-site row is only created when no
+  `companies` row already carries that web domain, either in its `domain` column or as the host inside its
+  `ats_token` — so a company already collected on an ATS is not also read as a careers site, and the same company
+  offered under two URL spellings becomes one row. The same URL twice is idempotent.
+- Freshness and US-only rules apply the same way as every other board: `upsertJobs` stores a job only as fresh
+  (posted in the last 7 days, undated rules included) and `freshJobSql` keeps non-US jobs out of everything users see.
+  A posting's `datePosted` is its posted date; the canonical posting URL (host + path, decoded) is its `external_id`,
+  globally unique under (ats_type, external_id).
+- `ListResult` semantics: a 404 on the listing page is `notFound` (the careers section or the site is gone); any
+  other listing failure on the token page throws so the poller retries; a later page or detail failure, or a cap hit,
+  makes the read `complete: false`, so jobs are never closed on a read that may have missed some. A 200 listing page
+  with no job links and no embedded postings is an empty site, not `notFound`.
+- No seed list exists for careers sites (`SEED_CSV_SYSTEMS` excludes it explicitly): every row is one company's own
+  site, found by discovery or named by a person.
 
 ## US jobs only
 

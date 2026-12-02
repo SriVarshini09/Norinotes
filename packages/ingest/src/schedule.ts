@@ -26,6 +26,9 @@ const MIN_INTERVAL_MS: Partial<Record<AtsType, number>> = {
   workday: 6 * HOUR,
   oracle: 6 * HOUR,
   icims: 6 * HOUR,
+  // Careers sites are the slowest reads: a whole listing crawl with a detail page per job. 6 h keeps one site to at
+  // most 4 reads a day however loud the lane demand is.
+  "careers-site": 6 * HOUR,
   smartrecruiters: 2 * HOUR,
   workable: 3 * HOUR,
 };

@@ -145,7 +145,7 @@ describe("connector registry", () => {
   });
 
   it("pins the live job systems; the rest are parked and their links are not accepted", () => {
-    expect([...SUPPORTED_ATS_TYPES].sort()).toEqual(["ashby", "greenhouse", "lever", "rippling", "workable", "workday"]);
+    expect([...SUPPORTED_ATS_TYPES].sort()).toEqual(["ashby", "careers-site", "greenhouse", "lever", "rippling", "workable", "workday"]);
     const parked = ["smartrecruiters", "icims", "oracle", "recruitee", "teamtailor", "personio", "bamboohr", "breezy", "pinpoint"] as const;
     for (const s of parked) expect(getConnector(s).ready, s).toBe(false);
     expect(oracle.ready).toBe(false);
