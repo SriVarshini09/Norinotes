@@ -5,7 +5,7 @@
  */
 import { planForm, type Slot } from "@norinote/answers";
 import { companies, eq, jobs, type Db } from "@norinote/db";
-import { detectDriver, fetchGreenhouseSchema, formFingerprint, labelKey, loadRecipe, parseJobUrl } from "@norinote/apply";
+import { driverForPosting, fetchGreenhouseSchema, formFingerprint, labelKey, loadRecipe, parseJobUrl } from "@norinote/apply";
 
 export type PreviewQuestion = {
   key: string;
@@ -28,7 +28,7 @@ export async function jobPreview(db: Db, userId: string, jobId: string, opts: { 
   const [job] = await db.select({ applyUrl: jobs.applyUrl, atsType: jobs.atsType, company: companies.name }).from(jobs)
     .innerJoin(companies, eq(companies.id, jobs.companyId)).where(eq(jobs.id, jobId)).limit(1);
   if (!job) return null;
-  const driver = detectDriver(job.applyUrl);
+  const driver = driverForPosting(job.applyUrl, job.atsType);
   if (!driver) return { available: false, ats: job.atsType, reason: "Nori can't fill this kind of form yet: open the posting and apply yourself." };
   const parsed = parseJobUrl(job.applyUrl);
   if (parsed?.ats !== "greenhouse" || !parsed.token) {

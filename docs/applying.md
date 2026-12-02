@@ -29,7 +29,8 @@ shortlist and to prepared.
 
 A job Nori never fills is settled before any of that: `applyYourselfReason` reads the apply URL (SmartRecruiters, Workable,
 iCIMS, a form with no driver) and the preparer parks the application with the plain reason, so no resume is tailored and no
-model call is made for a job the person sends themselves. Their resume for it is made only if they ask
+model call is made for a job the person sends themselves. A job whose hiring runs on the company's own site (atsType
+"careers-site") is never parked this way: its own driver fills it (below). Their resume for it is made only if they ask
 (`POST /api/applications/:id/resume`, queue `prepare.resume`, `tailorForApplication`), which is also how they get a fresh
 copy later.
 
@@ -129,6 +130,18 @@ copy later.
   filled and sent in place, inside that page (Prem, 2026-11-26; `APPLY_EMBEDDED_GREENHOUSE=false` turns it off). The
   submit click is stored first, as everywhere. `/embed/` addresses are never opened. Other job systems, forms of the company's own and
   pages without a form are left to the person (the future AI filler plugs in at `AiBrowserFallback`).
+- **Company careers sites (careers-site driver)** (drivers/careers-site.ts): a job whose hiring runs on the company's
+  own site (`jobs.ats_type` "careers-site", no ATS). The driver is picked by that atsType, never by the URL alone, so it
+  never takes a page another system owns. From the posting it walks with the shared careers walk (robots.txt checked for
+  every page, Apply links and buttons followed) and what it finds decides the step: a form of the company's own is filled
+  by the generic flow (files, text, choices, read-back, validation, revealed follow-ups, a multi-page loop), with answers
+  only from the prepared plan, the profile and the recipe strategies — no model call per field, and a required question
+  without an answer is a pending question. A page of a system Norinote has a driver for (Lever, Ashby, Workday, a
+  Greenhouse page) is handed to that driver for fill and submit. A sign-in or create-account step is one step left (kind
+  `account`): the person signs in themselves in the live view and Nori fills the rest. A bot check is a captcha for the
+  person, a refusal is blocked, a gone posting fails, a robots.txt refusal and a page with no form park with the plain
+  reason to apply there. At prepare time the form page is read ahead of the click when robots.txt allows it (schema
+  fingerprint `careers-site|<host>`); a form that hides behind Apply, or a robots.txt refusal, is read at the click.
 - **Workday** (drivers/workday.ts): a tenant's wizard is a sequence of pages (Create Account/Sign In, My Information, My
   Experience, Application Questions, Voluntary Disclosures, Review), and every tenant lays them out its own way, so there
   is no per-tenant field map. The driver opens the posting's `/apply/applyManually` (falling back to the posting's Apply

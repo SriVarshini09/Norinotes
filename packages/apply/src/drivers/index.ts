@@ -1,6 +1,7 @@
 import type { Page } from "playwright";
 import type { Driver, DriverContext, FillResult, UnknownFormHandler } from "../types.js";
 import { ashbyDriver } from "./ashby.js";
+import { careersSiteDriver } from "./careers-site.js";
 import { ashbyOffSite } from "../careers.js";
 import { withCareerSites } from "./career-site.js";
 import { greenhouseHostedDriver } from "./greenhouse.js";
@@ -13,6 +14,7 @@ export { EMBEDDED_GREENHOUSE_FLAG, onCareerSite, withCareerSites } from "./caree
 export { leverDriver, leverFormUrl } from "./lever.js";
 export { ashbyDriver, ashbyFormUrl } from "./ashby.js";
 export { smartRecruitersDriver, workableDriver, icimsDriver, NOT_YET_REASON } from "./stubs.js";
+export { careersSiteDriver, NO_FORM_REASON } from "./careers-site.js";
 export { workdayDriver, workdaySite, workdayApplyUrl, readWorkdayStep, workdayFields, WORKDAY_REASON, WORKDAY_SIGN_IN_REASON } from "./workday.js";
 
 const PARKED: readonly Driver[] = [smartRecruitersDriver, workableDriver, icimsDriver];
@@ -24,8 +26,10 @@ export const ashbyCompanyDriver: Driver = withCareerSites(ashbyDriver, [greenhou
 /** Greenhouse, following a posting to the company's careers site and on to Lever, Ashby, Workday or a parking stub. */
 export const greenhouseDriver: Driver = withCareerSites(greenhouseHostedDriver, [leverDriver, ashbyCompanyDriver, workdayDriver, ...PARKED]);
 
-/** Drivers that fill forms (Workday fills its wizard and parks its sign-in page as one step left), then the typed stubs. */
-export const DRIVERS: readonly Driver[] = [greenhouseDriver, leverDriver, ashbyCompanyDriver, workdayDriver, ...PARKED];
+/** Drivers that fill forms (Workday fills its wizard and parks its sign-in page as one step left; careers-site fills a
+ *  company's own form, picked from the job's stored ATS by driverForPosting), then the typed stubs. The careers-site
+ *  driver never matches a URL, so it can never take one another system owns. */
+export const DRIVERS: readonly Driver[] = [greenhouseDriver, leverDriver, ashbyCompanyDriver, workdayDriver, careersSiteDriver, ...PARKED];
 
 /** The driver for an apply URL, or null when no driver recognises it. */
 export function detectDriver(url: string, drivers: readonly Driver[] = DRIVERS): Driver | null {

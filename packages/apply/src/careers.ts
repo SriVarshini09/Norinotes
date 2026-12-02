@@ -95,6 +95,11 @@ function defaultRobots(): (url: string) => Promise<boolean> {
   };
 }
 
+const sharedRobots = defaultRobots();
+
+/** robots.txt check for a page read outside a walk (prepare reads a careers-site form once before the click). */
+export const robotsAllowsUrl = (url: string): Promise<boolean> => sharedRobots(url);
+
 async function bodyText(page: Page): Promise<string> {
   return page.evaluate("document.body ? document.body.innerText.slice(0, 20000) : ''").then(String).catch(() => "");
 }

@@ -20,7 +20,7 @@ export type { ApplicationReceipt, DraftedAnswer, ReceiptField, ReceiptSection, R
 export { loadApplyInputs, profileFromRows, MissingInputError } from "./inputs.js";
 export type { ApplyInputs } from "./inputs.js";
 export { questionId, classifyField, cleanLabel, foreignWorkCountry, phoneCountryValue } from "./form.js";
-export { workdayDriver, workdaySite, workdayApplyUrl, readWorkdayStep, workdayFields, smartRecruitersDriver, workableDriver, icimsDriver, WORKDAY_REASON, WORKDAY_SIGN_IN_REASON, NOT_YET_REASON } from "./drivers/index.js";
+export { workdayDriver, workdaySite, workdayApplyUrl, readWorkdayStep, workdayFields, smartRecruitersDriver, workableDriver, icimsDriver, careersSiteDriver, WORKDAY_REASON, WORKDAY_SIGN_IN_REASON, NOT_YET_REASON } from "./drivers/index.js";
 export { fillFields, pickOption } from "./fill.js";
 export type { FillOutcome, FillTimings } from "./fill.js";
 export { discoverFields, detectCaptcha, findSubmitButton } from "./form.js";

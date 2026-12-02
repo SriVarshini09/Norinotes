@@ -113,7 +113,10 @@ export type SubmitResult = {
 /** A job-system driver. `fill` opens the form and `submit` sends it, on the same page, in the same run. */
 export interface Driver {
   readonly name: DriverName;
-  /** True when this driver handles the URL (decided by host and path, never by the query alone except gh_jid). */
+  /**
+   * True when this driver handles the URL (decided by host and path, never by the query alone except gh_jid). The
+   * careers-site driver never matches a URL: `driverForPosting` picks it from the job's stored ATS instead.
+   */
   detect(url: string): boolean;
   /** The application form's own address when it can be derived from the posting URL, else null. */
   formUrl(url: string): string | null;
@@ -134,7 +137,7 @@ export interface Driver {
   followsCompanySite?: (url: string) => boolean | Promise<boolean>;
 }
 
-export type DriverName = "greenhouse" | "lever" | "ashby" | "workday" | "smartrecruiters" | "workable" | "icims";
+export type DriverName = "greenhouse" | "lever" | "ashby" | "workday" | "careers-site" | "smartrecruiters" | "workable" | "icims";
 
 /** Fallback for a form no driver recognises: a future AI browser agent plugs in here. */
 export interface UnknownFormHandler {

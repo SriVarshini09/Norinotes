@@ -230,8 +230,9 @@ Click to submitted in 12 to 30 seconds, under 2 cents, no invented answers. Deta
   call for short unknowns (it may answer "unsure"), at most one large-model call for required long free text with a
   sentence-by-sentence grounding check. Legal questions only from the profile; EEO the profile's choice or "decline".
   What nobody can answer parks the application as `needs_user` with pending questions before the click.
-- **Fill** (drivers for Greenhouse on both hosts, Lever, Ashby; typed stubs park Workday, SmartRecruiters, Workable,
-  iCIMS): warm pool, fresh context per run, images/fonts/media/analytics blocked, first field instead of network idle,
+- **Fill** (drivers for Greenhouse on both hosts, Lever, Ashby, Workday's wizard, and a company's own careers-site form
+  (atsType "careers-site", picked by the job's atsType); typed stubs park SmartRecruiters, Workable, iCIMS): warm pool,
+  fresh context per run, images/fonts/media/analytics blocked, first field instead of network idle,
   files first, text in one round trip, comboboxes and choice groups one at a time with read-back, validation scan with
   one fix, revealed follow-up fields, multi-page loop. Per-step timings in `run_events`.
 - **Stops**: a visible captcha challenge, an emailed-code prompt (the owned inbox's `awaitVerification` supplies codes;

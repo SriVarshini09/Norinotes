@@ -34,7 +34,8 @@ Change a machine here first, then in code.
   a visible captcha or a sign-in page is all that is left (a bot-check page shown instead of the form, such as Cloudflare's
   "Performing security verification", counts as a captcha; a job system's own account step, such as Workday's Create
   Account/Sign In page, is kind `account`), or when the submit click met a captcha challenge (receipt `captchaHeld`: the
-  challenge held the form, so it was not sent). `ready_to_finish → applying` only for the person
+  challenge held the form, so it was not sent). A careers-site application's sign-in page parks the same way: the
+  company's own site asks for an account before its form, so the application is one step left with kind `account`. `ready_to_finish → applying` only for the person
   (`by: "user"`, approved), with a fresh set of attempts: Finish in the live view, or Retry. `ready_to_finish → failed` on
   Cancel. The worker never moves it on its own; Telegram groups these into "N applications need one tap". A site that
   refuses the browser outright (Access Denied, 403) is `needs_user` with kind `blocked`, not `failed` and not one step left.

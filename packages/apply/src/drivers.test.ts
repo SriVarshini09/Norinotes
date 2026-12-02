@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ashbyFormUrl, defaultUnknownFormHandler, detectDriver, greenhouseFormUrl, leverFormUrl, UNSUPPORTED_FORM_REASON } from "./drivers/index.js";
+import { ashbyFormUrl, defaultUnknownFormHandler, detectDriver, driverForPosting, greenhouseFormUrl, leverFormUrl, UNSUPPORTED_FORM_REASON } from "./drivers/index.js";
+import { applyYourselfReason } from "./prepare.js";
 import { classifyField, cleanLabel, eeoValue, foreignWorkCountry, phoneCountryValue, questionId } from "./form.js";
 import type { DriverContext } from "./types.js";
 
@@ -28,6 +29,24 @@ describe("driver detection by URL", () => {
     expect(detectDriver("https://acme.com/careers/42")).toBeNull();
     expect(detectDriver("mailto:jobs@acme.com")).toBeNull();
     expect(detectDriver("not a url")).toBeNull();
+  });
+});
+
+describe("driver detection by the job's atsType", () => {
+  it("routes a careers-site job by its atsType, never by the URL alone", () => {
+    expect(driverForPosting("https://acme.com/jobs/engineer", "careers-site")?.name).toBe("careers-site");
+    expect(driverForPosting("https://acme.com/jobs/engineer", undefined)).toBeNull(); // no atsType: nothing matches, as before
+    // A URL another system owns stays with that system: the careers-site driver never hijacks one.
+    expect(driverForPosting("https://jobs.lever.co/acme/x", "careers-site")?.name).toBe("lever");
+    expect(driverForPosting("https://acme.com/careers?gh_jid=1", "careers-site")?.name).toBe("greenhouse");
+  });
+});
+
+describe("applyYourselfReason", () => {
+  it("parks apply-yourself systems and unknown forms, but never a careers-site job", () => {
+    expect(applyYourselfReason("https://jobs.smartrecruiters.com/Acme/1")).toMatch(/SmartRecruiters/);
+    expect(applyYourselfReason("https://acme.com/careers/42")).toMatch(/not supported yet/);
+    expect(applyYourselfReason("https://acme.com/careers/42", "careers-site")).toBeNull();
   });
 });
 

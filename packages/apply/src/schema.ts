@@ -10,7 +10,7 @@ import type { DiscoveredField } from "./form.js";
 import { parseHttpUrl } from "./drivers/util.js";
 import { takeCheckedGreenhouseJob } from "./still-open.js";
 
-export type AtsName = "greenhouse" | "lever" | "ashby" | "workday" | "smartrecruiters" | "workable" | "icims" | "unknown";
+export type AtsName = "greenhouse" | "lever" | "ashby" | "workday" | "careers-site" | "smartrecruiters" | "workable" | "icims" | "unknown";
 
 /** One field of a form schema. `key` is stable for the posting: the field's name or id, never a generated id. */
 export type SchemaField = SlotField & { multiple?: boolean };

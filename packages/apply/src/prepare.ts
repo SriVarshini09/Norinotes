@@ -8,12 +8,13 @@ import { fieldAnswerKey, planForm, type FormPlan, type Slot } from "@norinote/an
 import { applications, companies, eq, jobs, type Db } from "@norinote/db";
 import type { PendingQuestion } from "@norinote/shared";
 import { detectDriver, driverForPosting } from "./drivers/index.js";
+import { robotsAllowsUrl } from "./careers.js";
 import { NOT_YET_REASON } from "./drivers/stubs.js";
 import { discoverFields, PREFERRED_FORM_SELECTORS } from "./form.js";
 import type { BrowserPool } from "./pool.js";
 import type { DraftedAnswer } from "./receipt.js";
 import { labelKey, loadRecipe, saveRecipe, touchRecipe, type RecipeField } from "./recipes.js";
-import { fetchGreenhouseSchema, formFingerprint, greenhouseFormIsOffsite, parseJobUrl, schemaFieldsFromDom, type FormSchema } from "./schema.js";
+import { fetchGreenhouseSchema, formFingerprint, greenhouseFormIsOffsite, parseJobUrl, schemaFieldsFromDom, type AtsName, type FormSchema } from "./schema.js";
 import { loadApplication, logEvent, saveAnswers } from "./store.js";
 
 export type PrepareFormDeps = {
@@ -50,9 +51,10 @@ export async function readFormFromPage(pool: BrowserPool, url: string, label: st
 }
 
 /** Read the schema for an apply URL: Greenhouse's public API, else the page itself. Null when no form could be read. */
-export async function loadFormSchema(applyUrl: string, deps: PrepareFormDeps): Promise<FormSchema | null> {
+export async function loadFormSchema(applyUrl: string, deps: PrepareFormDeps, atsType?: string): Promise<FormSchema | null> {
   const parsed = parseJobUrl(applyUrl);
-  const driver = detectDriver(applyUrl);
+  // A careers-site posting sits on the company's own domain, where no URL driver matches: its stored ATS picks it.
+  const driver = detectDriver(applyUrl) ?? (atsType === "careers-site" ? driverForPosting(applyUrl, atsType) : null);
   if (parsed?.ats === "greenhouse" && parsed.token) {
     const api = await fetchGreenhouseSchema(parsed.token, parsed.jobId, deps.fetch ? { fetch: deps.fetch } : {}).catch(() => null);
     if (api && api.fields.length) return api;
@@ -61,9 +63,13 @@ export async function loadFormSchema(applyUrl: string, deps: PrepareFormDeps): P
   // A form behind a sign-in (Workday) cannot be read before the click: its pages are filled as they appear.
   if (driver.readable === false) return null;
   const formUrl = driver.formUrl(applyUrl) ?? applyUrl;
+  // A careers-site form sits on the company's own domain: robots.txt gates the read as it gates the walk.
+  if (driver.name === "careers-site" && !(await robotsAllowsUrl(formUrl))) return null;
   const fields = await readFormFromPage(deps.pool, formUrl, parsed?.ats ?? "form");
   if (!fields.length) return null;
-  return { ats: parsed?.ats ?? "unknown", companyToken: parsed?.token ?? new URL(applyUrl).hostname, jobId: parsed?.jobId ?? "", formUrl, source: "dom", fields };
+  // A careers-site form is its own system: the recipe is keyed by the company's host, like every page-read form.
+  const ats: AtsName = driver.name === "careers-site" ? "careers-site" : parsed?.ats ?? "unknown";
+  return { ats, companyToken: parsed?.token ?? new URL(applyUrl).hostname, jobId: parsed?.jobId ?? "", formUrl, source: "dom", fields };
 }
 
 /**
@@ -104,7 +110,7 @@ export async function prepareForm(db: Db, applicationId: string, deps: PrepareFo
 
   let schema: FormSchema | null = null;
   try {
-    schema = await loadFormSchema(job.applyUrl, deps);
+    schema = await loadFormSchema(job.applyUrl, deps, job.atsType);
   } catch (err) {
     await logEvent(db, applicationId, "prepare_form_warn", `Could not read the form ahead of time: ${err instanceof Error ? err.message : String(err)}`, { level: "warn" });
   }
