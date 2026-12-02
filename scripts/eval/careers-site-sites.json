@@ -1,0 +1,602 @@
+[
+ {
+  "company": "McLaren Health Care",
+  "url": "https://careers.mclaren.org/"
+ },
+ {
+  "company": "Methodist Healthcare System",
+  "url": "https://jobs.methodisthealthsystem.org/"
+ },
+ {
+  "company": "Ochsner Health",
+  "url": "https://careers.ochsner.org/"
+ },
+ {
+  "company": "Boeing",
+  "url": "https://jobs.boeing.com/"
+ },
+ {
+  "company": "Mutual of Omaha",
+  "url": "https://www.mutualofomaha.com/careers"
+ },
+ {
+  "company": "Cox Enterprises",
+  "url": "https://jobs.coxenterprises.com/en/career-areas/technology/"
+ },
+ {
+  "company": "Omada Health",
+  "url": "https://www.omadahealth.com/jobs"
+ },
+ {
+  "company": "Ellucian",
+  "url": "https://careers.ellucian.com/careers-home"
+ },
+ {
+  "company": "Pariveda Solutions",
+  "url": "https://parivedasolutions.com/careers"
+ },
+ {
+  "company": "Mattermost",
+  "url": "https://mattermost.com/careers/"
+ },
+ {
+  "company": "Nitro",
+  "url": "https://www.gonitro.com/about/jobs"
+ },
+ {
+  "company": "Slack",
+  "url": "https://slack.com/jobs"
+ },
+ {
+  "company": "Nike",
+  "url": "https://jobs.nike.com/"
+ },
+ {
+  "company": "Target",
+  "url": "https://jobs.target.com/"
+ },
+ {
+  "company": "Gap Inc.",
+  "url": "https://jobs.gapinc.com/"
+ },
+ {
+  "company": "L3Harris",
+  "url": "https://careers.l3harris.com/"
+ },
+ {
+  "company": "CommonSpirit Health",
+  "url": "https://careers.commonspirit.org/"
+ },
+ {
+  "company": "Michigan State University",
+  "url": "https://careers.msu.edu/"
+ },
+ {
+  "company": "Cleveland Clinic",
+  "url": "https://jobs.clevelandclinic.org/"
+ },
+ {
+  "company": "Johns Hopkins Medicine",
+  "url": "https://jobs.hopkinsmedicine.org/"
+ },
+ {
+  "company": "Dell",
+  "url": "https://jobs.dell.com/"
+ },
+ {
+  "company": "Walmart",
+  "url": "https://careers.walmart.com/"
+ },
+ {
+  "company": "U-Haul",
+  "url": "https://jobs.uhaul.com/"
+ },
+ {
+  "company": "Accenture",
+  "url": "https://www.accenture.com/us-en/careers"
+ },
+ {
+  "company": "Thoughtworks",
+  "url": "https://www.thoughtworks.com/careers"
+ },
+ {
+  "company": "Sourcegraph",
+  "url": "https://about.sourcegraph.com/jobs"
+ },
+ {
+  "company": "BigBinary",
+  "url": "https://www.bigbinary.com/jobs"
+ },
+ {
+  "company": "Squadcast",
+  "url": "https://www.squadcast.com/careers"
+ },
+ {
+  "company": "Axelerant",
+  "url": "https://www.axelerant.com/careers"
+ },
+ {
+  "company": "Formidable",
+  "url": "https://www.formidable.com/careers"
+ },
+ {
+  "company": "Hinge Health",
+  "url": "https://www.hingehealth.com/careers"
+ },
+ {
+  "company": "Bumble",
+  "url": "https://team.bumble.com/jobs"
+ },
+ {
+  "company": "iZettle",
+  "url": "https://jobs.izettle.com/jobs"
+ },
+ {
+  "company": "REX Software",
+  "url": "https://www.rexsoftware.com/careers"
+ },
+ {
+  "company": "Unito",
+  "url": "https://unito.io/careers/"
+ },
+ {
+  "company": "Able",
+  "url": "https://able.co/careers"
+ },
+ {
+  "company": "Accredible",
+  "url": "https://www.accredible.com/careers"
+ },
+ {
+  "company": "Acko",
+  "url": "https://www.acko.com/careers"
+ },
+ {
+  "company": "AgileMD",
+  "url": "https://www.agilemd.com"
+ },
+ {
+  "company": "Algolia",
+  "url": "https://www.algolia.com/careers"
+ },
+ {
+  "company": "Anyfin",
+  "url": "https://career.anyfin.com"
+ },
+ {
+  "company": "Auto1",
+  "url": "https://www.auto1-group.com/jobs"
+ },
+ {
+  "company": "BAE Systems Digital Intelligence",
+  "url": "https://cybercareers.baesystems.com"
+ },
+ {
+  "company": "Bits of Love",
+  "url": "https://www.bitsoflove.be/careers"
+ },
+ {
+  "company": "BRYTER",
+  "url": "https://www.bryter.com/careers"
+ },
+ {
+  "company": "Busbud",
+  "url": "https://www.busbud.com/en/careers"
+ },
+ {
+  "company": "busuu",
+  "url": "https://www.busuu.com/jobs"
+ },
+ {
+  "company": "CACI Rome",
+  "url": "https://careers.caci.com"
+ },
+ {
+  "company": "Capgemini UK Java Team",
+  "url": "https://www.capgemini.com/gb-en"
+ },
+ {
+  "company": "Checkr",
+  "url": "https://checkr.com/company/careers"
+ },
+ {
+  "company": "CHG-MERIDIAN",
+  "url": "https://www.chg-meridian.com"
+ },
+ {
+  "company": "Cognitran",
+  "url": "https://www.cognitran.com"
+ },
+ {
+  "company": "Cogram",
+  "url": "https://cogram.com/careers"
+ },
+ {
+  "company": "ContentSquare",
+  "url": "https://www.contentsquare.com/careers"
+ },
+ {
+  "company": "Cueston",
+  "url": "https://cueston.com/careers"
+ },
+ {
+  "company": "Development Seed",
+  "url": "https://developmentseed.org/careers"
+ },
+ {
+  "company": "Digia",
+  "url": "https://digia.com/en/careers/"
+ },
+ {
+  "company": "DroneDeploy",
+  "url": "https://www.dronedeploy.com/careers.html"
+ },
+ {
+  "company": "DuckDuckGo",
+  "url": "https://duckduckgo.com/hiring"
+ },
+ {
+  "company": "EF Education First",
+  "url": "https://careers.ef.com"
+ },
+ {
+  "company": "Endava",
+  "url": "https://www.endava.com/en/"
+ },
+ {
+  "company": "Exmox",
+  "url": "https://exmox.com/career"
+ },
+ {
+  "company": "Falcon.io",
+  "url": "https://www.falcon.io/jobs/"
+ },
+ {
+  "company": "FastBill",
+  "url": "https://www.fastbill.com/jobs"
+ },
+ {
+  "company": "FINE",
+  "url": "https://www.wearefine.com/careers"
+ },
+ {
+  "company": "Fourthwall",
+  "url": "https://jobs.fourthwall.com"
+ },
+ {
+  "company": "Frappe",
+  "url": "https://frappe.io/careers"
+ },
+ {
+  "company": "Garmin",
+  "url": "https://careers.garmin.com"
+ },
+ {
+  "company": "GitLab",
+  "url": "https://about.gitlab.com/jobs/apply/"
+ },
+ {
+  "company": "Glints",
+  "url": "https://glints.com/sg/inside/careers/"
+ },
+ {
+  "company": "GoCardless",
+  "url": "https://gocardless.com/about/jobs"
+ },
+ {
+  "company": "Heroku",
+  "url": "https://heroku.com/careers"
+ },
+ {
+  "company": "HolidayPirates",
+  "url": "https://holidaypirates.group/832-2/"
+ },
+ {
+  "company": "Hologram",
+  "url": "https://www.hologram.io/careers"
+ },
+ {
+  "company": "HomeLight",
+  "url": "https://www.homelight.com/engineering"
+ },
+ {
+  "company": "Hotjar",
+  "url": "https://www.hotjar.com/careers/"
+ },
+ {
+  "company": "Inmar",
+  "url": "https://www.inmar.com/careers"
+ },
+ {
+  "company": "IONOS SE",
+  "url": "https://jobs.ionos.de/career/about-us"
+ },
+ {
+  "company": "Kinsta",
+  "url": "https://kinsta.com/careers/"
+ },
+ {
+  "company": "Knock.com",
+  "url": "https://www.knock.com/careers"
+ },
+ {
+  "company": "Kulkul Tech",
+  "url": "https://kulkul.tech/careers"
+ },
+ {
+  "company": "Linear",
+  "url": "https://linear.app/careers"
+ },
+ {
+  "company": "LinkResearchTools",
+  "url": "https://jobs.linkresearchtools.com/job-offers"
+ },
+ {
+  "company": "Lob",
+  "url": "https://lob.com/careers"
+ },
+ {
+  "company": "Made Tech",
+  "url": "https://www.madetech.com/careers"
+ },
+ {
+  "company": "Major League Soccer",
+  "url": "https://jobs.mlssoccer.com"
+ },
+ {
+  "company": "MakeMusic",
+  "url": "https://www.makemusic.com/careers/"
+ },
+ {
+  "company": "Minute Media",
+  "url": "https://www.minutemedia.com/careers/"
+ },
+ {
+  "company": "Miro",
+  "url": "https://miro.com/careers/"
+ },
+ {
+  "company": "Mirumee",
+  "url": "https://mirumee.com/careers"
+ },
+ {
+  "company": "Mobile Reality",
+  "url": "https://themobilereality.com/careers"
+ },
+ {
+  "company": "Mozilla",
+  "url": "https://careers.mozilla.org/listings"
+ },
+ {
+  "company": "NerdWallet",
+  "url": "https://www.nerdwallet.com/careers"
+ },
+ {
+  "company": "Netlify",
+  "url": "https://www.netlify.com/careers"
+ },
+ {
+  "company": "Nmbrs",
+  "url": "https://jobs.nmbrs.com"
+ },
+ {
+  "company": "NordPass",
+  "url": "https://nordsecurity.com/careers"
+ },
+ {
+  "company": "O'Reilly Media",
+  "url": "https://oreilly.com/jobs"
+ },
+ {
+  "company": "Object Partners, Inc.",
+  "url": "https://objectpartners.com/careers/"
+ },
+ {
+  "company": "Octopus Energy",
+  "url": "https://octopus.energy/careers/"
+ },
+ {
+  "company": "Oda",
+  "url": "https://careers.oda.com/jobs"
+ },
+ {
+  "company": "Odeko",
+  "url": "https://grnh.se/e9ddbe544us"
+ },
+ {
+  "company": "OneMain Financial",
+  "url": "https://jobs.onemainfinancial.com"
+ },
+ {
+  "company": "Optum",
+  "url": "https://www.optum.in/about/careers.html"
+ },
+ {
+  "company": "PagerDuty",
+  "url": "https://pagerduty.com/careers"
+ },
+ {
+  "company": "Philo",
+  "url": "https://philo.com/jobs"
+ },
+ {
+  "company": "Pleo",
+  "url": "https://www.pleo.io/en/careers"
+ },
+ {
+  "company": "Poki",
+  "url": "https://jobs.poki.com"
+ },
+ {
+  "company": "Pragmateam",
+  "url": "https://pragma.team/talent"
+ },
+ {
+  "company": "Proxy",
+  "url": "https://www.proxy.com"
+ },
+ {
+  "company": "Qonto",
+  "url": "https://qonto.com/en/careers"
+ },
+ {
+  "company": "Reaktor",
+  "url": "https://reaktor.com/careers"
+ },
+ {
+  "company": "Redgate",
+  "url": "https://www.red-gate.com/our-company/careers/current-opportunities/"
+ },
+ {
+  "company": "Repl.it",
+  "url": "https://repl.it/site/jobs"
+ },
+ {
+  "company": "ReviewTrackers",
+  "url": "https://www.reviewtrackers.com/careers/"
+ },
+ {
+  "company": "Salesfive",
+  "url": "https://jobs.salesfive.com"
+ },
+ {
+  "company": "Schibsted Tech Polska",
+  "url": "https://www.schibsted.pl"
+ },
+ {
+  "company": "Shortcut",
+  "url": "https://shortcut.com/careers"
+ },
+ {
+  "company": "Sixt",
+  "url": "https://www.sixt.jobs/en"
+ },
+ {
+  "company": "Skylight Digital",
+  "url": "https://skylight.digital/join/"
+ },
+ {
+  "company": "Snyk",
+  "url": "https://snyk.io/jobs"
+ },
+ {
+  "company": "Splice",
+  "url": "https://jobs.splice.com"
+ },
+ {
+  "company": "Springer Nature Digital",
+  "url": "https://sndigital.springernature.com"
+ },
+ {
+  "company": "Square",
+  "url": "https://squareup.com/careers"
+ },
+ {
+  "company": "Storytel",
+  "url": "https://jobs.storytel.com/departments/tech"
+ },
+ {
+  "company": "Sulvo",
+  "url": "https://sulvo.com/careers"
+ },
+ {
+  "company": "SumUp",
+  "url": "https://www.sumup.com/careers/"
+ },
+ {
+  "company": "SurveySparrow",
+  "url": "https://surveysparrow.com/careers"
+ },
+ {
+  "company": "SVTi (Sveriges Television)",
+  "url": "https://svti.svt.se"
+ },
+ {
+  "company": "Swisscom",
+  "url": "https://www.swisscom.ch/en/about/career.html"
+ },
+ {
+  "company": "Tailor Brands",
+  "url": "https://tailorbrands.com/jobs"
+ },
+ {
+  "company": "tails.com",
+  "url": "https://tails.com/careers"
+ },
+ {
+  "company": "Ten Thousand Coffees",
+  "url": "https://tenthousandcoffees.com"
+ },
+ {
+  "company": "TGScope",
+  "url": "https://tgscope.io/careers"
+ },
+ {
+  "company": "thoughtbot",
+  "url": "https://thoughtbot.com/jobs"
+ },
+ {
+  "company": "TrainHeroic",
+  "url": "https://trainheroic.com/careers/"
+ },
+ {
+  "company": "TrainingPeaks",
+  "url": "https://www.trainingpeaks.com/careers.html"
+ },
+ {
+  "company": "Truefit",
+  "url": "https://truefit.io/about/"
+ },
+ {
+  "company": "Updater",
+  "url": "https://www.updater.com/jobs/openings"
+ },
+ {
+  "company": "Upwave",
+  "url": "https://www.upwave.com/careers"
+ },
+ {
+  "company": "UserTesting",
+  "url": "https://www.usertesting.com/about-us/jobs"
+ },
+ {
+  "company": "virtual7",
+  "url": "https://virtual7.de/de/karriere"
+ },
+ {
+  "company": "Visma e-conomic",
+  "url": "https://www.e-conomic.dk/om/job"
+ },
+ {
+  "company": "Wells Fargo (Technology Program)",
+  "url": "https://www.wellsfargojobs.com/en/university-programs/undergraduate-programs/"
+ },
+ {
+  "company": "Wheely",
+  "url": "https://wheely.com/en/careers"
+ },
+ {
+  "company": "XING",
+  "url": "https://www.xing.com"
+ },
+ {
+  "company": "8th Light",
+  "url": "https://8thlight.com"
+ },
+ {
+  "company": "Zapier",
+  "url": "https://zapier.com/jobs/"
+ },
+ {
+  "company": "Zencargo",
+  "url": "https://www.zencargo.com/careers"
+ },
+ {
+  "company": "Zenefits (UI Team)",
+  "url": "https://www.zenefits.com/careers"
+ },
+ {
+  "company": "Zweitag",
+  "url": "https://www.zweitag.de/karriere"
+ }
+]

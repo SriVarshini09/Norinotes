@@ -29,6 +29,29 @@ const PAGES: Record<string, string> = {
     <label>Resume <input type="file" name="resume"></label>
     <label>How did you hear about us? <input name="source" required></label>
   </form>`),
+  "/careers/hop-job": page(`<h1>Designer</h1><p>About the role.</p><a href="/careers/hop-form">Apply now</a>`),
+  "/careers/hop-form": page(`<h1>Designer application</h1><form>
+    <label>First name <input name="first"></label>
+    <label>Last name <input name="last"></label>
+    <label>Email <input type="email" name="email"></label>
+    <label>Resume <input type="file" name="cv"></label>
+  </form>`, "Apply"),
+  "/careers/two-step": page(`<h1>Engineer application</h1><form>
+    <fieldset id="p1"><legend>Contact</legend>
+      <label>First name <input name="first" required></label>
+      <label>Last name <input name="last" required></label>
+      <label>Email <input type="email" name="email" required></label>
+      <label>Resume <input type="file" name="resume" required></label>
+    </fieldset>
+    <fieldset id="p2" style="display:none"><legend>Questions</legend>
+      <label>Gender <select name="gender" required>
+        <option value="">Select one</option><option>Male</option><option>Female</option><option>Decline to self-identify</option>
+      </select></label>
+      <label>How did you hear about us? <input name="source" required></label>
+      <button type="submit">Submit application</button>
+    </fieldset>
+    <button type="button" id="next" onclick="document.getElementById('p1').style.display='none';document.getElementById('p2').style.display='block'">Next</button>
+  </form>`),
   "/careers/signin-job": page(`<h1>Engineer</h1><p>About the role.</p><a href="/login">Apply now</a>`),
   "/login": page(`<h1>Sign in</h1><form><label>Email <input type="email" name="email"></label>
     <label>Password <input type="password" name="password"></label></form>`, "Sign in"),
@@ -88,6 +111,28 @@ describe.skipIf(!run)("the careers-site driver on the company's own form", () =>
     expect(by(/hear about us/i)?.value).toBe("LinkedIn");
     expect(out.files.map((f) => f.path)).toEqual([resumePath]);
     expect(out.pending).toEqual([]);
+  }, TIMEOUT);
+
+  it("follows the posting's Apply link to a separate form page on the same site and fills it", async () => {
+    const out = await fill("/careers/hop-job");
+    expect(out.status, JSON.stringify(out.needsUser ?? out.pending)).toBe("filled");
+    expect(out.formUrl).toBe(`${server.origin}/careers/hop-form`);
+    expect(out.fields.find((f) => /first name/i.test(f.label))?.value).toBe("Ada");
+    expect(out.files.length).toBe(1);
+  }, TIMEOUT);
+
+  it("fills a two-step form page by page, with the EEO question on the form's own decline option", async () => {
+    const out = await fill("/careers/two-step");
+    expect(out.status, JSON.stringify(out.needsUser ?? out.pending)).toBe("filled");
+    const by = (re: RegExp) => out.fields.find((f) => re.test(f.label));
+    expect(by(/first name/i)?.value).toBe("Ada");
+    expect(by(/email/i)?.value).toBe("ada@example.com");
+    expect(out.files.length).toBe(1);
+    // No EEO choice in the profile: the form's own decline option, never an identity pick.
+    expect(by(/^gender$/i)?.value).toBe("Decline to self-identify");
+    expect(by(/hear about us/i)?.value).toBe("LinkedIn");
+    // The dry run stops before submit: no submit control was filled as a field, and nothing was sent.
+    expect(out.fields.some((f) => /submit/i.test(f.label))).toBe(false);
   }, TIMEOUT);
 
   it("leaves a required question without an answer to the person, never a guess", async () => {

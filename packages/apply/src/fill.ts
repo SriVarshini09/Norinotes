@@ -15,7 +15,7 @@ import path from "node:path";
 import type { Locator, Page } from "playwright";
 import { runScript, BATCH_SET_SCRIPT, VALIDATION_SCRIPT, FIELD_BLOCK_TEXT_SCRIPT, SELECT_OPTIONS_SCRIPT, CHOICE_LABELS_SCRIPT } from "./dom.js";
 import {
-  classifyField, comboboxOptionTexts, eeoValue, foreignWorkCountry, norm, pendingFromField, phoneCountryValue, profileValue, questionId, type DiscoveredField,
+  classifyField, comboboxOptionTexts, eeoValue, foreignWorkCountry, norm, pendingFromField, phoneCountryValue, phoneDialCode, profileValue, questionId, type DiscoveredField,
 } from "./form.js";
 import { labelKey, type WidgetStrategy } from "./recipes.js";
 import type { DriverContext, FilledField, PendingQuestion } from "./types.js";
@@ -37,6 +37,9 @@ export type FillOutcome = {
 
 const clean = (s: string) => s.replace(/\s+/g, " ").trim();
 const DECLINE_RE = /decline|prefer not|do not wish|don.t wish|choose not|not to (say|answer|disclose|identify)|rather not/i;
+/** Whether a menu's options are country dialing codes ("+1", "+1242"), not country names. */
+const dialOptions = (options: string[] | undefined): boolean =>
+  !!options?.length && options.every((o) => /^\+?\d{1,4}$/.test(o.trim()));
 const YES = /^(y|yes|true|1|i am|i do|i will|i have)\b/i;
 const NO = /^(n|no|false|0|i am not|i do not|i don't|i will not|i have not)\b/i;
 const CHECK_ON = /^(y|yes|true|1|on|checked|acknowledged?|i acknowledge|agreed?|i agree|accept(ed)?|i accept|confirm(ed)?|i confirm|consent|i consent)\b/i;
@@ -122,6 +125,11 @@ function resolve(ctx: DriverContext, fields: DiscoveredField[]): { todo: Resolve
     let source = "plan";
     if (value === "@resume") value = ctx.resumePdfPath;
     if (value === undefined && (field.group === "phone_country" || field.widget === "phone-country")) { value = phoneCountryValue(ctx.profile); source = "profile"; }
+    // A country menu whose options are dialing codes ("+1", "+44") holds the phone's code, not the country's name.
+    if (value === undefined && (field.group === "phone_country" || cls === "country") && dialOptions(field.options)) {
+      value = phoneDialCode(ctx.profile);
+      source = "profile";
+    }
     if (value === undefined) {
       const foreign = (cls === "work_auth" || cls === "sponsorship") && foreignWorkCountry(field.label);
       // A name, contact, link or place only goes in a box that takes text (or a place autocomplete), never a checkbox or a

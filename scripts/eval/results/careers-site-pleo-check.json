@@ -1,0 +1,81 @@
+{
+ "at": "2026-12-01T23:21:19.107Z",
+ "summary": {
+  "sites": {
+   "curated": 1,
+   "read": 1,
+   "withFreshUs": 1,
+   "empty": 0,
+   "readFailed": 0,
+   "incomplete": 0
+  },
+  "postings": {
+   "found": 24,
+   "freshUs": 1,
+   "undated": 0,
+   "picked": 1
+  },
+  "fills": {
+   "total": 1,
+   "filledNeedingNothing": 0,
+   "needsUser": 1,
+   "needsUserKinds": {
+    "questions": 1
+   },
+   "failed": 0,
+   "reachedAForm": 1,
+   "fieldsFilled": 8,
+   "fromProfile": 8,
+   "fromPlan": 0,
+   "filesUploaded": 1,
+   "toThePerson": 4,
+   "avgMs": 6225,
+   "p50Ms": 6225
+  },
+  "spend": "$0.00 — no model key, AI_DAILY_TOKEN_BUDGET=0, rule-based fallback only"
+ },
+ "sites": [
+  {
+   "company": "Pleo",
+   "token": "https://www.pleo.io/en/careers",
+   "ms": 484,
+   "found": 24,
+   "freshUs": 1,
+   "undated": 0,
+   "nonUs": 20,
+   "complete": true,
+   "picked": 1
+  }
+ ],
+ "fills": [
+  {
+   "company": "Pleo",
+   "token": "https://www.pleo.io/en/careers",
+   "url": "https://www.pleo.io/en/careers/positions/19b7ebc6-18ca-4340-9346-c9cd4746c03f",
+   "title": "Fraud Analyst",
+   "location": "Remote (GB, DK, DE, PT, SE, ES)",
+   "postedAt": "2026-12-01T16:28:19.162Z",
+   "prepare": {
+    "outcome": "prepared"
+   },
+   "status": "needs_user",
+   "needsUserKind": "questions",
+   "needsUserReason": "The form asks 4 required questions Norinote has no answer for (1 could not be set on the page).",
+   "fieldsFilled": 8,
+   "files": 1,
+   "fromProfile": 8,
+   "fromPlan": 0,
+   "pending": [
+    "Why do you want to join Pleo and why are you excited about this role?",
+    "Which location are you applying for? This should be the location you will be based in if you join Pleo?",
+    "Please share an estimate of your annual base salary expectations.",
+    "What is the basis of your right to work in the country where you are applying for this position?"
+   ],
+   "problems": [
+    "career_site: Company careers site: known_ats",
+    "field_error: Could not fill \"What is the basis of your right to work in the country where you are applying for this position?\": combobox: no option match"
+   ],
+   "ms": 6225
+  }
+ ]
+}

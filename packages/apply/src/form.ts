@@ -99,7 +99,7 @@ export function classifyField(field: Pick<FormField, "label" | "kind">): FieldCl
   if (has(/e-?mail/)) return "email";
   if (has(/first name|given name|forename/)) return "first_name";
   if (has(/last name|surname|family name/)) return "last_name";
-  if (has(/full name|legal name/) || /^(your )?name$/.test(l)) return "full_name";
+  if (has(/full name|legal name|official name/) || /^(your )?name$/.test(l)) return "full_name";
   // Whole words: "cell" inside "excellent" is not a phone number, and a long answer that mentions "mobile" is not the
   // phone field.
   if (has(/\b(phone|telephone|cell|cellular|cellphone|mobile)\b/)) return "phone";
@@ -159,6 +159,18 @@ export function phoneCountryValue(profile: ApplicantProfile): string | undefined
     }
   }
   return countryName(profile.country);
+}
+
+/** The dialing code a country-code menu holds, from the profile phone ("+1 415 555 0134" -> "+1"). */
+export function phoneDialCode(profile: ApplicantProfile): string | undefined {
+  const m = profile.phone?.trim().match(/^(?:\+|00)\s*(\d{1,4})/);
+  if (!m) return undefined;
+  const digits = m[1]!;
+  if (digits.startsWith("1") && digits.length === 1) return "+1";
+  for (const len of [4, 3, 2, 1]) {
+    if (digits.length >= len && DIAL_CODES[digits.slice(0, len)]) return `+${digits.slice(0, len)}`;
+  }
+  return `+${digits}`;
 }
 
 const OTHER_COUNTRIES = [
