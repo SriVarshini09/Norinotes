@@ -174,7 +174,8 @@ A person names a company, by name or by link, and Nori adds its public job board
 
 ## Board discovery (`packages/ingest/src/discovery/`)
 
-Discovery finds boards on allowed systems (Greenhouse, Lever, Ashby, Workable, Rippling: `DISCOVERY_ATS`) and keeps
+Discovery finds boards on allowed systems (Greenhouse, Lever, Ashby, Workable, Rippling, and careers-site for
+companies' own careers pages: `DISCOVERY_ATS`) and keeps
 them in `board_candidates`, apart from `companies`, so the poller never reads a board nobody has verified.
 
 Candidate sources (`CandidateSource` in sources.ts: an id, a licence, `disabledReason`, `list`):
@@ -187,6 +188,7 @@ Candidate sources (`CandidateSource` in sources.ts: an id, a licence, `disabledR
 | `seed:ats-company-slugs` | `datakit457/ats-company-slugs` `data/boards.csv`, rows with `board_ok`. | CC0 (README) |
 | `seed:open-jobs` | `elliottdehn/open-jobs` `slugs.json`, boards its crawler runs (not those marked gone). | CC0 1.0 |
 | `seed:ats-scrapers` | `kalil0321/ats-scrapers` `ats-companies/{system}.csv`. | MIT (repository licence) |
+| `seed:career-ops` | `career-ops-hq/career-ops` `employers/boards/<ats>/<initial>.ndjson`, one row per employer: ats, board, careers_url, name, website, countries, source, contribution, added. The source of careers-site candidates: rows whose system we have no live connector for and whose board sits on the employer's own domain (the registrable domain of `careers_url` equals `website`; Phenom, SuccessFactors and PeopleSoft rows carry an `own_domain_mark` for exactly this). Files are downloaded one at a time, per ats folder and board initial. | code MIT, `employers/` data CC BY 4.0 |
 | `aggregator:treg` | Paid aggregator (Treg/MobiusEngine). A stub: off without `TREG_API_KEY`, and not built until Prem decides on paid sources. | paid |
 
 Excluded: `Riley-Dorrington/job-board-aggregator` (CC BY-NC), lists with no licence, Common Crawl (its terms), and
@@ -203,6 +205,15 @@ parked systems.
   gave up on. The board is scored on its open US
   jobs (`isUsPlace`) dated in the last 7 days whose title is in a target role family (`targetFamilyOf` in
   packages/match: ai_ml, data, product, software, design). Undated jobs never count.
+- Careers-site candidates are verified through the careers-site connector's `listJobs`: one live read of the listing
+  page (with its pagination and detail pages), which answers "does this site publish live JobPosting JSON-LD" and
+  scores the postings like every other board. The reads are slow, so they go slower than the slug feeds: at most
+  `CAREERS_SITE_VERIFY_PER_RUN` (10) sites per run, one at a time with a `CAREERS_SITE_VERIFY_GAP_MS` (5 s) gap,
+  regardless of host. A site that reads as empty, or yields no JSON-LD postings, is `empty` and never promoted.
+- On load, a careers-site candidate is skipped when `careersSiteDomainTaken` finds the employer's domain already
+  carried by any `companies` row (`domain`, or the host inside `ats_token`): a company covered by an ATS board is
+  never also read as a careers site. The existing seed lists (`seed:ats-scrapers`, `seed:open-ats-feed`) hold no
+  such rows — every board there sits on the vendor's own host — so `seed:career-ops` is the one careers-site source.
 - Promotion: a score of at least `PROMOTE_BAR` (2) puts the board into `companies` as `active` with
   `discovered_via` = the first source that listed it and priority 50 (`PRIORITY.discovered`, between seeds and the
   curated registry). From then on the poller reads it at the adaptive cadence above. Below the bar the board is

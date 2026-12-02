@@ -33,6 +33,15 @@ export const REVERIFY_MS: Record<Exclude<BoardCandidateStatus, "new">, number> =
 };
 export const FAILS_TO_PARK = 3;
 
+/**
+ * Careers-site candidates are verified slowly on purpose: one read is a whole listing crawl (a listing page, its
+ * pagination, up to 60 detail pages on someone's own website). At most this many careers sites per verification run,
+ * read one at a time (they share one pacing group regardless of host) with this gap between them — far slower than
+ * the slug feeds, which run side by side per feed host.
+ */
+export const CAREERS_SITE_VERIFY_PER_RUN = 10;
+export const CAREERS_SITE_VERIFY_GAP_MS = 5_000;
+
 export type BoardScore = {
   openJobs: number;
   /** Open US jobs posted in the last 7 days. */
@@ -206,18 +215,30 @@ async function verifyOne(db: Db, row: Row, opts: VerifyOptions, minScore: number
  */
 export async function verifyCandidates(db: Db, opts: VerifyOptions): Promise<VerifiedBoard[]> {
   const now = (opts.now ?? (() => new Date()))();
-  const due = await dueCandidates(db, now, opts.limit ?? 50, opts.atsTypes);
-  const byHost = new Map<string, Row[]>();
+  const dueAll = await dueCandidates(db, now, opts.limit ?? 50, opts.atsTypes);
+  const due: Row[] = [];
+  let careers = 0;
+  for (const row of dueAll) {
+    if (row.atsType === "careers-site") {
+      if (careers >= CAREERS_SITE_VERIFY_PER_RUN) continue;
+      careers++;
+    }
+    due.push(row);
+  }
+  const byHost = new Map<string, { rows: Row[]; gapMs: number }>();
   for (const row of due) {
-    const host = feedHost(row.atsType, row.atsToken);
-    byHost.set(host, [...(byHost.get(host) ?? []), row]);
+    const host = row.atsType === "careers-site" ? "careers-site" : feedHost(row.atsType, row.atsToken);
+    const gapMs = row.atsType === "careers-site" ? CAREERS_SITE_VERIFY_GAP_MS : opts.gapMs ?? 1000;
+    const group = byHost.get(host);
+    if (group) group.rows.push(row);
+    else byHost.set(host, { rows: [row], gapMs });
   }
   const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   const minScore = opts.minScore ?? PROMOTE_BAR;
   const results: VerifiedBoard[] = [];
-  await Promise.all([...byHost.values()].map(async (rows) => {
+  await Promise.all([...byHost.values()].map(async ({ rows, gapMs }) => {
     for (const [i, row] of rows.entries()) {
-      if (i > 0) await sleep(opts.gapMs ?? 1000);
+      if (i > 0) await sleep(gapMs);
       const r = await verifyOne(db, row, opts, minScore);
       results.push(r);
       opts.onBoard?.(r);

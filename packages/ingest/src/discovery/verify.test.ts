@@ -4,7 +4,7 @@ import { createTestDb, type TestDb } from "@norinote/db/testing";
 import { json, noSleep, routeFetch, withRobots } from "../__fixtures__/helpers.js";
 import { PRIORITY } from "../schedule.js";
 import type { NormalizedJob } from "../types.js";
-import { FAILS_TO_PARK, REVERIFY_MS, scoreJobs, verifyCandidates, type TargetClassifier } from "./verify.js";
+import { CAREERS_SITE_VERIFY_PER_RUN, FAILS_TO_PARK, REVERIFY_MS, scoreJobs, verifyCandidates, type TargetClassifier } from "./verify.js";
 
 const NOW = new Date("2026-11-20T12:00:00Z");
 const daysAgo = (n: number) => new Date(NOW.getTime() - n * 86_400_000);
@@ -151,5 +151,72 @@ describe("verifyCandidates", () => {
     expect(Object.fromEntries(done.map((d) => [d.token, d.outcome]))).toEqual({ hangs: "timeout", quick: "promoted" });
     expect(done.find((d) => d.token === "hangs")!.reason).toMatch(/no answer from the board's feed in/);
     expect(await row("hangs")).toMatchObject({ status: "new", errorStreak: 1, nextVerifyAt: daysAgo(-1) });
+  });
+});
+
+const csListing = (postings: { title: string; posted: Date }[]) => `<!doctype html><html><head>
+<script type="application/ld+json">${JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": postings.map((p, i) => ({
+    "@type": "JobPosting", title: p.title, url: `https://careers.acmeo.example/jobs/opening-${i + 1}`,
+    datePosted: p.posted.toISOString().slice(0, 10),
+    hiringOrganization: { name: "Acmeo" },
+    jobLocation: { address: { addressLocality: "Austin", addressRegion: "TX", addressCountry: "US" } },
+  })),
+})}</script>
+</head><body><p>Open roles</p></body></html>`;
+
+describe("verifyCandidates careers-site", () => {
+  let t: TestDb;
+  beforeAll(async () => { t = await createTestDb(); });
+  afterAll(() => t.close());
+  beforeEach(async () => {
+    await t.db.delete(boardCandidates);
+    await t.db.delete(companies);
+  });
+
+  const addCs = (token: string, extra: Partial<typeof boardCandidates.$inferInsert> = {}) =>
+    t.db.insert(boardCandidates).values({ atsType: "careers-site", atsToken: token, name: "Acmeo", sources: ["seed:career-ops"], ...extra }).returning();
+  const row = async (token: string) => (await t.db.select().from(boardCandidates).where(eq(boardCandidates.atsToken, token)))[0]!;
+  const base = { classify, now: () => NOW, http: noSleep, sleep: async () => {} };
+
+  it("verifies a careers site through its listing page: promoted at the bar, empty when no postings", async () => {
+    await addCs("https://careers.acmeo.example/careers");
+    await addCs("https://empty.example/jobs");
+    const fetch = withRobots(routeFetch({
+      "https://careers.acmeo.example/careers": () => new Response(csListing([
+        { title: "Software Engineer", posted: daysAgo(1) },
+        { title: "Data Engineer", posted: daysAgo(2) },
+      ]), { status: 200, headers: { "content-type": "text/html" } }),
+      "https://empty.example/jobs": () => new Response("<html><body><p>No openings right now.</p></body></html>", { status: 200, headers: { "content-type": "text/html" } }),
+    }));
+    const done = await verifyCandidates(t.db, { ...base, fetch });
+    expect(Object.fromEntries(done.map((d) => [d.token, d.outcome]))).toEqual({
+      "https://careers.acmeo.example/careers": "promoted",
+      "https://empty.example/jobs": "empty",
+    });
+    expect(await row("https://careers.acmeo.example/careers")).toMatchObject({ status: "promoted", score: 2, openJobs: 2 });
+    const [company] = await t.db.select().from(companies).where(eq(companies.atsType, "careers-site"));
+    expect(company).toMatchObject({
+      name: "Acmeo", atsToken: "https://careers.acmeo.example/careers", host: "careers.acmeo.example",
+      discoveredVia: "seed:career-ops", status: "active", priority: PRIORITY.discovered,
+    });
+    expect(await row("https://empty.example/jobs")).toMatchObject({ status: "empty", openJobs: 0 });
+  });
+
+  it("verifies at most CAREERS_SITE_VERIFY_PER_RUN careers sites per run, one at a time", async () => {
+    const tokens = Array.from({ length: 12 }, (_, i) => `https://site-${i}.example/jobs`);
+    for (const token of tokens) await addCs(token);
+    const seen: string[] = [];
+    const fakeFetch: typeof fetch = (async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url.endsWith("/robots.txt")) return new Response("no", { status: 404 });
+      seen.push(url);
+      return new Response(csListing([{ title: "Software Engineer", posted: daysAgo(1) }, { title: "Data Engineer", posted: daysAgo(1) }]), { status: 200, headers: { "content-type": "text/html" } });
+    });
+    const done = await verifyCandidates(t.db, { ...base, fetch: fakeFetch });
+    expect(done).toHaveLength(CAREERS_SITE_VERIFY_PER_RUN);
+    expect(seen).toHaveLength(CAREERS_SITE_VERIFY_PER_RUN); // one listing read each, no detail pages: postings were embedded
+    expect(await t.db.select().from(companies)).toHaveLength(CAREERS_SITE_VERIFY_PER_RUN);
   });
 });

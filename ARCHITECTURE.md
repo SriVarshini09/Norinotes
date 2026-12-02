@@ -27,7 +27,8 @@ packages/
               embeddings, per-user daily token budget, usage accounting.
   ingest/     Job-system connectors (live: Greenhouse, Lever, Ashby, Workday, Workable, Rippling, careers-site; nine more parked), polite HTTP,
               board registry, blocklist, normalisation, dedupe, closing jobs that leave a feed. careers-site reads
-              companies' own careers pages (schema.org JobPosting JSON-LD) — the largest untapped job source by volume.
+              companies' own careers pages (schema.org JobPosting JSON-LD) — the largest untapped job source by
+              volume — with its candidates discovered from career-ops-hq/career-ops' employer registry.
   graph/      Resume to career graph: parse, structure career points (skills, depth, recency, scope, impact), embed.
   match/      Job spec extraction (once per job), shortlist: SQL lane filter -> vector rank -> detailed fit on about 200
               -> top few. Gates for citizenship, clearance, years, location, sponsorship.

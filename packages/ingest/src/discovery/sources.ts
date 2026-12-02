@@ -15,6 +15,9 @@
  * - registry: the curated registry, scored like everything else (the "before" numbers of a discovery run).
  * - user: boards people added (POST /api/companies). They are already in `companies`; listing them here gives them the
  *   same scoring and slow re-verification, and they are never demoted.
+ * - seed:career-ops: career-ops-hq/career-ops' employer registry, code MIT, employers/ data CC BY 4.0. The source of
+ *   careers-site candidates: employers whose board is on the employer's own domain (Phenom, SuccessFactors,
+ *   PeopleSoft) and whose system we have no live connector for.
  * - aggregator:treg: a paid aggregator (Treg/MobiusEngine). A stub that stays off: no TREG_API_KEY, and Prem has not
  *   decided on paid sources.
  */
@@ -22,10 +25,13 @@ import type { AtsType } from "@norinote/shared";
 import { boardCandidates, companies, inArray, sql, type Db } from "@norinote/db";
 import { isBlockedBoard, isBlockedCompany } from "../blocklist.js";
 import { BOARD_REGISTRY } from "../board-registry.js";
+import { careersSiteDomainTaken } from "../careers-registry.js";
+import { normaliseCareersToken } from "../connectors/careers-site.js";
 import { isSupportedAts } from "../connectors/index.js";
 import { USER_AGENT } from "../http.js";
+import { registrableDomain } from "../logo-domain.js";
 import { parseCsv, parseOpenAtsFeed, parseSeedCsv, SEED_CSV_SYSTEMS } from "../seeds.js";
-import { prettifyToken } from "../util.js";
+import { prettifyToken, safeUrl } from "../util.js";
 
 /** A board a source knows about, in our token format. `name` is null when the source does not say it. */
 export type CandidateBoard = { atsType: AtsType; token: string; name: string | null };
@@ -44,8 +50,9 @@ export interface CandidateSource {
   list(ctx: SourceContext): Promise<CandidateBoard[]>;
 }
 
-/** Job systems discovery reads: the live ones whose board token is a plain slug. */
-export const DISCOVERY_ATS: readonly AtsType[] = (["greenhouse", "lever", "ashby", "workable", "rippling"] as const).filter((t) => isSupportedAts(t));
+/** Job systems discovery reads: the live ones whose board token is a plain slug, plus careers-site (own careers pages). */
+export const DISCOVERY_ATS: readonly AtsType[] =
+  (["greenhouse", "lever", "ashby", "workable", "rippling", "careers-site"] as const).filter((t) => isSupportedAts(t));
 
 const SLUG_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$/;
 const slug = (raw: unknown): string | null => (typeof raw === "string" && SLUG_RE.test(raw.trim()) ? raw.trim() : null);
@@ -157,6 +164,59 @@ export const openJobsSource: CandidateSource = {
   },
 };
 
+/**
+ * career-ops-hq/career-ops `employers/boards/<ats>/<initial>.ndjson`: one `{ats, board, careers_url, name, website, ...}`
+ * per line. A row is a careers-site candidate when its system has no live connector here (`isSupportedAts`; a parked
+ * one like SmartRecruiters counts as no connector) and the board sits on the employer's own domain: the registrable
+ * domain of `careers_url` equals `website` — the check the Phenom, SuccessFactors and PeopleSoft rows pass (their
+ * `own_domain_mark` is how the registry itself confirms those). Retired rows are skipped. The token is the normalised
+ * careers URL; the employer's domain is that URL's registrable domain, which is all `careersSiteDomainTaken` needs.
+ */
+export function parseCareerOpsNdjson(text: string): CandidateBoard[] {
+  const out: CandidateBoard[] = [];
+  for (const line of text.split("\n")) {
+    if (!line.trim()) continue;
+    let row: Record<string, unknown>;
+    try { row = JSON.parse(line); } catch { continue; }
+    if (row.retired === true) continue;
+    const ats = typeof row.ats === "string" ? row.ats.trim().toLowerCase() : "";
+    if (isSupportedAts(ats)) continue; // a system we have a live connector for: that connector owns the board
+    const url = typeof row.careers_url === "string" ? row.careers_url : "";
+    const website = typeof row.website === "string" ? row.website : "";
+    const boardDomain = registrableDomain(safeUrl(url)?.hostname ?? "")?.domain ?? null;
+    const siteDomain = registrableDomain(website)?.domain ?? null;
+    if (!boardDomain || boardDomain !== siteDomain) continue; // the board must sit on the employer's own domain
+    const token = normaliseCareersToken(url);
+    if (!token) continue;
+    const name = typeof row.name === "string" && row.name.trim() ? row.name.trim() : null;
+    out.push({ atsType: "careers-site", token, name });
+  }
+  return out;
+}
+
+/** The career-ops ats folders whose system has no live connector here (greenhouse, lever, ashby, workable, rippling, recruitee, teamtailor, personio, bamboohr, breezy, pinpoint and workday are live and skipped; icims has no folder there). */
+export const CAREER_OPS_ATS: readonly string[] = [
+  "applicantpro", "clearcompany", "csod", "homerun", "jazzhr", "join", "oraclecloud", "peoplesoft", "phenom", "smartrecruiters", "successfactors",
+];
+/** A board file covers one initial of the board id (`a.ndjson` ... `z.ndjson`, `0.ndjson` ... `9.ndjson`). */
+const CAREER_OPS_INITIALS = "0123456789abcdefghijklmnopqrstuvwxyz".split("");
+
+export const careerOpsSource: CandidateSource = {
+  id: "seed:career-ops",
+  licence: "career-ops-hq/career-ops: code MIT, employers/ data CC BY 4.0",
+  disabledReason: always,
+  async list({ download }) {
+    const out: CandidateBoard[] = [];
+    for (const ats of CAREER_OPS_ATS) {
+      for (const initial of CAREER_OPS_INITIALS) {
+        const text = await download(`${RAW}/career-ops-hq/career-ops/main/employers/boards/${ats}/${initial}.ndjson`);
+        if (text) out.push(...parseCareerOpsNdjson(text));
+      }
+    }
+    return out;
+  },
+};
+
 /** The curated registry (board-registry.ts): listed so its boards are scored like the rest and give the "before" numbers. */
 export const registrySource: CandidateSource = {
   id: "registry",
@@ -191,7 +251,7 @@ export const tregSource: CandidateSource = {
 
 /** Every source, best first: when two list the same board, the first one is recorded first. */
 export const CANDIDATE_SOURCES: readonly CandidateSource[] = [
-  registrySource, userSource, openAtsFeedSource, atsDirectorySource, atsCompanySlugsSource, openJobsSource, atsScrapersSource, tregSource,
+  registrySource, userSource, openAtsFeedSource, atsDirectorySource, atsCompanySlugsSource, openJobsSource, atsScrapersSource, careerOpsSource, tregSource,
 ];
 
 /** A download that sends our User-Agent, waits `gapMs` after each file, and treats 404 as absent. */
@@ -215,8 +275,10 @@ const key = (atsType: string, token: string) => `${atsType}|${token.toLowerCase(
 /**
  * List every source and store the boards in `board_candidates`. A board already listed by an earlier source (in any
  * letter case) only gains the source's id. A board that is already live in `companies` (active or on probation) is
- * stored as `promoted` and linked, so it is scored but never promoted twice. Blocklisted boards and systems outside
- * DISCOVERY_ATS are skipped. A disabled source is reported and not called; a failing one is reported and the rest go on.
+ * stored as `promoted` and linked, so it is scored but never promoted twice. A careers-site candidate whose employer's
+ * domain is already carried by any `companies` row (`careersSiteDomainTaken`) is skipped, so a company covered by an
+ * ATS board is never also read as a careers site. Blocklisted boards and systems outside DISCOVERY_ATS are skipped.
+ * A disabled source is reported and not called; a failing one is reported and the rest go on.
  */
 export async function loadCandidates(db: Db, sources: readonly CandidateSource[], ctx: Omit<SourceContext, "db">): Promise<SourceLoad[]> {
   const report: SourceLoad[] = [];
@@ -244,6 +306,10 @@ export async function loadCandidates(db: Db, sources: readonly CandidateSource[]
     for (const b of boards) {
       const name = b.name ?? prettifyToken(b.token);
       if (!DISCOVERY_ATS.includes(b.atsType) || isBlockedBoard(b.atsType, b.token) || isBlockedCompany({ name, token: b.token })) { load.skipped++; continue; }
+      if (b.atsType === "careers-site") {
+        const domain = registrableDomain(safeUrl(b.token)?.hostname ?? "")?.domain ?? null;
+        if (!domain || await careersSiteDomainTaken(db, domain)) { load.skipped++; continue; }
+      }
       const k = key(b.atsType, b.token);
       const seen = known.get(k);
       if (seen) {

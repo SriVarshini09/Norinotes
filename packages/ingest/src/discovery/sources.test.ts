@@ -1,10 +1,13 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { boardCandidates, companies } from "@norinote/db";
 import { createTestDb, type TestDb } from "@norinote/db/testing";
+import { readFileSync } from "node:fs";
 import {
-  CANDIDATE_SOURCES, loadCandidates, parseAtsCompanySlugs, parseAtsDirectory, parseOpenJobsSlugs, politeDownload, tregSource,
-  userSource, type CandidateSource,
+  CAREER_OPS_ATS, CANDIDATE_SOURCES, careerOpsSource, loadCandidates, parseAtsCompanySlugs, parseAtsDirectory,
+  parseCareerOpsNdjson, parseOpenJobsSlugs, politeDownload, tregSource, userSource, type CandidateSource,
 } from "./sources.js";
+
+const fx = (name: string) => readFileSync(new URL(`../__fixtures__/${name}`, import.meta.url), "utf8");
 
 describe("parseAtsDirectory", () => {
   it("keeps boards a probe confirmed, skips dead, unconfirmed, EU-host and other-system rows", () => {
@@ -131,11 +134,54 @@ describe("loadCandidates", () => {
     expect(rows.map((r) => [r.atsToken, r.status, r.sources])).toEqual([["added", "promoted", ["user"]]]);
   });
 
+  it("never adds a careers-site candidate for a domain a companies row already carries", async () => {
+    await t.db.insert(companies).values([
+      { name: "Acmeo", atsType: "greenhouse", atsToken: "acmeo", domain: "acmeo.example" },
+      { name: "Kuehne", atsType: "careers-site", atsToken: "https://acmeo.example/jobs" },
+    ]);
+    const cs = (token: string, name: string): CandidateSource => ({
+      id: "seed:career-ops", licence: "test", disabledReason: () => null,
+      list: async () => [{ atsType: "careers-site", token, name }],
+    });
+    const report = await loadCandidates(t.db, [cs("https://careers.acmeo.example", "Acmeo"), cs("https://careers.nordwind.example", "Nordwind")], ctx);
+    expect(report.map((r) => r.skipped)).toEqual([1, 0]);
+    const rows = await t.db.select().from(boardCandidates);
+    expect(rows.map((r) => r.atsToken)).toEqual(["https://careers.nordwind.example"]);
+  });
+
   it("reports a disabled source without calling it and goes on after a failing one", async () => {
     const failing: CandidateSource = { id: "seed:broken", licence: "test", disabledReason: () => null, list: async () => { throw new Error("offline"); } };
     const report = await loadCandidates(t.db, [tregSource, failing, listing("seed:a", [{ atsType: "lever", token: "ok" }])], ctx);
     expect(report[0]).toMatchObject({ source: "aggregator:treg", disabled: expect.stringMatching(/TREG_API_KEY/), listed: 0 });
     expect(report[1]).toMatchObject({ source: "seed:broken", error: "offline" });
     expect(report[2]).toMatchObject({ source: "seed:a", added: 1 });
+  });
+});
+
+describe("parseCareerOpsNdjson", () => {
+  it("keeps own-domain boards of systems without a live connector, and skips the rest", () => {
+    expect(parseCareerOpsNdjson(fx("career-ops.ndjson"))).toEqual([
+      { atsType: "careers-site", token: "https://careers.acmeo.example", name: "Acmeo" },
+      { atsType: "careers-site", token: "https://jobs.nordwind.example", name: "Nordwind" },
+      { atsType: "careers-site", token: "https://careers.borealis.example", name: "Borealis" },
+    ]);
+  });
+
+  it("the source downloads one board file at a time from the career-ops registry", async () => {
+    const asked: string[] = [];
+    const boards = await careerOpsSource.list({
+      db: null as never,
+      download: async (url) => {
+        asked.push(url);
+        return url.endsWith("/boards/phenom/p.ndjson") ? fx("career-ops.ndjson") : null;
+      },
+      env: {},
+    });
+    expect(boards.map((b) => b.token)).toEqual([
+      "https://careers.acmeo.example", "https://jobs.nordwind.example", "https://careers.borealis.example",
+    ]);
+    expect(asked.every((u) => u.startsWith("https://raw.githubusercontent.com/career-ops-hq/career-ops/main/employers/boards/"))).toBe(true);
+    expect(asked).toHaveLength(CAREER_OPS_ATS.length * 36); // one file per ats folder and board initial; the misses answer 404
+    expect(careerOpsSource.licence).toContain("CC BY 4.0");
   });
 });
