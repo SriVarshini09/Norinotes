@@ -257,7 +257,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <PanelContext.Provider value={ctx}>
       <div data-rail={folded ? "icons" : "open"} className={`app-theme min-h-svh bg-bg text-ink tablet:grid tablet:grid-cols-[72px_minmax(0,1fr)] ${folded ? (panel ? "laptop:grid-cols-[72px_minmax(0,1fr)_420px]" : "") : panel ? "laptop:grid-cols-[248px_minmax(0,1fr)_420px]" : "laptop:grid-cols-[248px_minmax(0,1fr)]"}`}>
         {/* Rail (768+): icons only up to 1024 (or folded), then labels, counts, Nori's seat and the account. */}
-        <nav aria-label="Dashboard" className={`sticky top-0 flex h-svh flex-col gap-1.5 border-r-[1.5px] border-line bg-surface-2 px-3 py-5 max-tablet:hidden ${folded ? "" : "laptop:px-4"}`}>
+        <nav aria-label="Dashboard" className={`sticky top-0 z-[30] flex h-svh flex-col gap-1.5 border-r-[1.5px] border-line bg-surface-2 px-3 py-5 max-tablet:hidden ${folded ? "" : "laptop:px-4"}`}>
           <div className={`mb-4 flex items-center justify-between gap-1 ${folded ? "flex-col" : ""}`}>
             <Link href="/overview" className="flex min-h-11 items-center gap-2 px-2 no-underline" aria-label="Norinote, Overview">
               {/* eslint-disable-next-line @next/next/no-img-element -- a 32 px static icon; next/image adds nothing here */}
