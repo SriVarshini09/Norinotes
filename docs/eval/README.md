@@ -46,6 +46,14 @@ Used for the cross-ATS end-to-end verification (PRE-55 / NORI-26, report in the 
 The two outputs are joined by target id (`token-jobid`): `verify-decisions` says what the pipeline would do, the
 apply-live run says what filling actually looks like.
 
+## The calibration fixtures (`scripts/eval/fixtures/calibration.json`)
+
+A synthetic, fully labelled calibration set for the fit scale (PRE-61): synthetic on-lane postings across function
+families and seniority bands, each with three constructed candidates — strong, plausible, weak — as career-graph
+points. Labels are re-derived by a deterministic check in the builder (exact skill coverage, years, family, level),
+not by model judgement. Rebuild with `npx tsx scripts/eval/calibration-build.mts --db <pglite dir>` (needs a model
+key; spend is capped by the ledger). No real posting text, company or person is stored.
+
 ## Older eval scripts (`scripts/eval/`)
 
 `apply-live.mts` and the fixture-based runs predate the verify harness; `*-live.mts`/`*-targets.mts` pairs per system
