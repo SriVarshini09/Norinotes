@@ -1,0 +1,28 @@
+Priya Natarajan
+priya.natarajan@example.com | (858) 555-0165 | San Diego, CA
+github.com/pnatarajan
+
+SUMMARY
+Product-minded data analyst. Experience across analytics, research and product.
+
+EXPERIENCE
+Data Analyst | Copperline Health | Jun 2023 - Present
+- Own the patient-access dashboard (Tableau, SQL) used by 12 clinics; reduced report turnaround from 5 days to 1.
+- Built a no-show prediction model in Python that cut missed appointments by 9%.
+
+Product Analytics Intern | Fernwood Software | Summer 2023
+- Ran A/B tests on the onboarding funnel for 40K monthly users; two experiments shipped.
+
+Research Assistant | UC San Diego, Rady School | Fall 2021 - Spring 2023
+- Analyzed survey data (R, Stata) for 3 published papers on healthcare access.
+
+Marketing Coordinator | Northgate Outfitters | Jan 2021 - Aug 2021
+- Managed email campaigns for 200K subscribers; open rate up 15%.
+
+EDUCATION
+B.A. in Economics, Minor in Statistics, UC San Diego, 2018 - 2022
+
+Certificate in Data Analytics | San Diego Extension Program | 2022
+
+SKILLS
+SQL, Python, Tableau, R, Stata, Excel, A/B Testing

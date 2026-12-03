@@ -2,7 +2,7 @@ export { extractResumeText, SCANNED_PDF_ERROR } from "./extract.js";
 export type { ResumeFile, ExtractedResume, ExtractedLink } from "./extract.js";
 export { parseContact, parseLocation } from "./contact.js";
 export type { Contact } from "./contact.js";
-export { RESUME_READ_BASIC, buildCareerPoints, addFact, draftsFromModel, draftsFromText, ResumeGraphSchema, FactSchema } from "./build.js";
+export { RESUME_READ_BASIC, buildCareerPoints, addFact, draftsFromModel, draftsFromText, ResumeGraphSchema, FactSchema, RESUME_SYSTEM, FACT_SYSTEM } from "./build.js";
 export type { BuildResult, FactResult } from "./build.js";
 export { heuristicPoints, certificationSections } from "./heuristic.js";
 export { certificationsFromSections } from "./certifications.js";

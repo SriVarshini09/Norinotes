@@ -1,0 +1,29 @@
+Nathan Cole
+nathan.cole@example.com | (917) 555-0143 | New York, NY
+linkedin.com/in/nathancole
+
+SUMMARY
+Investment analyst with 7 years across public equities and corporate finance. CFA Level II candidate.
+
+EXPERIENCE
+Senior Equity Analyst | Parkman Asset Management | May 2022 - Present
+- Cover a $900M industrials sleeve; 14 positions. Recommended 6 new positions in 2025, of which 5 outperformed the benchmark.
+- Built the fund's earnings-surprise model in Python and Excel; adopted by 4 analysts.
+
+Investment Analyst | Parkman Asset Management | Jul 2019 - May 2022
+- Modeled 60 LBO and merger cases per year; two deals closed at a combined $310M.
+
+Corporate Finance Analyst | Delmore Industrial Group | Jun 2017 - Jun 2019
+- Owned the quarterly board deck and a $45M annual budget; ran the 13-week cash forecast.
+
+Financial Planning Intern | Delmore Industrial Group | Jun 2016 - Aug 2016
+
+EDUCATION
+B.S. in Finance, Summa Cum Laude, Fordham University, 2013 - 2017
+
+LICENSES AND CERTIFICATIONS
+CFA Level II candidate (Level I passed 2023)
+Bloomberg Market Concepts, 2017
+
+SKILLS
+Financial Modeling, Valuation, Excel, Python, SQL, Bloomberg Terminal, Capital Markets

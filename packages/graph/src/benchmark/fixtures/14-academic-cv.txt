@@ -1,0 +1,30 @@
+Dr. Ian Osei
+ian.osei@example.com | (313) 555-0114 | Ann Arbor, MI
+ianosei.example.com
+
+RESEARCH INTERESTS
+Distributed machine learning systems, model serving, systems for ML.
+
+APPOINTMENTS
+Postdoctoral Research Fellow | University of Michigan, EECS | Sep 2024 - Present
+- Serving-systems research with Prof. R. Bhatt; 2 papers under review at OSDI.
+
+Graduate Research Assistant | University of Michigan, CSE | Sep 2019 - Aug 2024
+- Designed a parameter-server for federated learning evaluated on 200 clients.
+- Teaching Fellow for EECS 482 (Operating Systems), 4 semesters.
+
+Software Engineering Intern | Westgate Cloud | May 2022 - Aug 2022
+- Built a benchmark harness for GPU scheduling; results adopted into an internal paper.
+
+EDUCATION
+Ph.D. in Computer Science and Engineering, University of Michigan, 2019 - 2024
+Thesis: Scheduling for Distributed ML Training.
+M.S. in Computer Science, University of Michigan, 2019
+B.Eng. in Computer Engineering, Kwame Nkrumah University, 2014 - 2018
+
+SELECTED PUBLICATIONS
+I. Osei and R. Bhatt, "Straggler-Aware AllReduce for Heterogeneous Clusters," HotCloud 2024.
+I. Osei et al., "Federated Evaluation at Scale," MLSys Workshop 2023.
+
+SKILLS
+Python, PyTorch, CUDA, Kubernetes, Linux, C++, Distributed Systems

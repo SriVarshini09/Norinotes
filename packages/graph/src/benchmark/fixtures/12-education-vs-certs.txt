@@ -1,0 +1,26 @@
+Lena Fischer
+lena.fischer@example.com | (404) 555-0126 | Atlanta, GA
+linkedin.com/in/lenafischer
+
+PROFILE
+Data analyst moving from reporting into product analytics. AWS re/Start graduate.
+
+EXPERIENCE
+Business Analyst | Magnolia Freight | Feb 2022 - Present
+- Own the weekly operations report suite (SQL, Power BI) for 5 regional managers; automated 14 of 17 manual reports.
+- Built a load-factor forecast in Python that improved trailer utilization 7%.
+
+Data Analytics Resident | AWS re/Start Program | Jun 2021 - Dec 2021
+- 12-week cloud and data program: Python, SQL, Linux, AWS fundamentals.
+- Capstone: a churn dashboard for a sample telecom dataset in Tableau.
+
+Office Manager | Harbor Street Dental | Jun 2018 - May 2021
+- Ran scheduling and billing for 90 patients per week; moved the practice from paper to an EHR system.
+
+EDUCATION AND CERTIFICATIONS
+AWS Certified Cloud Practitioner, 2022
+Google Data Analytics Professional Certificate, 2021
+B.A. in Economics, Georgia State University, 2014 - 2018
+
+SKILLS
+SQL, Python, Power BI, Tableau, Excel

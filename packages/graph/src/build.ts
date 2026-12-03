@@ -47,7 +47,7 @@ const FactPoint = ModelPoint.omit({ source_quote: true }).extend({ kind: z.enum(
 export const FactSchema = z.object({ points: z.array(FactPoint) });
 
 /** Stable instructions: identical on every call so the vendor's prompt cache applies. */
-const RESUME_SYSTEM = `You turn a resume into a career graph for a job-matching system. Return JSON only.
+export const RESUME_SYSTEM = `You turn a resume into a career graph for a job-matching system. Return JSON only.
 
 Groups:
 - roles: each job or internship held (title, employer, dates). text = what they did, in the resume's own words, condensed.
@@ -67,7 +67,7 @@ Rules for every point:
 - metrics: every number that proves impact, with value, unit ("%", "USD", "x", "users", "ms"...) and measures (a few words: what the number measures).
 - Keep roles and achievements separate: a role summarises the job; an achievement is one quantified bullet.`;
 
-const FACT_SYSTEM = `You turn one free-text fact a person tells about their own career into one or more career points. Return JSON only.
+export const FACT_SYSTEM = `You turn one free-text fact a person tells about their own career into one or more career points. Return JSON only.
 
 - Use only what the person wrote. Never add employers, dates, numbers, tools or claims they did not state.
 - One point per distinct thing (a role, a project, a result, a degree, a skill group). Most facts are one point.

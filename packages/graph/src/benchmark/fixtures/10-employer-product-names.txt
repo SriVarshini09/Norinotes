@@ -1,0 +1,29 @@
+Sofia Reyes
+sofia.reyes@example.com | (425) 555-0103 | Bellevue, WA
+linkedin.com/in/sofiareyes
+
+EXPERIENCE
+Cloud Infrastructure Engineer, Google Cloud | Google | Feb 2022 - Present
+- Work on the Cloud Monitoring team: built alerting rules that cut false pages by 31% for 10K customers.
+- Shipped the log-exclusion API used by 4,000 customers.
+
+Site Reliability Engineer, Azure | Microsoft | Jul 2019 - Jan 2022
+- Ran capacity planning for Azure Kubernetes Service regions serving 200K clusters.
+- Automated failover drills in Go; recovery time cut from 40 to 12 minutes.
+
+Cloud Support Engineer, AWS | Amazon Web Services | Sep 2017 - Jun 2019
+- Troubleshot EC2 and S3 escalations for enterprise customers; wrote 18 runbooks still in use.
+
+Software Engineer | Lakeview Systems | Jul 2016 - Aug 2017
+- Built billing integrations in Java for 3 enterprise clients.
+
+EDUCATION
+B.S. in Computer Engineering, University of Washington, 2012 - 2016
+
+CERTIFICATIONS
+Google Cloud Certified Professional Cloud Architect, 2023
+AWS Certified SysOps Administrator - Associate, 2018
+CKA, 2020
+
+SKILLS
+Kubernetes, Terraform, Go, Java, Prometheus, Grafana, AWS, Google Cloud, Azure

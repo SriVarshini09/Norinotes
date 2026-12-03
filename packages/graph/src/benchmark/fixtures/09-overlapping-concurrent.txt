@@ -1,0 +1,26 @@
+Jonas Weber
+jonas.weber@example.com | (720) 555-0192 | Denver, CO
+linkedin.com/in/jonasweber | jonasweber.dev
+
+EXPERIENCE
+Founder & CEO | Trailmix Software | Jan 2024 - Present
+- Building a trail-conditioning app for hikers; 8,500 monthly active users, $4K MRR.
+
+Senior Backend Engineer | Ridgeline Interactive | Nov 2021 - Present
+- Own the matchmaking service (Go, Redis) handling 2M requests per day.
+- Reduced p99 latency 38% with connection pooling and a queue rewrite.
+
+Backend Engineer | Ridgeline Interactive | Mar 2020 - Nov 2021
+- Built the guild system for a game with 500K players; 3 services in Go.
+
+Software Engineer | Arbor & Lane Consulting | Aug 2018 - Feb 2020
+- Client work in Ruby on Rails and JavaScript: 6 shipping projects.
+
+Junior Developer | Haze Studio | Jun 2017 - Jul 2018
+- PHP and MySQL maintenance for 12 small business sites.
+
+EDUCATION
+B.S. in Computer Science, University of Colorado Boulder, 2013 - 2017
+
+SKILLS
+Go, Ruby on Rails, JavaScript, Redis, MySQL, PHP, PostgreSQL, Product Management

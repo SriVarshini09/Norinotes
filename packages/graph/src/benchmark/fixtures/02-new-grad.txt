@@ -1,0 +1,26 @@
+RILEY CHEN
+riley.chen@example.com | (617) 555-0134 | Cambridge, MA
+github.com/rileychen
+
+EDUCATION
+B.S. in Computer Science, Tufts University, Sep 2022 - May 2026
+GPA 3.8/4.0. Coursework: Distributed Systems, Machine Learning, Compilers.
+
+EXPERIENCE
+Software Engineering Intern | Palisade Networks | Jun 2025 - Aug 2025
+- Built a Go microservice that validates webhook payloads, handling 50K requests per day.
+- Added integration tests (pytest) that raised coverage from 41% to 87%.
+
+Software Engineering Intern | Palisade Networks | Jun 2024 - Aug 2024
+- Wrote a TypeScript CLI that cut environment setup time for new hires from 2 days to 2 hours.
+
+Teaching Assistant, Data Structures | Tufts University | Sep 2024 - Dec 2024
+- Led weekly labs for 30 students and graded 120 assignments per week.
+
+PROJECTS
+Course Planner | React, FastAPI | 2025
+- Scheduling app used by 400 students; deployed on Fly.io with PostgreSQL.
+
+SKILLS
+Languages: Python, TypeScript, Go
+Tools: PostgreSQL, Docker, Git, pytest

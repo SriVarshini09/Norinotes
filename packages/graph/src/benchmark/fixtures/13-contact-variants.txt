@@ -1,0 +1,34 @@
+Nadia Petrov, CPA
+Phone: (646) 555-0188
+Email: nadia.petrov@example.com
+Location: Brooklyn, NY
+LinkedIn: linkedin.com/in/nadiapetrov
+Website: https://nadiapetrov.me
+GitHub: github.com/npetrov
+
+Contact: nadia.petrov.work@example.com
+
+SUMMARY
+Accounting manager, 8 years in manufacturing and retail.
+
+EXPERIENCE
+Accounting Manager | Hartwell Manufacturing | Apr 2021 - Present
+- Lead a team of 5 accountants; own the monthly close for a $180M revenue company, closing in 4 business days.
+- Implemented NetSuite; cut manual journal entries by 70%.
+
+Senior Accountant | Bloomfield Retail Group | Jul 2018 - Mar 2021
+- Managed the monthly close for 40 retail entities; reduced consolidation time 3 weeks to 4 days.
+- Led the ASC 842 lease accounting adoption.
+
+Staff Accountant | Bloomfield Retail Group | Aug 2016 - Jun 2018
+- Reconciliations and sales tax filings for 12 states.
+
+EDUCATION
+B.S. in Accounting, Baruch College, 2012 - 2016
+
+LICENSES AND CERTIFICATIONS
+Certified Public Accountant (CPA), New York, issued 2018
+Excel Expert Certification, Microsoft, 2020
+
+SKILLS
+NetSuite, Excel, SQL, SAP, ASC 842, Month-End Close

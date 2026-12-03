@@ -1,0 +1,25 @@
+Ethan Kowalski
+ethan.kowalski@example.com | (608) 555-0171 | Madison, WI
+github.com/ekowalski
+
+EXPERIENCE
+Backend Engineer | Timberline Data | Jan 2023 - Present
+- Built the streaming ingestion layer with Kafka and Flink, moving 90 TB per month for 6 enterprise tenants.
+- Wrote the dead-letter reprocessing service in Rust; recovered 12K failed events per week automatically.
+- Tuned PostgreSQL partitioning so the nightly compaction finished in 11 minutes instead of 3 hours.
+
+Software Engineer | Timberline Data | Jan 2021 - Dec 2022
+- Added gRPC endpoints for the billing service in Go; handled 300 requests per second at p95 under 80 ms.
+- Introduced OpenTelemetry tracing across 8 services.
+
+QA Engineer | Pivotal Games | May 2019 - Dec 2020
+- Automated regression suites in Python (pytest) for a live game with 900K players.
+
+EDUCATION
+B.S. in Computer Science, University of Wisconsin-Madison, 2015 - 2019
+
+CERTIFICATIONS
+CKAD (Certified Kubernetes Application Developer), 2022
+
+INTERESTS
+Ultimate frisbee, home espresso

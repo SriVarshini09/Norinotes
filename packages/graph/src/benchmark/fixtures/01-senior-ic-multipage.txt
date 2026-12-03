@@ -1,0 +1,32 @@
+Marcus Bell
+marcus.bell@example.com | (206) 555-0177 | Seattle, WA
+linkedin.com/in/marcusbell | github.com/marcusbell
+
+EXPERIENCE
+Staff Engineer, Payments Platform | Northwind Retail Group | Mar 2021 - Present
+- Own the payments processing platform (2.3M transactions/day); led migration of 40 services to Kubernetes, cutting deploy time by 60%.
+- Designed an idempotent ledger in Go and PostgreSQL that reduced double-charges by 99.2% ($1.4M per year recovered).
+- Mentor a team of 6 engineers and run the on-call rotation for 12 services.
+
+Senior Software Engineer | Halcyon Systems | Aug 2018 - Feb 2021
+- Built the event pipeline (Kafka, Flink) that served 800M events per day at p99 under 90 ms.
+- Cut AWS spend by 34% ($780K per year) by moving batch workloads to spot instances.
+
+Software Engineer | Halcyon Systems | Jun 2016 - Aug 2018
+- Shipped the internal feature-flag service used by 40 teams.
+- Rewrote the billing reconciler in TypeScript and cut the nightly runtime from 6 hours to 40 minutes.
+
+Software Engineer | Bluestone Analytics | Jul 2014 - May 2016
+- Built data ingestion for clinical trial data (Python, Airflow) on a team of 4.
+
+EDUCATION
+B.S. Computer Science, University of Washington, 2010 - 2014
+
+CERTIFICATIONS
+CKA (Certified Kubernetes Administrator), 2022
+AWS Certified Solutions Architect - Associate, 2020
+
+SKILLS
+Languages: Go, TypeScript, Python, SQL
+Infrastructure: Kubernetes, Docker, Terraform, Kafka, Flink, PostgreSQL, AWS
+Databases: PostgreSQL, Redis, DynamoDB

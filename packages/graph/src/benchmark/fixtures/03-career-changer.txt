@@ -1,0 +1,31 @@
+Amara Diallo
+amara.diallo@example.com | (312) 555-0189 | Chicago, IL
+linkedin.com/in/amaradiallo
+
+SUMMARY
+High school science teacher transitioning into software engineering. Completed a full-time bootcamp and one year of professional development experience.
+
+EXPERIENCE
+Junior Software Developer | Larkspur Logistics | Mar 2025 - Present
+- Build internal dashboards in React and TypeScript for a team of 3; shipped an inventory tracker that cut stock-out incidents by 22%.
+- Wrote PostgreSQL migrations and REST endpoints (Express) for the routing module.
+
+Software Engineering Fellow | Blueprint Bootcamp | Jun 2024 - Dec 2024
+- 480-hour full-stack program: JavaScript, React, Node.js, PostgreSQL, Git.
+- Capstone: a mentor-matching app with 1,200 registered users.
+
+Science Teacher, 9th-12th Grade | Eastfield Unified School District | Aug 2017 - May 2024
+- Taught chemistry and physics to 150 students per year; department technology lead, managed a $30K lab budget.
+- Ran an after-school robotics club; secured $12K in grants over three years.
+
+EDUCATION
+M.A. in Teaching, Roosevelt University, 2016 - 2017
+B.S. in Chemistry, University of Illinois Urbana-Champaign, 2012 - 2016
+
+CERTIFICATIONS
+Illinois Professional Educator License, active through 2027
+
+SKILLS
+Languages: JavaScript, TypeScript, SQL
+Frameworks: React, Node.js, Express
+Other: Curriculum Design, Data Analysis, Excel

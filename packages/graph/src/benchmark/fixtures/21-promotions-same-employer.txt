@@ -1,0 +1,25 @@
+Owen Takahashi
+owen.takahashi@example.com | (206) 555-0193 | Seattle, WA | github.com/otakahashi
+
+EXPERIENCE
+Senior Software Engineer | Meridian Cloud | Apr 2022 - Present
+- Own the compute autoscaler for a cloud region with 60K virtual machines; cut over-provisioning by 28% ($2.3M per year).
+- Designed the burst-capacity marketplace that sells idle capacity to 300 customers.
+- Led the 5-person capacity team after two promotions in one year.
+
+Software Engineer | Meridian Cloud | May 2019 - Apr 2022
+- Built the VM placement engine in Go; scheduling throughput up 3.4x.
+- On-call lead for the compute control plane; mean time to recovery down from 45 to 14 minutes.
+
+Software Engineer | Cascadia Robotics | Aug 2016 - May 2019
+- Firmware and fleet telemetry for 12K warehouse robots (C++, MQTT).
+
+EDUCATION
+B.S. in Electrical Engineering, University of Washington, 2012 - 2016
+
+CERTIFICATIONS
+CKA (Certified Kubernetes Administrator), 2021
+AWS Certified Developer - Associate, 2019
+
+SKILLS
+Go, C++, Kubernetes, Terraform, MQTT, PostgreSQL, Redis, Prometheus
