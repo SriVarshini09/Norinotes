@@ -52,7 +52,7 @@ export async function startFixtureServer(inline: Record<string, string> = {}): P
 
 export const FORMS_DIR = path.join(FIXTURES_DIR, "forms");
 
-export type FormFixture = { id: string; ats: "greenhouse" | "lever" | "ashby"; company: string; jobId: string; url: string; title: string };
+export type FormFixture = { id: string; ats: "greenhouse" | "lever" | "ashby" | "workable" | "rippling"; company: string; jobId: string; url: string; title: string };
 
 /** The saved application pages (see scripts/eval/apply-fixtures.mts), from forms/manifest.json. */
 export async function formFixtures(): Promise<FormFixture[]> {
@@ -101,7 +101,7 @@ export async function startFormServer(): Promise<FormServer> {
         let html = await readFile(path.join(FORMS_DIR, `${id}.html`), "utf8");
         let options: Record<string, string[] | boolean> = {};
         try { options = comboOptionsFromGreenhouse(JSON.parse(await readFile(path.join(FORMS_DIR, `${id}.gh.json`), "utf8"))); } catch { /* not Greenhouse */ }
-        const inject = `<script>window.__fixtureOptions=${JSON.stringify(options).replace(/</g, "\u003c")};</script><script src="/__shim.js"></script>`;
+        const inject = `<script>window.__fixtureOptions=Object.assign(window.__fixtureOptions||{},${JSON.stringify(options).replace(/</g, "\u003c")});</script><script src="/__shim.js"></script>`;
         html = html.includes("</body>") ? html.replace("</body>", `${inject}</body>`) : html + inject;
         res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(html);
       } catch {

@@ -223,12 +223,17 @@ async function chosenText(page: Page, selector: string): Promise<string> {
   }).catch(() => "");
 }
 
-async function comboboxReadsBack(page: Page, f: DiscoveredField, picked: string): Promise<boolean> {
+async function comboboxReadsBack(page: Page, f: DiscoveredField, picked: string, before?: string): Promise<boolean> {
   const text = norm(await blockText(page, f.selector));
   if (text.includes(norm(picked).slice(0, 40))) return true;
   // Some pickers show a short form of the choice (the phone country shows "+1" for "United States +1").
   const shown = norm(await chosenText(page, f.selector));
-  return shown.length > 0 && norm(picked).includes(shown);
+  if (shown.length > 0 && norm(picked).includes(shown)) return true;
+  // A search-style combobox holds the choice in the input itself ("+1 US" for "+1 US - United States"): the typed
+  // filter had the same value, so only a change counts as a read-back.
+  if (before === undefined) return false;
+  const own = norm(await page.locator(f.selector).first().inputValue().catch(() => ""));
+  return own.length >= 2 && own !== norm(before ?? "") && (norm(picked).includes(own) || own.includes(norm(picked).slice(0, 40)));
 }
 
 /** react-select style: click, type a filter, wait for the visible listbox, click the option by text, read back. */
@@ -256,9 +261,10 @@ async function combobox(page: Page, f: DiscoveredField, value: string): Promise<
       const idx = want === DECLINE_MARK ? texts.findIndex((x) => DECLINE_RE.test(x)) : pickOption(texts, want);
       if (idx < 0) { lastError = `no option matching "${want}" among ${texts.length} (${texts.slice(0, 3).join(" | ").slice(0, 80)})`; await input.fill("").catch(() => {}); continue; }
       try {
+        const before = norm(await input.inputValue().catch(() => ""));
         await opts.nth(idx).click({ timeout: 3000 });
         const picked = texts[idx]!;
-        if (await until(() => comboboxReadsBack(page, f, picked), 1500)) { chosen.push(picked); done = true; }
+        if (await until(() => comboboxReadsBack(page, f, picked, before), 1500)) { chosen.push(picked); done = true; }
         else lastError = `"${picked}" did not read back`;
       } catch (err) {
         lastError = err instanceof Error ? err.message.split(/\r?\n/)[0]! : String(err);

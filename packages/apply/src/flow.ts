@@ -22,6 +22,11 @@ export type FlowOptions = {
   formUrl: (url: string) => string | null;
   /** Site-specific step before discovery (e.g. leave an embedding career page for the hosted form). */
   beforeDiscover?: (page: Page, ctx: DriverContext) => Promise<void>;
+  /**
+   * Site-specific read after each discovery pass: relabels fields the generic labels miss (an upload's widget text), tags
+   * the system's own widget shapes, and rewrites unstable keys to stable ones. Returns the fields the flow fills.
+   */
+  enrich?: (page: Page, fields: DiscoveredField[]) => Promise<DiscoveredField[]>;
   /** Selector of the first field to wait for after navigation. */
   firstField?: string;
 };
@@ -244,6 +249,7 @@ export async function fillFlow(page: Page, ctx: DriverContext, opts: FlowOptions
       await waitForHydration(page);
       fields = await discoverFields(page, preferred);
     }
+    if (opts.enrich) fields = await opts.enrich(page, fields);
     timings.discoverMs = Date.now() - td;
     ctx.onEvent("discovered", `Found ${fields.length} fields`, { fields: fields.map((f) => ({ label: f.label, kind: f.kind, required: f.required, widget: f.widget })) });
     if (fields.length) break;
@@ -299,7 +305,9 @@ export async function fillFlow(page: Page, ctx: DriverContext, opts: FlowOptions
     ctx.onEvent("next_page", `Going to page ${pageNo} of the form`);
     await next.click({ timeout: 4000 });
     await page.waitForFunction(`document.querySelectorAll(${JSON.stringify(FIELD_SEL)}).length > 0`, undefined, { timeout: 8000 }).catch(() => {});
-    fields = (await discoverFields(page, preferred)).filter((f) => !before.has(f.selector) || !all.filled.some((x) => x.label === f.label));
+    fields = await discoverFields(page, preferred);
+    if (opts.enrich) fields = await opts.enrich(page, fields);
+    fields = fields.filter((f) => !before.has(f.selector) || !all.filled.some((x) => x.label === f.label));
     if (!fields.length) break;
   }
   timings.filesMs = all.timings.filesMs;

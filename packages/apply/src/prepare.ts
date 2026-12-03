@@ -65,7 +65,10 @@ export async function loadFormSchema(applyUrl: string, deps: PrepareFormDeps, at
   const formUrl = driver.formUrl(applyUrl) ?? applyUrl;
   // A careers-site form sits on the company's own domain: robots.txt gates the read as it gates the walk.
   if (driver.name === "careers-site" && !(await robotsAllowsUrl(formUrl))) return null;
-  const fields = await readFormFromPage(deps.pool, formUrl, parsed?.ats ?? "form");
+  // A driver that reads its own form (Rippling's form sits behind its Apply button) replaces the shared reader.
+  const fields = driver.readForm
+    ? schemaFieldsFromDom(await (await deps.pool.run(`read-${parsed?.ats ?? "form"}`, (page) => driver.readForm!(page, formUrl), { timeoutMs: 60_000 })).value)
+    : await readFormFromPage(deps.pool, formUrl, parsed?.ats ?? "form");
   if (!fields.length) return null;
   // A careers-site form is its own system: the recipe is keyed by the company's host, like every page-read form.
   const ats: AtsName = driver.name === "careers-site" ? "careers-site" : parsed?.ats ?? "unknown";
@@ -76,14 +79,14 @@ export async function loadFormSchema(applyUrl: string, deps: PrepareFormDeps, at
  * Why Nori will not fill this form at all, decided from the apply URL alone: a job system it does not send through yet,
  * or a form with no driver. Null when the form is one Nori fills. `createPreparer` asks before it tailors, so a resume is
  * not tailored for a job Nori will only ever hand to the person. Workday is filled now: its form cannot be read ahead of
- * the click, but the driver fills the tenant's wizard after the person signs in.
+ * the click, but the driver fills the tenant's wizard after the person signs in. Workable is filled in the browser too.
  */
 export function applyYourselfReason(applyUrl: string, atsType?: string | null): string | null {
   // A job whose stored ATS Nori fills is fillable even when its address is the company's own page: the driver follows
   // that page to the form (an Ashby posting on a company careers site, an embedded Ashby form).
   const driver = driverForPosting(applyUrl, atsType);
-  if (driver && ["smartrecruiters", "workable", "icims"].includes(driver.name)) {
-    return NOT_YET_REASON(driver.name === "icims" ? "iCIMS" : driver.name === "smartrecruiters" ? "SmartRecruiters" : "Workable");
+  if (driver && ["smartrecruiters", "icims"].includes(driver.name)) {
+    return NOT_YET_REASON(driver.name === "icims" ? "iCIMS" : "SmartRecruiters");
   }
   if (!driver) return "This form type is not supported yet: open the posting and apply yourself.";
   return null;

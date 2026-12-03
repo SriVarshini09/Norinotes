@@ -1,5 +1,6 @@
 import type { Page } from "playwright";
 import type { PendingQuestion } from "@norinote/shared";
+import type { DiscoveredField } from "./form.js";
 import type { WidgetStrategy } from "./recipes.js";
 
 export type { PendingQuestion };
@@ -120,6 +121,12 @@ export interface Driver {
   detect(url: string): boolean;
   /** The application form's own address when it can be derived from the posting URL, else null. */
   formUrl(url: string): string | null;
+  /**
+   * Read the form's fields from the page without filling (prepare time). Absent: the shared reader opens formUrl and runs
+   * the generic discovery. A form that sits behind an "Apply" click, or needs the system's own field reading, defines its
+   * own; it navigates itself.
+   */
+  readForm?(page: Page, url: string): Promise<DiscoveredField[]>;
   /**
    * Whether the form can be read before the click (default true). False for a site whose form sits behind a sign-in, such
    * as Workday: there is nothing to read ahead of time, so the plan is filled page by page at the click.

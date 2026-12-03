@@ -258,5 +258,45 @@
   "id": "ashby-ramp-4859cd5e",
   "fetchedAt": "2026-11-03T05:57:47.890Z",
   "fields": 14
+ },
+ {
+  "ats": "workable",
+  "company": "albireo-energy",
+  "jobId": "DB7E7E5B7C",
+  "url": "https://apply.workable.com/albireo-energy/j/DB7E7E5B7C/apply/",
+  "title": "Account Executive",
+  "id": "workable-albireo-energy-DB7E7E5B",
+  "fetchedAt": "2026-12-01T22:18:23.479Z",
+  "fields": 24
+ },
+ {
+  "ats": "workable",
+  "company": "amprius",
+  "jobId": "50D1F790DC",
+  "url": "https://apply.workable.com/amprius/j/50D1F790DC/apply/",
+  "title": "Advanced (New Technology) Cell Engineer",
+  "id": "workable-amprius-50D1F790",
+  "fetchedAt": "2026-12-01T22:18:26.430Z",
+  "fields": 17
+ },
+ {
+  "ats": "workable",
+  "company": "andromeda-robotics",
+  "jobId": "2B14928226",
+  "url": "https://apply.workable.com/andromeda-robotics/j/2B14928226/apply/",
+  "title": "Business Operations Lead",
+  "id": "workable-andromeda-robotics-2B149282",
+  "fetchedAt": "2026-12-01T22:18:29.295Z",
+  "fields": 16
+ },
+ {
+  "ats": "workable",
+  "company": "berry-street",
+  "jobId": "4782C90943",
+  "url": "https://apply.workable.com/berry-street/j/4782C90943/apply/",
+  "title": "Head of Finance",
+  "id": "workable-berry-street-4782C909",
+  "fetchedAt": "2026-12-01T22:18:32.327Z",
+  "fields": 6
  }
 ]

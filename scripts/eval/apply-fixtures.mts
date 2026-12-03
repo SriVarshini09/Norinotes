@@ -1,19 +1,22 @@
 /**
- * Collects the apply-eval fixtures: real public application pages from Greenhouse, Lever and Ashby, rendered once in a
- * normal Chromium (images, fonts and media blocked), stripped of scripts, iframes, tracking, keys and the job description,
- * and saved with their stylesheets so field visibility replays faithfully. For Greenhouse the public form schema
- * (boards-api ...?questions=true, no key needed) is saved next to the page.
+ * Collects the apply-eval fixtures: real public application pages from Greenhouse, Lever, Ashby and Workable, rendered
+ * once in a normal Chromium (images, fonts and media blocked), stripped of scripts, iframes, tracking, keys and the job
+ * description, and saved with their stylesheets so field visibility replays faithfully. For Greenhouse the public form
+ * schema (boards-api ...?questions=true, no key needed) is saved next to the page; for Workable each combobox's option
+ * list is captured live and embedded as window.__fixtureOptions, which the replay shim serves.
  *
- *   npx tsx scripts/eval/apply-fixtures.mts [--per 9] [--only greenhouse,lever,ashby]
+ *   npx tsx scripts/eval/apply-fixtures.mts [--per 9] [--only greenhouse,lever,ashby,workable]
  *
  * Plain GETs with the project's polite fetch for the feeds; robots.txt is respected (never boards.greenhouse.io/embed/,
  * never jobs.ashbyhq.com/api/ directly). Nothing is filled or submitted. Output: packages/apply/src/fixtures/forms/.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Page } from "playwright";
 import { getJson, USER_AGENT } from "@norinote/ingest";
+import { discoverFields } from "@norinote/apply";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
@@ -23,11 +26,13 @@ const opt = (n: string, d?: string) => { const i = args.indexOf(`--${n}`); retur
 const PER = Number(opt("per", "9"));
 const ONLY = new Set((opt("only", "greenhouse,lever,ashby") ?? "").split(","));
 
-type Target = { ats: "greenhouse" | "lever" | "ashby"; company: string; jobId: string; url: string; title: string };
+type Target = { ats: "greenhouse" | "lever" | "ashby" | "workable"; company: string; jobId: string; url: string; title: string };
 
 const GH_BOARDS = ["discord", "gitlab", "figma", "robinhood", "cloudflare", "anthropic", "reddit", "airtable", "twilio", "stripe"];
 const LEVER_BOARDS = ["leverdemo", "palantir", "spotify", "shieldai", "zoox", "leverdemo", "palantir", "shieldai", "zoox", "leverdemo", "spotify"];
 const ASHBY_BOARDS = ["ramp", "notion", "linear", "openai", "vanta", "replit", "posthog", "cohere", "ramp"];
+/** Seeded Workable boards (packages/ingest/src/board-registry-discovered.ts), in token order. */
+const WORKABLE_BOARDS = ["albireo-energy", "amprius", "andromeda-robotics", "berry-street", "cintal", "conceptplus", "d-wave-quantum", "dgrsystems", "forterra", "mytra", "nikohealth", "north-point-hospitality", "rippling", "saliense", "widewail"];
 
 async function safeJson<T>(url: string): Promise<T | null> {
   try { return await getJson<T>(url, { timeoutMs: 30_000 }); } catch (err) { console.log(`feed failed: ${url}: ${err instanceof Error ? err.message : String(err)}`); return null; }
@@ -65,6 +70,24 @@ async function leverTargets(): Promise<Target[]> {
   return out;
 }
 
+async function workableTargets(): Promise<Target[]> {
+  const out: Target[] = [];
+  const used = new Map<string, number>();
+  for (const co of WORKABLE_BOARDS) {
+    if (out.length >= PER) break;
+    const list = await safeJson<{ jobs?: { shortcode?: string; title?: string; url?: string; locations?: { city?: string; country?: string }[] }[] }>(`https://apply.workable.com/api/v1/widget/accounts/${co}?details=true`);
+    const n = used.get(co) ?? 0;
+    // A different posting each time a board repeats; only postings with an application link are collected.
+    const jobs = (list?.jobs ?? []).filter((j) => j.shortcode);
+    const us = (j: { locations?: { city?: string; country?: string }[] }) => (j.locations ?? []).some((l) => /united states|usa|, us$/i.test(`${l.city ?? ""} ${l.country ?? ""}`));
+    const job = jobs.filter(us)[n] ?? jobs[n];
+    if (!job) continue;
+    used.set(co, n + 1);
+    out.push({ ats: "workable", company: co, jobId: job.shortcode!, url: `https://apply.workable.com/${co}/j/${job.shortcode!}/apply/`, title: job.title ?? "Untitled" });
+  }
+  return out;
+}
+
 async function ashbyTargets(): Promise<Target[]> {
   const out: Target[] = [];
   const used = new Map<string, number>();
@@ -76,6 +99,23 @@ async function ashbyTargets(): Promise<Target[]> {
     if (!job) continue;
     used.set(co, n + 1);
     out.push({ ats: "ashby", company: co, jobId: job.id, url: `${job.jobUrl}/application`, title: job.title.trim() });
+  }
+  return out;
+}
+
+/**
+ * Open every combobox on the form and save its option list, keyed by the field's id and name, for the replay shim.
+ * Nothing is filled; Escape closes each menu.
+ */
+async function captureComboboxOptions(page: Page, ats: "workable"): Promise<Record<string, string[]>> {
+  const preferred = FORM_SELECTORS[ats];
+  const fields = await discoverFields(page, preferred, { comboOptions: true });
+  const out: Record<string, string[]> = {};
+  for (const f of fields) {
+    if (f.widget !== "combobox" || f.widget === "location" || f.group === "phone_country") continue;
+    if (f.options?.length) {
+      for (const k of [f.id, f.name]) if (k) out[k] = f.options;
+    }
   }
   return out;
 }
@@ -116,9 +156,14 @@ const FORM_SELECTORS: Record<Target["ats"], string[]> = {
   greenhouse: ["form#application-form", "#application_form", "form.application--form"],
   lever: ["form#application-form", "form.application-form", "#application-form"],
   ashby: [".ashby-application-form-container", "form"],
+  workable: ["form"],
 };
 
 const ANALYTICS = /google-analytics|googletagmanager|doubleclick|segment\.(io|com)|hotjar|fullstory|mixpanel|amplitude|datadoghq|intercom|facebook\.net|linkedin\.com\/(px|li)|recruitics|clarity\.ms|sentry\.io/i;
+
+async function readManifest(): Promise<Array<Target & { id: string; fetchedAt: string; fields: number }>> {
+  try { return JSON.parse((await readFile(path.join(outDir, "manifest.json"), "utf8")) as string); } catch { return []; }
+}
 
 async function main() {
   mkdirSync(path.join(outDir, "css"), { recursive: true });
@@ -126,12 +171,13 @@ async function main() {
     ...(ONLY.has("greenhouse") ? await greenhouseTargets() : []),
     ...(ONLY.has("lever") ? await leverTargets() : []),
     ...(ONLY.has("ashby") ? await ashbyTargets() : []),
+    ...(ONLY.has("workable") ? await workableTargets() : []),
   ];
   console.log(`collecting ${targets.length} forms`);
   const browser = await chromium.launch();
-  const css: Record<string, Map<string, string>> = { greenhouse: new Map(), lever: new Map(), ashby: new Map() };
+  const css: Record<string, Map<string, string>> = { greenhouse: new Map(), lever: new Map(), ashby: new Map(), workable: new Map() };
   // Very large inline <style> blocks (Lever inlines its whole stylesheet) move to one shared file per system.
-  const inline: Record<string, Map<string, string>> = { greenhouse: new Map(), lever: new Map(), ashby: new Map() };
+  const inline: Record<string, Map<string, string>> = { greenhouse: new Map(), lever: new Map(), ashby: new Map(), workable: new Map() };
   const manifest: Array<Target & { id: string; fetchedAt: string; fields: number }> = [];
 
   for (const t of targets) {
@@ -156,6 +202,8 @@ async function main() {
       await page.locator("input:not([type=hidden]), textarea").first().waitFor({ timeout: 20_000 });
       await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
       let schema: unknown = null;
+      let options: Record<string, string[]> | null = null;
+      if (t.ats === "workable") options = await captureComboboxOptions(page, t.ats);
       if (t.ats === "greenhouse") {
         schema = await getJson(`https://boards-api.greenhouse.io/v1/boards/${t.company}/jobs/${t.jobId}?questions=true`);
         if (schema && typeof schema === "object") {
@@ -178,6 +226,7 @@ async function main() {
         return "";
       });
       if (moved) html = html.replace(`href="css/${t.ats}.css">`, `href="css/${t.ats}.css"><link rel="stylesheet" href="css/${t.ats}-inline.css">`);
+      if (options) html = html.replace("</body>", `<script>window.__fixtureOptions=${JSON.stringify(options).replace(/</g, "\u003c")};</script></body>`);
       writeFileSync(path.join(outDir, `${id}.html`), html);
       if (schema) writeFileSync(path.join(outDir, `${id}.gh.json`), JSON.stringify(schema, null, 1));
       manifest.push({ ...t, id, fetchedAt: new Date().toISOString(), fields });
@@ -198,8 +247,12 @@ async function main() {
     const extra = inline[ats];
     if (extra?.size) writeFileSync(path.join(outDir, "css", `${ats}-inline.css`), [...extra.values()].join("\n").replace(/@font-face\s*{[^}]*}/g, ""));
   }
-  writeFileSync(path.join(outDir, "manifest.json"), JSON.stringify(manifest, null, 1));
-  console.log(`saved ${manifest.length} fixtures`);
+  // The manifest keeps every system's entries: a collection run for one system must not drop the others'.
+  const previous = await readManifest();
+  const merged = new Map(previous.map((m) => [m.id, m]));
+  for (const m of manifest) merged.set(m.id, m);
+  writeFileSync(path.join(outDir, "manifest.json"), JSON.stringify([...merged.values()], null, 1));
+  console.log(`saved ${manifest.length} fixtures (${merged.size} in the manifest)`);
 }
 
 main().catch((err) => { console.error(err); process.exit(1); });

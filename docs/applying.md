@@ -6,7 +6,7 @@ submission only when `ALLOW_REAL_SUBMIT=true`; otherwise the form is filled and 
 ## Why a browser
 
 No job system offers a keyless submit API (checked on live pages, 2 Nov 2026): Greenhouse's application POST needs the
-employer's API key (401 without), Lever's needs an employer key, SmartRecruiters and Workable need partner tokens, and
+employer's API key (401 without), Lever's needs an employer key, SmartRecruiters and iCIMS need partner tokens, and
 Ashby's `/api/` path is disallowed by robots.txt (Norinote never calls it). So the browser is the only route. What can be
 read without a key is read before the click.
 
@@ -27,8 +27,8 @@ logged as an `apply_decision` run event. Otherwise it stays prepared for the per
 "Your call" with the decision's reason; a hard no gets no alert. `scripts/measure-fast-path.mts` times first_seen_at to the
 shortlist and to prepared.
 
-A job Nori never fills is settled before any of that: `applyYourselfReason` reads the apply URL (SmartRecruiters, Workable,
-iCIMS, a form with no driver) and the preparer parks the application with the plain reason, so no resume is tailored and no
+A job Nori never fills is settled before any of that: `applyYourselfReason` reads the apply URL (SmartRecruiters, iCIMS,
+a form with no driver) and the preparer parks the application with the plain reason, so no resume is tailored and no
 model call is made for a job the person sends themselves. A job whose hiring runs on the company's own site (atsType
 "careers-site") is never parked this way: its own driver fills it (below). Their resume for it is made only if they ask
 (`POST /api/applications/:id/resume`, queue `prepare.resume`, `tailorForApplication`), which is also how they get a fresh
@@ -40,9 +40,10 @@ copy later.
 1. **Schema.** Greenhouse publishes the whole form without a key:
    `GET https://boards-api.greenhouse.io/v1/boards/{token}/jobs/{id}?questions=true` (`first_name`, `last_name`, `email`,
    `phone`, `resume`, `question_<id>` with text, textarea, file, single and multi select; location, compliance,
-   demographic questions, GDPR consent). Lever and Ashby are read from the page in a warm browser context without filling
-   (`readFormFromPage`). Workday is parked at once (it needs an account per employer, which Norinote never creates);
-   SmartRecruiters, Workable and iCIMS are typed stubs that park with "not supported yet".
+   demographic questions, GDPR consent). Lever, Ashby and Workable are read from the page in a warm browser context
+   without filling (`readFormFromPage`, or the driver's own `readForm` when the form sits behind an Apply button).
+   Workday is parked at once (it needs an account per employer, which Norinote never creates); SmartRecruiters and iCIMS
+   are typed stubs that park with "not supported yet".
 2. **Recipe cache** (`form_recipes`, migration 0005). Fingerprint = sha256(ats, company token, sorted normalised
    `label|type|options`). It stores, per question, the profile slot and the widget strategy that worked; never an
    applicant's value (`saveRecipe` keeps only `labelKey, label, type, slot, strategy`). A hit skips classification; a
@@ -154,6 +155,13 @@ copy later.
   The wizard's first page is the tenant's sign-in: Norinote never types a password and never creates an account, so it
   parks as one step left with kind `account` (docs/state-machines.md). A tenant whose flow shows no form at all parks as
   `needs_user` with the clear message to apply there (`WORKDAY_REASON`), so nothing regresses for it.
+- **Workable** (drivers/workable.ts): the form is one client-rendered page at `apply.workable.com/{account}/j/{code}/apply`
+  (derived from the posting, no per-tenant map), read with the generic discovery and filled with the shared flow: contact
+  fields, an optional address block some boards ask, the resume upload relabelled from its section heading, and the
+  employer's own questions. Factual ones (years with a skill, salary expectation) come only from the person's own data;
+  a required question nobody can answer pends. The legacy `{company}.workable.com/jobs/{id}` boards are detected too;
+  their form sits on the posting page itself, so there is no separate address to derive. Run 1 (20 fresh US postings):
+  docs/eval/workable-run1.md.
 - **Fill** (fill.ts), in this order: files first (Lever and Ashby re-parse the resume and autofill over typed text),
   every text field in one round trip (native setter + input/change/blur), then choices one at a time:
   - react-select comboboxes: click, type a filter, wait for the visible `role=listbox`, click the option by its text,
@@ -221,8 +229,8 @@ copy later.
 
 ## Eval
 
-`npx tsx scripts/eval/apply-fixtures.mts` saves the fixtures (26 real public forms: 9 Greenhouse, 9 Lever, 8 Ashby,
-scripts, iframes, tracking and keys stripped). `npx tsx scripts/eval/apply.mts [--model]` replays them on 127.0.0.1 with
+`npx tsx scripts/eval/apply-fixtures.mts` saves the fixtures (real public forms: Greenhouse, Lever, Ashby and Workable;
+scripts, iframes, tracking and keys stripped; each system's combobox option lists captured live for the replay shim). `npx tsx scripts/eval/apply.mts [--model]` replays them on 127.0.0.1 with
 a widget shim and the submit route stubbed, against the hand-labelled field map `fixtures/forms/expected.json`.
 `npx tsx scripts/eval/apply-live.mts` runs at most 3 live dry runs per system with the fictional applicant and stops
 before submit. Results: docs/eval/apply-run1.md. Workday has its own pair: `scripts/eval/workday-targets.mts` picks fresh
@@ -230,7 +238,9 @@ US postings from the seeded tenants, and `scripts/eval/workday-live.mts` dry-fil
 which no eval creates an account for) and reports what the wizard would ask. `packages/apply/src/workday-formats.e2e.test.ts`
 replays three tenants' wizards locally: six steps with an address block and disclosures, five steps with no disclosures and
 different required fields, and seven steps with two question pages and a Self Identify page. Results of run 1 (18 fresh US
-postings): docs/eval/workday-run1.md. Spend for all of it is capped at $0.30 by
+postings): docs/eval/workday-run1.md. Workable has its own pair: `workable-targets.mts` picks fresh US postings from the
+seeded boards and `workable-live.mts` dry-fills them (numbers in docs/eval/workable-run1.md), and
+`packages/apply/src/workable.e2e.test.ts` replays saved Workable boards locally. Spend for all of it is capped at $0.30 by
 `scripts/eval/results/apply-spend-ledger.json`.
 
 Per-system readiness on live postings, dry run only: `npx tsx scripts/eval/lever-targets.mts` then
