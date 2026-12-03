@@ -151,21 +151,31 @@ export function layout(nodes: SimNode[], edges: SimEdge[], { width, height, from
 export type LabelIn = { id: string; text: string; x: number; y: number; r: number; size: 11 | 12 };
 export type LabelOut = LabelIn & { lx: number; ly: number };
 
+/** The longest label drawn on the graph; the full text is on the dot's card. */
+const MAX_LABEL = 34;
+
 /**
- * Places labels under their dots in the given order (most important first), clamped inside the box, skipping any that
- * would overlap one already placed. Widths are estimated from the font size (Geist runs about 0.56 em a character).
+ * Places labels under their dots in the given order (most important first), or above when below is taken, clamped
+ * inside the box, skipping any that would overlap a label already placed or another dot. Long labels are cut to
+ * MAX_LABEL characters. Widths are estimated from the font size (Geist semibold runs about 0.6 em a character).
  */
-export function placeLabels(labels: LabelIn[], width: number): LabelOut[] {
+export function placeLabels(labels: LabelIn[], width: number, dots: { id: string; x: number; y: number; r: number }[] = []): LabelOut[] {
   const boxes: { x0: number; x1: number; y0: number; y1: number }[] = [];
+  const hits = (box: { x0: number; x1: number; y0: number; y1: number }, id: string) =>
+    boxes.some((b) => b.x0 < box.x1 && box.x0 < b.x1 && b.y0 < box.y1 && box.y0 < b.y1) ||
+    dots.some((d) => d.id !== id && d.x + d.r > box.x0 && d.x - d.r < box.x1 && d.y + d.r > box.y0 && d.y - d.r < box.y1);
   const out: LabelOut[] = [];
   for (const l of labels) {
-    const w = l.text.length * l.size * 0.56 + 6;
+    const text = l.text.length > MAX_LABEL ? `${l.text.slice(0, MAX_LABEL - 1).trimEnd()}…` : l.text;
+    const w = text.length * l.size * 0.6 + 6;
     const cxl = Math.max(w / 2 + 4, Math.min(width - w / 2 - 4, l.x));
-    const top = l.y + l.r + 3;
-    const box = { x0: cxl - w / 2, x1: cxl + w / 2, y0: top, y1: top + l.size + 4 };
-    if (boxes.some((b) => b.x0 < box.x1 && box.x0 < b.x1 && b.y0 < box.y1 && box.y0 < b.y1)) continue;
+    const h = l.size + 4;
+    const below = { x0: cxl - w / 2, x1: cxl + w / 2, y0: l.y + l.r + 3, y1: l.y + l.r + 3 + h };
+    const above = { x0: below.x0, x1: below.x1, y0: l.y - l.r - 3 - h, y1: l.y - l.r - 3 };
+    const box = [below, above].find((b) => !hits(b, l.id));
+    if (!box) continue;
     boxes.push(box);
-    out.push({ ...l, lx: cxl, ly: top + l.size });
+    out.push({ ...l, text, lx: cxl, ly: box.y0 + l.size });
   }
   return out;
 }
