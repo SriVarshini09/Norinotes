@@ -1,0 +1,146 @@
+{
+  "generatedAt": "2026-12-03T23:05:35.439Z",
+  "deterministicAt": "2026-12-03T12:00:00.000Z",
+  "cost": "$0.00 (no provider calls)",
+  "world": {
+    "personEmail": "ada@example.test",
+    "submissions": 4,
+    "sampleForwards": 6,
+    "envelopeAddress": "nori-fvfbrfte7x@in.norinote.example",
+    "replyAddresses": [
+      "ada.formlit+gh7@personal.test",
+      "nori-fvfbrfte7x@in.norinote.example"
+    ]
+  },
+  "outcomes": [
+    {
+      "kind": "interview",
+      "at": "2026-11-18",
+      "source": "inbox",
+      "provenance": "message id"
+    },
+    {
+      "kind": "interview",
+      "at": "2026-11-21",
+      "source": "inbox",
+      "provenance": "message id"
+    },
+    {
+      "kind": "rejection",
+      "at": "2026-11-24",
+      "source": "inbox",
+      "provenance": "message id"
+    },
+    {
+      "kind": "offer",
+      "at": "2026-11-26",
+      "source": "inbox",
+      "provenance": "message id"
+    }
+  ],
+  "checks": [
+    {
+      "name": "interview: the forward recorded on the right application, at arrival",
+      "pass": true,
+      "got": {
+        "outcome": "interview",
+        "applicationId": "a9d240ad-acb8-494a-9b56-16f63cb40af5"
+      },
+      "want": {
+        "outcome": "interview",
+        "applicationId": "a9d240ad-acb8-494a-9b56-16f63cb40af5"
+      }
+    },
+    {
+      "name": "a tie nothing names is a guess: the message is kept but records no outcome",
+      "pass": true,
+      "got": {
+        "outcome": null,
+        "rows": 0
+      },
+      "want": null
+    },
+    {
+      "name": "rejection: the job-system sender with no company name still maps and records on the right application",
+      "pass": true,
+      "got": {
+        "outcome": "rejection",
+        "kind": "rejection",
+        "applicationId": "a9d240ad-acb8-494a-9b56-16f63cb40af5"
+      },
+      "want": "a9d240ad-acb8-494a-9b56-16f63cb40af5"
+    },
+    {
+      "name": "rejection: the mailbox's other application keeps a clean slate",
+      "pass": true,
+      "got": 0,
+      "want": 0
+    },
+    {
+      "name": "duplicate: the same Message-ID forwarded twice is stored once and records once",
+      "pass": true,
+      "got": {
+        "duplicate": true,
+        "messages": 1
+      },
+      "want": {
+        "duplicate": true,
+        "messages": 1
+      }
+    },
+    {
+      "name": "reply-to variation: careers@ speaks like no-reply@ did (an offer records)",
+      "pass": true,
+      "got": "offer",
+      "want": "offer"
+    },
+    {
+      "name": "unevidenced: mapped by the person's address, untrusted, so it stays unclassified",
+      "pass": true,
+      "got": {
+        "outcome": null,
+        "globexRows": 0
+      },
+      "want": null
+    },
+    {
+      "name": "before the send: linked and kept, but no outcome is recorded",
+      "pass": true,
+      "got": {
+        "outcome": null,
+        "applicationId": "7acbe50d-86eb-4bc8-8414-9206bb3f52ea",
+        "rows": 0
+      },
+      "want": "7acbe50d-86eb-4bc8-8414-9206bb3f52ea"
+    },
+    {
+      "name": "the send happened: the engine's read-time pass records the held-back mail, exactly once",
+      "pass": true,
+      "got": {
+        "synced": 1,
+        "echoed": 0
+      },
+      "want": 1
+    },
+    {
+      "name": "no reply yet: the application with no mail has no outcomes row and reads the derived state",
+      "pass": true,
+      "got": "no_response, no rows",
+      "want": "no_response, no rows"
+    },
+    {
+      "name": "idempotency: the whole pass writes nothing on a second read and the rows stay put",
+      "pass": true,
+      "got": {
+        "firstRecorded": 0,
+        "secondRecorded": 0,
+        "total": 4
+      },
+      "want": 4
+    }
+  ],
+  "passed": true,
+  "determinism": {
+    "rerunMatches": true
+  }
+}

@@ -169,6 +169,13 @@
       "when": 1796333010444,
       "tag": "0023_tough_moondragon",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796337823211,
+      "tag": "0024_clumsy_spitfire",
+      "breakpoints": true
     }
   ]
 }

@@ -2,10 +2,11 @@ import { Hono } from "hono";
 import { z } from "zod";
 import {
   OUTCOME_KINDS, addManualOutcome, conversionSegments, listOutcomeLedger, listOutcomes, loadOutcomeHistory,
-  pooledConversionCounts, refreshOutcomeLearning, removeOutcome, removeOutcomesOfKind, resolveApplication, summarizeOutcomes,
-  syncInboxOutcomes, type OutcomeLearning, type OutcomeRow,
+  ownedInboxMailSource, pooledConversionCounts, refreshOutcomeLearning, removeOutcome, removeOutcomesOfKind,
+  resolveApplication, summarizeOutcomes, syncInboxOutcomes, syncMailSignals, type OutcomeLearning, type OutcomeRow,
 } from "@norinote/match";
 import { requireUser } from "../auth/session.js";
+import type { Db } from "@norinote/db";
 import { HttpError, intParam, iso, notFound, parseBody, uuidParam } from "../http.js";
 import type { AppEnv, Ctx } from "../types.js";
 import { ownedApplication } from "./applications.js";
@@ -14,6 +15,15 @@ const DAY_MS = 86_400_000;
 const Add = z.object({ kind: z.enum(OUTCOME_KINDS), at: z.iso.datetime({ offset: true }).optional() });
 
 const toOutcome = (o: OutcomeRow) => ({ id: o.id, kind: o.kind, at: o.at.toISOString(), source: o.source, messageId: o.messageId });
+
+/**
+ * The mail pass on every read that needs it (docs/outcomes.md): the inbox's own sync of linked, trusted messages first,
+ * then the owned-inbox MailSource, whose catch-up mapping runs through the same writer (`syncMailSignals`).
+ */
+async function syncAllMailOutcomes(db: Db, userId: string): Promise<void> {
+  await syncInboxOutcomes(db, { userId });
+  await syncMailSignals(db, userId, ownedInboxMailSource(db, userId));
+}
 
 /** The learned nudge in plain terms, for the summary. */
 function learningView(m: OutcomeLearning) {
@@ -47,7 +57,7 @@ export function applicationOutcomeRoutes(ctx: Ctx): Hono<AppEnv> {
   r.get("/:id/outcomes", auth, async (c) => {
     const user = c.get("user");
     const app = await ownedApplication(db, user.id, uuidParam(c));
-    await syncInboxOutcomes(db, { userId: user.id });
+    await syncAllMailOutcomes(db, user.id);
     return c.json(await view(await ownedApplication(db, user.id, app.id)));
   });
 
@@ -97,7 +107,7 @@ export function outcomeRoutes(ctx: Ctx): Hono<AppEnv> {
   r.get("/summary", auth, async (c) => {
     const userId = c.get("user").id;
     const now = ctx.now();
-    await syncInboxOutcomes(db, { userId });
+    await syncAllMailOutcomes(db, userId);
     const summary = summarizeOutcomes(await loadOutcomeHistory(db, { userId }), now);
     let learning: ReturnType<typeof learningView> | null = null;
     try { learning = learningView(await refreshOutcomeLearning(db, userId, now)); } catch { learning = null; }
@@ -116,7 +126,7 @@ export function outcomeRoutes(ctx: Ctx): Hono<AppEnv> {
     const days = intParam(c.req.query("days"), 90, 0, 365);
     const userId = c.get("user").id;
     const now = ctx.now();
-    await syncInboxOutcomes(db, { userId });
+    await syncAllMailOutcomes(db, userId);
     const pooled = await pooledConversionCounts(db, { now, days });
     return c.json(await conversionSegments(db, userId, { now, days, pooled }));
   });

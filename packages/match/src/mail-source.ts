@@ -1,18 +1,16 @@
 /**
  * MailSource: where mail-derived outcome signals come from (Layer 3 of the flywheel, PRE-70; docs/outcomes.md).
  *
- * The real provider is the connected-Gmail employer-replies watcher (packages/inbox, docs/inbox.md), which stays blocked
- * until the person's Google OAuth client exists. Until then the seam stands with two providers:
- *
- * - `noMailSource`: a provider that always yields nothing. This is today's wiring: nothing extra reaches `outcomes`
- *   beyond what the owned inbox's own path records (`syncInboxOutcomes`).
- * - `fixtureMailSource`: a provider that replays recorded signals, for tests and the smoke benchmark. It goes through
- *   exactly the function the real provider will call, so the wiring is ready when Gmail lands.
+ * The live provider is `ownedInboxMailSource` (mail-source-inbox.ts): employer replies arriving at the person's Norinote
+ * address by their own mail filter, mapped to applications by headers. The connected-Gmail employer-replies watcher
+ * (packages/inbox, docs/inbox.md) stays as the future OAuth provider; the seam is the same, so it slots in when the
+ * person's Google OAuth client exists.
  *
  * A signal is only recorded when the application is the user's and has been submitted (by status or by a recorded
  * submission time): mail that arrives before a send is not an outcome. Recording obeys the same rules as every other
- * writer of `outcomes`: one active outcome per application and kind (the unique index), the first of a kind wins, and
- * "no reply yet" is never stored - it is derived 30 days after submission, on read.
+ * writer of `outcomes`: one active outcome per application and kind (the unique index), the first of a kind wins, a kind
+ * the person removed is never recorded again from mail, and "no reply yet" is never stored - it is derived 30 days after
+ * submission, on read.
  */
 import { and, applications, eq, inArray, or, outcomes, sql, type Db } from "@norinote/db";
 import { OUTCOME_KINDS, type OutcomeKind } from "./outcomes.js";
@@ -65,6 +63,11 @@ export async function syncMailSignals(db: Db, userId: string, source: MailSource
   if (submitted.size === 0) return { recorded: 0, skipped: signals.length };
   for (const s of signals.slice().sort((a, b) => a.at.getTime() - b.at.getTime())) {
     if (!submitted.has(s.applicationId)) { res.skipped++; continue; }
+    // The same rule every writer of `outcomes` keeps: a kind the person removed (soft-deleted) is not recorded again
+    // either, so mail never brings a corrected outcome back.
+    const [existing] = await db.select({ id: outcomes.id }).from(outcomes)
+      .where(and(eq(outcomes.applicationId, s.applicationId), eq(outcomes.kind, s.kind))).limit(1);
+    if (existing) { res.skipped++; continue; }
     const [row] = await db.insert(outcomes).values({ applicationId: s.applicationId, kind: s.kind, at: s.at, source: "inbox" })
       .onConflictDoNothing().returning({ id: outcomes.id });
     if (row) { res.recorded++; continue; }

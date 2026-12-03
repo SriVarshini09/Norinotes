@@ -60,6 +60,25 @@ Kept replies show in `/api/inbox` and reach Telegram like other inbox mail. They
 2. Create a filter: Has the words `"verification code" OR "security code" OR "one-time" OR "passcode" OR "confirm your email"`,
    then **Forward it to** the Norinote address. Everything else stays only in Gmail.
 
+### Employer replies by forwarding (no OAuth)
+
+Prem's privacy call (2026-12-03): no Gmail tokens. The person forwards employer mail themselves with a one-time filter
+in their own mailbox: match the ATS and company sender domains, forward to their Norinote address. The forwarded
+message arrives at the webhook with the employer still the sender and the person's mailbox still the To - so the
+arrival classifies links and records outcomes exactly like direct mail. Gmail's filter forwarding keeps Message-ID,
+To, References and the original sender, which is why duplicates map and threads work.
+
+- The filter's "Has the words" string is the sender domains of the person's submitted applications: companies' own
+  domains (or apply-URL hosts) plus their job systems' mail domains. `GET /api/inbox/address` returns them as
+  `replyDomains`; the Inbox page (Components app Inbox.tsx) builds the filter string from that. Only employer mail is
+  forwarded; keep the master Forwarding switch off.
+- Where arrival linking falls short (the mail names no company; two applications at one company), the application's
+  reply keys (`applications.reply_addresses`, stamped at submission by the apply engine) are matched against the
+  message's recipient headers (`meta.recipients`: envelope, To, Cc, Delivered-To, at most 10, addresses only) - one
+  evidence like any other, weight 3, in `link.ts`. A tie nothing names is never recorded; see docs/outcomes.md.
+- Manual whole-thread forwards ("Fwd: ...") arrive with the person as the sender: stored and shown, never trusted, so
+  they never record an outcome. Automatic filter forwarding is the supported path.
+
 ## Choosing an inbound provider (checked 2026-11-02)
 
 | Option | ~1k msgs/mo | ~50k msgs/mo | Raw MIME | Webhook auth | Catch-all on a subdomain | Notes |
@@ -162,7 +181,9 @@ forwarding address on our own domain is refused (loop).
 ## Privacy
 
 - Stored: sender address and display name, subject (500 chars), plain-text body (20,000 chars), links without tracking
-  parameters, code, attachment names/types/sizes. Not stored: HTML, attachment content, other headers.
+  parameters, code, attachment names/types/sizes, and the message's recipient addresses only (`meta.recipients`:
+  envelope, To, Cc, Delivered-To - what the reply-keys matching needs; no display names, at most 10). Not stored: HTML,
+  attachment content, any other headers.
 - HTML is sanitised before conversion: scripts, styles, forms, iframes, tracking pixels and every remote image are removed.
 - Retention: `INBOX_RETENTION_DAYS` (default 90) or the user's shorter setting; the worker sweeps every 6 hours
   (`purgeExpiredInbox`). Deleting the account deletes the mail (cascade).
@@ -217,7 +238,8 @@ export default {
 
 `parse.ts` (normalised `InboundEmail`, MIME/Postmark/generic adapters, spam verdict, size limit), `signature.ts` (HMAC,
 provider checks), `text.ts` (sanitise, pixels, tracking parameters, HTML to text), `codes.ts` + `classify.ts` (rules),
-`model.ts` (small-model fallback), `link.ts` (linking, trust), `receive.ts` (store, reprocess, meta), `waiter.ts`
+`model.ts` (small-model fallback), `link.ts` (linking, trust; recipient-header evidence against the applications'
+reply keys), `receive.ts` (store, reprocess, meta - including `meta.recipients`), `waiter.ts`
 (`awaitVerification`, `createCodeWaiter`), `notify.ts` (in-process wake-up), `address.ts` (addresses, settings),
 `forward.ts` (forwarder interface, stub), `retention.ts`, `process.ts` (`inbox.receive` handler). Tests use synthetic
 fixtures in `fixtures.ts`; no real mail, no network, no model calls.

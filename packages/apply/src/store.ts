@@ -1,5 +1,5 @@
 import type { ApplicationStatus } from "@norinote/shared";
-import { and, applications, companies, eq, gte, inArray, isNull, jobs, ne, or, profiles, runEvents, shortlist, sql, users } from "@norinote/db";
+import { and, applications, companies, eq, gte, inboxAddresses, inArray, isNull, jobs, ne, or, profiles, runEvents, shortlist, sql, users } from "@norinote/db";
 import type { Db } from "@norinote/db";
 import { pipelineEventsForTransition, recordOutcomeEvent, shortlistStatuses } from "@norinote/match";
 import { capDayStart, effectiveDailyCap, readTimeZone } from "./day.js";
@@ -50,6 +50,26 @@ export type StoreTransitionOptions = TransitionOptions & {
   approve?: boolean;
 };
 
+/** Lower-cased, or null when it is not an address. No plus-tag stripping: the plus tag may be the application's identity. */
+export function emailKey(raw: string | null | undefined): string | null {
+  const address = raw?.trim().toLowerCase() ?? "";
+  return address.includes("@") ? address : null;
+}
+
+/**
+ * The addresses employer replies may surface at for this person (docs/outcomes.md): the one submitted from (the contact
+ * email, kept exactly as filled - a plus tag carries the application's identity), the account email, and the person's
+ * Norinote inbox address.
+ */
+async function replyAddressKeys(db: Db, userId: string): Promise<string[]> {
+  const [profile] = await db.select({ contact: profiles.contact }).from(profiles).where(eq(profiles.userId, userId)).limit(1);
+  const [user] = await db.select({ email: users.email }).from(users).where(eq(users.id, userId)).limit(1);
+  const [address] = await db.select({ address: inboxAddresses.address }).from(inboxAddresses).where(eq(inboxAddresses.userId, userId)).limit(1);
+  const keys = new Set<string>();
+  for (const k of [emailKey(profile?.contact?.email), emailKey(user?.email), emailKey(address?.address)]) if (k) keys.add(k);
+  return [...keys];
+}
+
 /**
  * Move an application to a new status if the state machine allows it, with an optimistic update (the row must still be in
  * the status we read), and write the run event. Asking for the status it already has succeeds as a no-op, so retries are safe.
@@ -75,6 +95,16 @@ export async function transitionApplication(db: Db, applicationId: string, to: A
     .where(and(eq(applications.id, applicationId), eq(applications.status, row.status)))
     .returning();
   if (!updated) return { ok: false, reason: "status changed concurrently", application: await loadApplication(db, applicationId) };
+
+  // Stamped at submission (docs/outcomes.md): employer mail is mapped back to this application by matching a message's
+  // recipient headers against these addresses. Best effort - missing profile or inbox address just means no keys.
+  if (to === "submitted") {
+    const keys = await replyAddressKeys(db, updated.userId);
+    if (keys.length) {
+      const [stamped] = await db.update(applications).set({ replyAddresses: keys }).where(eq(applications.id, applicationId)).returning();
+      if (stamped) updated.replyAddresses = keys;
+    }
+  }
 
   await logEvent(db, applicationId, `status:${to}`, opts.message ?? `${row.status} -> ${to}`, {
     level: to === "failed" ? "error" : to === "needs_user" ? "warn" : "info",

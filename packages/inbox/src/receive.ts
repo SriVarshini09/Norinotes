@@ -34,6 +34,12 @@ export type InboxMeta = {
   forwardError?: string | null;
   /** Read from the person's own mailbox and kept as a snippet only: the stored text is too short to classify again. */
   snippetOnly?: boolean;
+  /**
+   * The message's recipient addresses as received (envelope first, then To, Cc, Delivered-To, X-Original-To), lower-cased,
+   * at most 10: the keys employer mail is mapped back to applications by (docs/outcomes.md). No display names, no other
+   * headers.
+   */
+  recipients?: string[];
 };
 
 /** What the caller should wake after a message was stored. */
@@ -97,7 +103,7 @@ async function resolveUser(db: Db, recipients: readonly string[]): Promise<strin
   return null;
 }
 
-type Mail = { from: string; fromName: string; subject: string; text: string; html?: string | null };
+type Mail = { from: string; fromName: string; subject: string; text: string; html?: string | null; to?: readonly string[] };
 
 type Analysis = Classification & { app: AppCandidate | null; linkWhy: string[]; linkAmbiguous: boolean; trusted: boolean };
 
@@ -120,9 +126,10 @@ function analyse(email: Mail, candidates: readonly AppCandidate[], spam: boolean
 /**
  * Records an outcome for a submitted application when the company or its job system wrote the message (`trusted`, the
  * same rule codes use). Once per application and kind: a kind already recorded, or one the person removed, is left alone.
+ * An ambiguous link is a guess spelled out - the message is kept and shown, but no outcome is recorded from it.
  */
-async function recordOutcome(db: Db, app: AppCandidate | null, kind: InboxKind, trusted: boolean, at: Date, messageId: string): Promise<StoredInbound["outcome"]> {
-  if (!app || app.status !== "submitted" || !trusted) return null;
+async function recordOutcome(db: Db, app: AppCandidate | null, kind: InboxKind, trusted: boolean, ambiguous: boolean, at: Date, messageId: string): Promise<StoredInbound["outcome"]> {
+  if (!app || app.status !== "submitted" || !trusted || ambiguous) return null;
   if (!(INBOX_OUTCOME_KINDS as readonly string[]).includes(kind)) return null;
   const outcomeKind = kind as (typeof INBOX_OUTCOME_KINDS)[number];
   const [seen] = await db.select({ id: outcomes.id }).from(outcomes).where(and(eq(outcomes.applicationId, app.id), eq(outcomes.kind, OUTCOME_KIND[outcomeKind]))).limit(1);
@@ -137,10 +144,11 @@ function wakeFor(a: { applicationId: string | null; kind: InboxKind; code: strin
   return null;
 }
 
-function metaOf(a: Analysis, email: { attachments?: AttachmentMeta[]; provider?: string; spam?: { spam: boolean; reason: string | null } }, classifiedBy: InboxMeta["classifiedBy"]): InboxMeta {
+function metaOf(a: Analysis, email: { attachments?: AttachmentMeta[]; provider?: string; spam?: { spam: boolean; reason: string | null }; to?: readonly string[] }, classifiedBy: InboxMeta["classifiedBy"]): InboxMeta {
   return {
     ...(email.provider ? { provider: email.provider } : {}),
     ...(email.attachments ? { attachments: email.attachments.slice(0, 20) } : {}),
+    ...(email.to?.length ? { recipients: email.to.slice(0, 10) } : {}),
     ...(email.spam ? { spam: email.spam.spam, spamReason: email.spam.reason } : {}),
     verification: a.kind === "verification_code" ? a.verification : null,
     verificationLink: a.kind === "verification_code" ? a.magicLink : null,
@@ -192,7 +200,7 @@ export async function storeInbound(
       links: existing.links, verificationLink: m.verificationLink ?? null, ambiguous: !!m.ambiguous, spam: !!m.spam, outcome: null, wake: null,
     };
   }
-  const outcome = await recordOutcome(db, a.app, a.kind, a.trusted, now, row.id);
+  const outcome = await recordOutcome(db, a.app, a.kind, a.trusted, a.linkAmbiguous, now, row.id);
   const wake = wakeFor({ applicationId: a.app?.id ?? null, kind: a.kind, code: a.code, link: meta.verificationLink ?? null, trusted: a.trusted }, outcome);
   notifyInbox(userId);
   return {
@@ -232,7 +240,7 @@ export async function reprocessMessage(db: Db, messageId: string, opts: Reproces
   if (!row) return { stored: false, reason: "unreadable" };
   const prior = (row.meta ?? {}) as InboxMeta;
   const from = parseAddress(row.fromAddress);
-  const mail: Mail = { from: from.address || row.fromAddress, fromName: prior.fromName ?? from.name, subject: row.subject, text: row.body };
+  const mail: Mail = { from: from.address || row.fromAddress, fromName: prior.fromName ?? from.name, subject: row.subject, text: row.body, to: prior.recipients ?? [] };
   const rules = classifyMessage(mail);
   let settled: Classification | undefined;
   let classifiedBy: InboxMeta["classifiedBy"] = "rules";
@@ -254,7 +262,7 @@ export async function reprocessMessage(db: Db, messageId: string, opts: Reproces
   const trusted = a.trusted || (!!app && !a.app && !!prior.trusted);
   const meta: InboxMeta = { ...prior, ...metaOf({ ...a, trusted, code }, { }, classifiedBy), ...(prior.provider ? { provider: prior.provider } : {}) };
   await db.update(inboxMessages).set({ kind: a.kind, code: a.kind === "verification_code" ? code : null, links, applicationId, meta }).where(eq(inboxMessages.id, messageId));
-  const outcome = await recordOutcome(db, app, a.kind, trusted, row.receivedAt, messageId);
+  const outcome = await recordOutcome(db, app, a.kind, trusted, a.linkAmbiguous, row.receivedAt, messageId);
   const finalCode = a.kind === "verification_code" ? code : null;
   notifyInbox(row.userId);
   return {

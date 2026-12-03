@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { and, applications, companies, eq, jobs, outcomeEvents, shortlist, users } from "@norinote/db";
+import { and, applications, companies, eq, inboxAddresses, jobs, outcomeEvents, profiles, shortlist, users } from "@norinote/db";
 import { createTestDb, type TestDb } from "@norinote/db/testing";
 import { createApplication, markSent, transitionApplication } from "./store.js";
 
@@ -15,7 +15,7 @@ async function setup(shortlistStatus: "new" | "maybe" | null = null) {
   const userId = u!.id, jobId = j!.id;
   if (shortlistStatus) await t.db.insert(shortlist).values({ userId, jobId, fit: 0.5, fitMap: [], reasons: [], status: shortlistStatus });
   seq++;
-  return { userId, jobId };
+  return { userId, jobId, email: u!.email };
 }
 
 const eventsOf = async (userId: string) => {
@@ -114,5 +114,37 @@ describe("person action capture through createApplication", () => {
     const again = await createApplication(t.db, userId, jobId);
     expect(again.created).toBe(false);
     expect((await eventsOf(userId)).map((e) => e.kind)).toEqual(["maybe_applied"]);
+  });
+});
+
+// ---- reply keys stamped at submission (the header mapping, docs/outcomes.md) -----------------------------------------
+
+describe("reply keys stamped at submission", () => {
+  it("stamps the submitted-from address, the account email and the Nori inbox address", async () => {
+    const { userId, jobId, email } = await setup();
+    await t.db.insert(inboxAddresses).values({ userId, address: "nori-kx9m2v4q7r@inbox.example.test" });
+    const [row] = await t.db.insert(applications).values({ userId, jobId, status: "applying", approvedAt: new Date() }).returning();
+    await transitionApplication(t.db, row!.id, "submitted", { from: "applying" });
+    const [after] = await t.db.select().from(applications).where(eq(applications.id, row!.id));
+    expect(after!.replyAddresses.slice().sort()).toEqual([email.toLowerCase(), "nori-kx9m2v4q7r@inbox.example.test"]);
+  });
+
+  it("keeps the contact email exactly as submitted - a plus tag stays part of the key", async () => {
+    const { userId, jobId } = await setup();
+    await t.db.insert(profiles).values({ userId, contact: { email: "Ada.Formlit+gh7@Personal.test" } }).onConflictDoNothing();
+    const [row] = await t.db.insert(applications).values({ userId, jobId, status: "applying", approvedAt: new Date() }).returning();
+    await transitionApplication(t.db, row!.id, "submitted", { from: "applying" });
+    const [after] = await t.db.select().from(applications).where(eq(applications.id, row!.id));
+    expect(after!.replyAddresses).toContain("ada.formlit+gh7@personal.test");
+    expect(after!.replyAddresses).not.toContain("ada.formlit@personal.test");
+  });
+
+  it("stamps nothing when the move is not a submission", async () => {
+    const { userId, jobId } = await setup();
+    await t.db.insert(inboxAddresses).values({ userId, address: `nori-${userId.slice(0, 8)}@inbox.example.test` });
+    const [row] = await t.db.insert(applications).values({ userId, jobId, status: "prepared", preparedAt: new Date() }).returning();
+    await transitionApplication(t.db, row!.id, "applying", { from: "prepared" });
+    const [after] = await t.db.select().from(applications).where(eq(applications.id, row!.id));
+    expect(after!.replyAddresses).toEqual([]);
   });
 });

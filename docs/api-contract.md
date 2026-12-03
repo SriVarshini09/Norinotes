@@ -374,8 +374,10 @@ Session cookie: `SESSION_COOKIE_NAME` (default `norinote_session`), httpOnly, se
 - GET `/api/inbox` (newest first; optional `limit`, 1 to 200, default 100) returning `[{ id, applicationId, application: { id, status, companyName, jobTitle } | null,
   fromAddress, fromName, subject, bodyText, receivedAt, kind, code, verificationLink, links, attachments: [{ filename, contentType,
   size }], spam }]`; GET `/api/inbox/:id` adds `classifiedBy`, `forwardedAt` (404 for another user's message)
-- GET `/api/inbox/address` returning `{ address, configured, settings: { forwardTo, forwardEnabled, retentionDays } }` (creates
-  the address on first call); PUT `/api/inbox/settings` with any of those three settings
+- GET `/api/inbox/address` returning `{ address, configured, settings: { forwardTo, forwardEnabled, retentionDays },
+  replyDomains }` (creates the address on first call; `replyDomains` is the sorted, unique sender domains the person's
+  own mail filter should forward employer replies from - their submitted applications' companies and those job systems'
+  mail domains, empty until something was submitted); PUT `/api/inbox/settings` with any of those three settings
 - POST `/api/inbox/webhook/:provider` (`cloudflare`, `raw`, `generic`: HMAC headers `x-norinote-timestamp` and
   `x-norinote-signature: v1=<hex>`; `postmark`: basic auth). No session. 200 `{ stored, duplicate }` or `{ stored: false, reason }`,
   401 bad signature, 413 too large. See docs/inbox.md
