@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { embed, getProvider, setProvider } from "@norinote/ai";
 import { embeddingText, pointWeight } from "@norinote/graph";
 import {
-  DEFAULT_MIN_FIT, buildRequirements, experienceYearsOf, matchTargetOf, scoreFit, type EvidencePoint, type StoredJobSpec,
+  DEFAULT_MIN_FIT, buildRequirements, canonicalSkills, experienceYearsOf, matchTargetOf, scoreFit, type EvidencePoint, type StoredJobSpec,
 } from "@norinote/match";
 import { instrumentProvider, Ledger } from "./lib/spend.js";
 
@@ -27,13 +27,15 @@ const args = process.argv.slice(2);
 const opt = (n: string, d?: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d; };
 const fixturesPath = path.resolve(root, opt("fixtures", "scripts/eval/fixtures/calibration.json")!);
 const scoresPath = path.resolve(root, opt("scores", "scripts/eval/results/calibration-scores.json")!);
+// A separate ledger per scoring run keeps the historical build's spend from eating the budget.
+const spendName = opt("spend", "calibration-score-spend.json");
 const outPath = path.resolve(root, opt("out", "docs/eval/calibration-run1.md")!);
 const BUDGET_USD = Number(opt("budget", process.env.EVAL_BUDGET_USD ?? "1"));
 const CONCURRENCY = 4;
 const NOW = new Date("2026-12-03T12:00:00Z");
 process.env.AI_DAILY_TOKEN_BUDGET = "0";
 
-const ledger = new Ledger(path.join(here, "results", "calibration-score-spend.json"), BUDGET_USD);
+const ledger = new Ledger(path.join(here, "results", spendName), BUDGET_USD);
 const real = getProvider();
 if (real.name !== "openai") throw new Error("OPENAI_API_KEY is not set (or loaded as fake): scoring needs real embeddings.");
 setProvider(instrumentProvider(real, ledger));
@@ -110,7 +112,9 @@ const scored: ScoredPair[] = [];
 let n = 0;
 async function scoreOne(entry: (typeof pairs)[number]): Promise<void> {
   const { posting: p, candidate: c } = entry;
-  const points = c.points.map((pt) => ({ ...pt, embedding: vecOf(`point|${c.id}|${pt.id}`) ?? null }));
+  // loadMatchProfile canonicalizes point skills before anything scores them; mirror that here or seeded
+  // matchPoint relations silently miss raw fixture spellings ("Go" vs the canonical "go").
+  const points = c.points.map((pt) => ({ ...pt, skills: canonicalSkills(pt.skills), embedding: vecOf(`point|${c.id}|${pt.id}`) ?? null }));
   const profile = profileEmbeddingOf(points);
   const jobVector = vecOf(`job|${p.id}`);
   const similarity = profile && jobVector ? cosine(profile, jobVector) : null;
@@ -184,7 +188,7 @@ const capDriven = strongBelowRows.filter((s) => s.capped).length;
 const lowAlignment = strongBelowRows.filter((s) => (s.components.alignment ?? 1) < 0.5).length;
 const lowSeniority = strongBelowRows.filter((s) => s.components.seniority < 0.75).length;
 
-const report = `# Fit calibration run 1: where the raw fit scale actually sits
+const report = `# Calibration scoring report
 
 Generated ${new Date().toISOString()} from ${path.relative(root, fixturesPath)} (${fixtures.postings.length} postings, ${pairs.length} labelled pairs), scored through the real pipeline: real spec v1, live embeddings, \`scoreFit\` exactly as the shortlist calls it. Labels are constructive (strong / plausible / weak by the posting's own must-haves; see the builder). Raw scores: ${path.relative(root, scoresPath)}.
 

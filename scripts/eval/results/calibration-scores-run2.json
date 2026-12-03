@@ -1,0 +1,7167 @@
+{
+  "generatedAt": "2026-12-03T09:01:20.871Z",
+  "fixturesPath": "scripts/eval/fixtures/calibration.json",
+  "now": "2026-12-03T12:00:00.000Z",
+  "pairs": [
+    {
+      "pairId": "cal-004-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.883,
+      "requirementScore": 0.748,
+      "similarity": 0.6631539100282255,
+      "capped": false,
+      "components": {
+        "coverage": 0.844,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-004-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.712,
+      "requirementScore": 0.698,
+      "similarity": 0.6152453664696119,
+      "capped": true,
+      "components": {
+        "coverage": 0.773,
+        "similarity": 1,
+        "cap": 0.97,
+        "alignment": 1,
+        "seniority": 0.858,
+        "functionYears": 10.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-004-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.049,
+      "requirementScore": 0.426,
+      "similarity": 0.4578299466867733,
+      "capped": true,
+      "components": {
+        "coverage": 0.363,
+        "similarity": 0.88,
+        "cap": 0.419,
+        "alignment": 0.3,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-003-plausible",
+      "label": "plausible",
+      "family": "fullstack engineering",
+      "band": "mid_or_below",
+      "fit": 0.198,
+      "requirementScore": 0.671,
+      "similarity": 0.5749168430826374,
+      "capped": true,
+      "components": {
+        "coverage": 0.76,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.45,
+        "functionYears": 8.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-003-plausible-2",
+      "label": "plausible",
+      "family": "fullstack engineering",
+      "band": "mid_or_below",
+      "fit": 0.26,
+      "requirementScore": 0.475,
+      "similarity": 0.5391368541501027,
+      "capped": true,
+      "components": {
+        "coverage": 0.474,
+        "similarity": 1,
+        "cap": 0.457,
+        "alignment": 1,
+        "seniority": 0.57,
+        "functionYears": 7.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-003-weak",
+      "label": "weak",
+      "family": "fullstack engineering",
+      "band": "mid_or_below",
+      "fit": 0.273,
+      "requirementScore": 0.285,
+      "similarity": 0.5052418095513495,
+      "capped": true,
+      "components": {
+        "coverage": 0.224,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.91,
+        "functionYears": 3.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-003-strong",
+      "label": "strong",
+      "family": "fullstack engineering",
+      "band": "mid_or_below",
+      "fit": 0.459,
+      "requirementScore": 0.752,
+      "similarity": 0.5725893364555782,
+      "capped": false,
+      "components": {
+        "coverage": 0.868,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.51,
+        "functionYears": 7.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-001-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.642,
+      "requirementScore": 0.672,
+      "similarity": 0.6086411177075257,
+      "capped": false,
+      "components": {
+        "coverage": 0.808,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.75,
+        "functionYears": 13.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-001-strong-2",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.55,
+      "requirementScore": 0.614,
+      "similarity": 0.5352855584888472,
+      "capped": false,
+      "components": {
+        "coverage": 0.714,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 0.7,
+        "seniority": 1,
+        "functionYears": 8.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-001-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.183,
+      "requirementScore": 0.435,
+      "similarity": 0.5149319081178491,
+      "capped": true,
+      "components": {
+        "coverage": 0.431,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.7,
+        "seniority": 0.87,
+        "functionYears": 11.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-001-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.703,
+      "requirementScore": 0.526,
+      "similarity": 0.5278060288733197,
+      "capped": true,
+      "components": {
+        "coverage": 0.604,
+        "similarity": 1,
+        "cap": 0.723,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 9.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-002-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.87,
+      "requirementScore": 0.778,
+      "similarity": 0.641433463257459,
+      "capped": false,
+      "components": {
+        "coverage": 0.91,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.933,
+        "functionYears": 11.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-002-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.293,
+      "requirementScore": 0.672,
+      "similarity": 0.614508246160465,
+      "capped": true,
+      "components": {
+        "coverage": 0.748,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.977,
+        "functionYears": 11.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-002-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.014,
+      "requirementScore": 0.311,
+      "similarity": 0.3878169603339878,
+      "capped": true,
+      "components": {
+        "coverage": 0.249,
+        "similarity": 0.679,
+        "cap": 0.3,
+        "alignment": 0.1,
+        "seniority": 0.475,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-006-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.75,
+      "requirementScore": 0.568,
+      "similarity": 0.6735010087105934,
+      "capped": false,
+      "components": {
+        "coverage": 0.667,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-006-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.37,
+      "requirementScore": 0.463,
+      "similarity": 0.6581814082198255,
+      "capped": true,
+      "components": {
+        "coverage": 0.446,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 6.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-006-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.038,
+      "requirementScore": 0.152,
+      "similarity": 0.4293685275333537,
+      "capped": true,
+      "components": {
+        "coverage": 0.044,
+        "similarity": 0.798,
+        "cap": 0.3,
+        "alignment": 0.25,
+        "seniority": 0.65,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-007-strong",
+      "label": "strong",
+      "family": "product marketing",
+      "band": "senior_plus",
+      "fit": 0.854,
+      "requirementScore": 0.815,
+      "similarity": 0.7544286199813451,
+      "capped": false,
+      "components": {
+        "coverage": 0.898,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.925,
+        "functionYears": 13.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-007-weak",
+      "label": "weak",
+      "family": "product marketing",
+      "band": "senior_plus",
+      "fit": 0.344,
+      "requirementScore": 0.502,
+      "similarity": 0.7168716355792459,
+      "capped": true,
+      "components": {
+        "coverage": 0.568,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 0.93,
+        "functionYears": 8.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-007-weak-2",
+      "label": "weak",
+      "family": "product marketing",
+      "band": "senior_plus",
+      "fit": 0.169,
+      "requirementScore": 0.222,
+      "similarity": 0.4913100527444641,
+      "capped": true,
+      "components": {
+        "coverage": 0.178,
+        "similarity": 0.975,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.563,
+        "functionYears": 5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-007-plausible",
+      "label": "plausible",
+      "family": "product marketing",
+      "band": "senior_plus",
+      "fit": 0.37,
+      "requirementScore": 0.345,
+      "similarity": 0.6911422075997012,
+      "capped": true,
+      "components": {
+        "coverage": 0.313,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 9.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-005-strong",
+      "label": "strong",
+      "family": "product marketing",
+      "band": "mid_or_below",
+      "fit": 0.783,
+      "requirementScore": 0.613,
+      "similarity": 0.6688872522265037,
+      "capped": false,
+      "components": {
+        "coverage": 0.751,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.963,
+        "functionYears": 9.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-005-strong-2",
+      "label": "strong",
+      "family": "product marketing",
+      "band": "mid_or_below",
+      "fit": 0.63,
+      "requirementScore": 0.492,
+      "similarity": 0.5370630958477405,
+      "capped": true,
+      "components": {
+        "coverage": 0.581,
+        "similarity": 1,
+        "cap": 0.63,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-005-weak",
+      "label": "weak",
+      "family": "product marketing",
+      "band": "mid_or_below",
+      "fit": 0.405,
+      "requirementScore": 0.357,
+      "similarity": 0.5861409682782549,
+      "capped": true,
+      "components": {
+        "coverage": 0.331,
+        "similarity": 1,
+        "cap": 0.415,
+        "alignment": 1,
+        "seniority": 0.974,
+        "functionYears": 4.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-005-plausible",
+      "label": "plausible",
+      "family": "product marketing",
+      "band": "mid_or_below",
+      "fit": 0.629,
+      "requirementScore": 0.494,
+      "similarity": 0.5344502826202179,
+      "capped": true,
+      "components": {
+        "coverage": 0.584,
+        "similarity": 1,
+        "cap": 0.629,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-009-strong",
+      "label": "strong",
+      "family": "data science",
+      "band": "mid_or_below",
+      "fit": 0.743,
+      "requirementScore": 0.715,
+      "similarity": 0.6107857324486465,
+      "capped": false,
+      "components": {
+        "coverage": 0.846,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.84,
+        "functionYears": 7.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-009-plausible",
+      "label": "plausible",
+      "family": "data science",
+      "band": "mid_or_below",
+      "fit": 0.348,
+      "requirementScore": 0.482,
+      "similarity": 0.6577656933100258,
+      "capped": true,
+      "components": {
+        "coverage": 0.528,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.79,
+        "functionYears": 8.1,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-009-weak",
+      "label": "weak",
+      "family": "data science",
+      "band": "mid_or_below",
+      "fit": 0.397,
+      "requirementScore": 0.37,
+      "similarity": 0.5519553936536875,
+      "capped": true,
+      "components": {
+        "coverage": 0.349,
+        "similarity": 1,
+        "cap": 0.397,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 4.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-010-strong",
+      "label": "strong",
+      "family": "product design",
+      "band": "mid_or_below",
+      "fit": 0.77,
+      "requirementScore": 0.714,
+      "similarity": 0.6620951690553356,
+      "capped": false,
+      "components": {
+        "coverage": 0.875,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.85,
+        "functionYears": 14.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-010-strong-2",
+      "label": "strong",
+      "family": "product design",
+      "band": "mid_or_below",
+      "fit": 0.796,
+      "requirementScore": 0.636,
+      "similarity": 0.6659347182333657,
+      "capped": true,
+      "components": {
+        "coverage": 0.729,
+        "similarity": 1,
+        "cap": 0.954,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-010-weak",
+      "label": "weak",
+      "family": "product design",
+      "band": "mid_or_below",
+      "fit": 0.002,
+      "requirementScore": 0.262,
+      "similarity": 0.4919699453326878,
+      "capped": true,
+      "components": {
+        "coverage": 0.208,
+        "similarity": 0.977,
+        "cap": 0.37,
+        "alignment": 0.1,
+        "seniority": 0.05,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-010-plausible",
+      "label": "plausible",
+      "family": "product design",
+      "band": "mid_or_below",
+      "fit": 0.43,
+      "requirementScore": 0.509,
+      "similarity": 0.6825003194188258,
+      "capped": true,
+      "components": {
+        "coverage": 0.568,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.977,
+        "functionYears": 11.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-014-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.414,
+      "requirementScore": 0.609,
+      "similarity": 0.642819788305806,
+      "capped": true,
+      "components": {
+        "coverage": 0.738,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.94,
+        "functionYears": 6.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-014-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.522,
+      "requirementScore": 0.589,
+      "similarity": 0.5860162008259439,
+      "capped": true,
+      "components": {
+        "coverage": 0.69,
+        "similarity": 1,
+        "cap": 0.522,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-014-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.263,
+      "requirementScore": 0.311,
+      "similarity": 0.4449064133495205,
+      "capped": true,
+      "components": {
+        "coverage": 0.277,
+        "similarity": 0.843,
+        "cap": 0.44,
+        "alignment": 0.85,
+        "seniority": 0.738,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-016-strong",
+      "label": "strong",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.769,
+      "requirementScore": 0.576,
+      "similarity": 0.7488404826959839,
+      "capped": false,
+      "components": {
+        "coverage": 0.693,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 9.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-016-strong-2",
+      "label": "strong",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.79,
+      "requirementScore": 0.725,
+      "similarity": 0.8366825581095045,
+      "capped": true,
+      "components": {
+        "coverage": 0.829,
+        "similarity": 1,
+        "cap": 0.955,
+        "alignment": 1,
+        "seniority": 0.977,
+        "functionYears": 11.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-016-weak",
+      "label": "weak",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.017,
+      "requirementScore": 0.514,
+      "similarity": 0.49526179662470754,
+      "capped": true,
+      "components": {
+        "coverage": 0.518,
+        "similarity": 0.986,
+        "cap": 0.44,
+        "alignment": 0.1,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-016-plausible",
+      "label": "plausible",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.79,
+      "requirementScore": 0.736,
+      "similarity": 0.7891645327716932,
+      "capped": true,
+      "components": {
+        "coverage": 0.847,
+        "similarity": 1,
+        "cap": 0.914,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 9.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-018-strong",
+      "label": "strong",
+      "family": "growth marketing",
+      "band": "senior_plus",
+      "fit": 0.763,
+      "requirementScore": 0.839,
+      "similarity": 0.6831258129821689,
+      "capped": false,
+      "components": {
+        "coverage": 0.966,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.783,
+        "functionYears": 11.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-018-plausible",
+      "label": "plausible",
+      "family": "growth marketing",
+      "band": "senior_plus",
+      "fit": 0.909,
+      "requirementScore": 0.754,
+      "similarity": 0.699335194796894,
+      "capped": false,
+      "components": {
+        "coverage": 0.879,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-018-weak",
+      "label": "weak",
+      "family": "growth marketing",
+      "band": "senior_plus",
+      "fit": 0.042,
+      "requirementScore": 0.394,
+      "similarity": 0.4947806203132773,
+      "capped": true,
+      "components": {
+        "coverage": 0.39,
+        "similarity": 0.985,
+        "cap": 0.44,
+        "alignment": 0.2,
+        "seniority": 0.475,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-017-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.641,
+      "requirementScore": 0.731,
+      "similarity": 0.7744832934512488,
+      "capped": false,
+      "components": {
+        "coverage": 0.848,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.723,
+        "functionYears": 12.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-017-strong-2",
+      "label": "strong",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.689,
+      "requirementScore": 0.679,
+      "similarity": 0.7342559949546106,
+      "capped": true,
+      "components": {
+        "coverage": 0.767,
+        "similarity": 1,
+        "cap": 0.905,
+        "alignment": 1,
+        "seniority": 0.835,
+        "functionYears": 11.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-017-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.555,
+      "requirementScore": 0.591,
+      "similarity": 0.4916910797403754,
+      "capped": true,
+      "components": {
+        "coverage": 0.662,
+        "similarity": 0.976,
+        "cap": 0.593,
+        "alignment": 1,
+        "seniority": 0.936,
+        "functionYears": 5.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-017-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.285,
+      "requirementScore": 0.338,
+      "similarity": 0.46748391044725607,
+      "capped": true,
+      "components": {
+        "coverage": 0.327,
+        "similarity": 0.907,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.647,
+        "functionYears": 2.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-021-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.742,
+      "requirementScore": 0.718,
+      "similarity": 0.7050269765654031,
+      "capped": false,
+      "components": {
+        "coverage": 0.851,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.835,
+        "functionYears": 11.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-021-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.37,
+      "requirementScore": 0.389,
+      "similarity": 0.5904643517693442,
+      "capped": true,
+      "components": {
+        "coverage": 0.484,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-021-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.36,
+      "requirementScore": 0.361,
+      "similarity": 0.6010742783859764,
+      "capped": true,
+      "components": {
+        "coverage": 0.434,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 0.974,
+        "functionYears": 4.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-022-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.848,
+      "requirementScore": 0.733,
+      "similarity": 0.7062097185221947,
+      "capped": false,
+      "components": {
+        "coverage": 0.878,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.933,
+        "functionYears": 11.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-022-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.424,
+      "requirementScore": 0.597,
+      "similarity": 0.6478338802006353,
+      "capped": true,
+      "components": {
+        "coverage": 0.7,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.963,
+        "functionYears": 11.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-022-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.071,
+      "requirementScore": 0.456,
+      "similarity": 0.44686432244085794,
+      "capped": true,
+      "components": {
+        "coverage": 0.534,
+        "similarity": 0.848,
+        "cap": 0.3,
+        "alignment": 0.5,
+        "seniority": 0.475,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-023-strong",
+      "label": "strong",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.785,
+      "requirementScore": 0.846,
+      "similarity": 0.6455385139675978,
+      "capped": false,
+      "components": {
+        "coverage": 0.933,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.827,
+        "functionYears": 11.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-023-strong-2",
+      "label": "strong",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.822,
+      "requirementScore": 0.79,
+      "similarity": 0.6057495451835395,
+      "capped": false,
+      "components": {
+        "coverage": 0.871,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.91,
+        "functionYears": 10.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-023-plausible",
+      "label": "plausible",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.27,
+      "requirementScore": 0.48,
+      "similarity": 0.5475955903978463,
+      "capped": true,
+      "components": {
+        "coverage": 0.515,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.9,
+        "seniority": 1,
+        "functionYears": 8.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-023-weak",
+      "label": "weak",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.27,
+      "requirementScore": 0.278,
+      "similarity": 0.5027711596665352,
+      "capped": true,
+      "components": {
+        "coverage": 0.228,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.9,
+        "seniority": 1,
+        "functionYears": 7.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-025-strong",
+      "label": "strong",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.889,
+      "requirementScore": 0.784,
+      "similarity": 0.8081526256259334,
+      "capped": false,
+      "components": {
+        "coverage": 0.898,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.963,
+        "functionYears": 9.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-025-plausible",
+      "label": "plausible",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.561,
+      "requirementScore": 0.503,
+      "similarity": 0.7325642114656618,
+      "capped": true,
+      "components": {
+        "coverage": 0.552,
+        "similarity": 1,
+        "cap": 0.561,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-025-weak",
+      "label": "weak",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.522,
+      "requirementScore": 0.409,
+      "similarity": 0.5309410185471883,
+      "capped": true,
+      "components": {
+        "coverage": 0.439,
+        "similarity": 1,
+        "cap": 0.738,
+        "alignment": 0.9,
+        "seniority": 1,
+        "functionYears": 4.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-026-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.828,
+      "requirementScore": 0.71,
+      "similarity": 0.7026058718162718,
+      "capped": false,
+      "components": {
+        "coverage": 0.831,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.948,
+        "functionYears": 9.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-026-strong-2",
+      "label": "strong",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.801,
+      "requirementScore": 0.615,
+      "similarity": 0.5822053617733712,
+      "capped": false,
+      "components": {
+        "coverage": 0.735,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-026-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.029,
+      "requirementScore": 0.375,
+      "similarity": 0.5476779135539305,
+      "capped": true,
+      "components": {
+        "coverage": 0.295,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.25,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-026-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.707,
+      "requirementScore": 0.642,
+      "similarity": 0.5644037432995032,
+      "capped": false,
+      "components": {
+        "coverage": 0.765,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.858,
+        "functionYears": 10.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-028-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.765,
+      "requirementScore": 0.726,
+      "similarity": 0.7244322677254119,
+      "capped": false,
+      "components": {
+        "coverage": 0.856,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.858,
+        "functionYears": 10.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-028-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.37,
+      "requirementScore": 0.593,
+      "similarity": 0.7160160482771092,
+      "capped": true,
+      "components": {
+        "coverage": 0.669,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-028-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.012,
+      "requirementScore": 0.382,
+      "similarity": 0.5067979763120647,
+      "capped": true,
+      "components": {
+        "coverage": 0.406,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.1,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-029-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.796,
+      "requirementScore": 0.683,
+      "similarity": 0.5652603543111886,
+      "capped": false,
+      "components": {
+        "coverage": 0.814,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.925,
+        "functionYears": 0.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-029-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.359,
+      "requirementScore": 0.508,
+      "similarity": 0.5547471797084643,
+      "capped": true,
+      "components": {
+        "coverage": 0.538,
+        "similarity": 1,
+        "cap": 0.688,
+        "alignment": 0.9,
+        "seniority": 0.61,
+        "functionYears": 3.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-029-plausible-2",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.176,
+      "requirementScore": 0.29,
+      "similarity": 0.5056588728616714,
+      "capped": true,
+      "components": {
+        "coverage": 0.224,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.95,
+        "seniority": 0.618,
+        "functionYears": 3.1,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-029-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.322,
+      "requirementScore": 0.39,
+      "similarity": 0.5512153650796734,
+      "capped": true,
+      "components": {
+        "coverage": 0.37,
+        "similarity": 1,
+        "cap": 0.681,
+        "alignment": 0.9,
+        "seniority": 0.678,
+        "functionYears": 2.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-030-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.703,
+      "requirementScore": 0.743,
+      "similarity": 0.7540404093786504,
+      "capped": false,
+      "components": {
+        "coverage": 0.863,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.783,
+        "functionYears": 11.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-030-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.571,
+      "requirementScore": 0.457,
+      "similarity": 0.5696297446973873,
+      "capped": true,
+      "components": {
+        "coverage": 0.494,
+        "similarity": 1,
+        "cap": 0.571,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-030-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.029,
+      "requirementScore": 0.366,
+      "similarity": 0.6028501651957819,
+      "capped": true,
+      "components": {
+        "coverage": 0.282,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.25,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-031-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.812,
+      "requirementScore": 0.709,
+      "similarity": 0.6048819387467962,
+      "capped": false,
+      "components": {
+        "coverage": 0.837,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.925,
+        "functionYears": 13.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-031-strong-2",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.778,
+      "requirementScore": 0.628,
+      "similarity": 0.5709327627424752,
+      "capped": true,
+      "components": {
+        "coverage": 0.704,
+        "similarity": 1,
+        "cap": 0.817,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 11.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-031-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.21,
+      "requirementScore": 0.384,
+      "similarity": 0.5194223184773307,
+      "capped": true,
+      "components": {
+        "coverage": 0.364,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.7,
+        "seniority": 1,
+        "functionYears": 11.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-031-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.19,
+      "requirementScore": 0.345,
+      "similarity": 0.4881084855065379,
+      "capped": true,
+      "components": {
+        "coverage": 0.326,
+        "similarity": 0.966,
+        "cap": 0.3,
+        "alignment": 0.7,
+        "seniority": 0.907,
+        "functionYears": 8.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-032-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.727,
+      "requirementScore": 0.851,
+      "similarity": 0.6955600757730218,
+      "capped": false,
+      "components": {
+        "coverage": 0.98,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.738,
+        "functionYears": 12.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-032-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.44,
+      "requirementScore": 0.473,
+      "similarity": 0.6482545798819132,
+      "capped": true,
+      "components": {
+        "coverage": 0.521,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-032-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.043,
+      "requirementScore": 0.326,
+      "similarity": 0.3860129894122008,
+      "capped": true,
+      "components": {
+        "coverage": 0.297,
+        "similarity": 0.674,
+        "cap": 0.3,
+        "alignment": 0.3,
+        "seniority": 0.475,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-033-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.807,
+      "requirementScore": 0.732,
+      "similarity": 0.652444139176737,
+      "capped": false,
+      "components": {
+        "coverage": 0.858,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.903,
+        "functionYears": 10.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-033-strong-2",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.657,
+      "requirementScore": 0.475,
+      "similarity": 0.5780728160551052,
+      "capped": true,
+      "components": {
+        "coverage": 0.542,
+        "similarity": 1,
+        "cap": 0.937,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-033-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.21,
+      "requirementScore": 0.314,
+      "similarity": 0.4538570113745983,
+      "capped": true,
+      "components": {
+        "coverage": 0.28,
+        "similarity": 0.868,
+        "cap": 0.3,
+        "alignment": 0.7,
+        "seniority": 1,
+        "functionYears": 5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-033-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.205,
+      "requirementScore": 0.265,
+      "similarity": 0.4434745387219287,
+      "capped": true,
+      "components": {
+        "coverage": 0.203,
+        "similarity": 0.838,
+        "cap": 0.3,
+        "alignment": 0.7,
+        "seniority": 0.974,
+        "functionYears": 4.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-034-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.82,
+      "requirementScore": 0.76,
+      "similarity": 0.5595112257942825,
+      "capped": false,
+      "components": {
+        "coverage": 0.889,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.895,
+        "functionYears": 10.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-034-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.492,
+      "requirementScore": 0.66,
+      "similarity": 0.5605417435602486,
+      "capped": false,
+      "components": {
+        "coverage": 0.809,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 0.7,
+        "seniority": 0.82,
+        "functionYears": 11.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-034-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.031,
+      "requirementScore": 0.229,
+      "similarity": 0.46812996330799783,
+      "capped": true,
+      "components": {
+        "coverage": 0.129,
+        "similarity": 0.909,
+        "cap": 0.347,
+        "alignment": 0.25,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-035-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.783,
+      "requirementScore": 0.722,
+      "similarity": 0.7295366567726526,
+      "capped": false,
+      "components": {
+        "coverage": 0.873,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.865,
+        "functionYears": 10.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-035-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.427,
+      "requirementScore": 0.623,
+      "similarity": 0.6657873489511181,
+      "capped": true,
+      "components": {
+        "coverage": 0.715,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.97,
+        "functionYears": 9.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-035-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.386,
+      "requirementScore": 0.304,
+      "similarity": 0.4833651659677527,
+      "capped": true,
+      "components": {
+        "coverage": 0.29,
+        "similarity": 0.952,
+        "cap": 0.44,
+        "alignment": 0.9,
+        "seniority": 0.974,
+        "functionYears": 4.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-036-strong",
+      "label": "strong",
+      "family": "devops engineering",
+      "band": "mid_or_below",
+      "fit": 0.981,
+      "requirementScore": 0.883,
+      "similarity": 0.7115312259846883,
+      "capped": false,
+      "components": {
+        "coverage": 0.974,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-036-plausible",
+      "label": "plausible",
+      "family": "devops engineering",
+      "band": "mid_or_below",
+      "fit": 0.803,
+      "requirementScore": 0.61,
+      "similarity": 0.5603776154032125,
+      "capped": false,
+      "components": {
+        "coverage": 0.738,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-036-plausible-2",
+      "label": "plausible",
+      "family": "devops engineering",
+      "band": "mid_or_below",
+      "fit": 0.135,
+      "requirementScore": 0.376,
+      "similarity": 0.45094645880792916,
+      "capped": true,
+      "components": {
+        "coverage": 0.345,
+        "similarity": 0.86,
+        "cap": 0.337,
+        "alignment": 0.4,
+        "seniority": 1,
+        "functionYears": 5.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-036-weak",
+      "label": "weak",
+      "family": "devops engineering",
+      "band": "mid_or_below",
+      "fit": 0.363,
+      "requirementScore": 0.381,
+      "similarity": 0.5081546422028466,
+      "capped": true,
+      "components": {
+        "coverage": 0.366,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.825,
+        "functionYears": 1.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-038-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.791,
+      "requirementScore": 0.602,
+      "similarity": 0.5445754247399001,
+      "capped": true,
+      "components": {
+        "coverage": 0.721,
+        "similarity": 1,
+        "cap": 0.853,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-038-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.66,
+      "requirementScore": 0.581,
+      "similarity": 0.5530964413635989,
+      "capped": true,
+      "components": {
+        "coverage": 0.694,
+        "similarity": 1,
+        "cap": 0.66,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 6.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-038-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.019,
+      "requirementScore": 0.362,
+      "similarity": 0.40710336932887575,
+      "capped": true,
+      "components": {
+        "coverage": 0.295,
+        "similarity": 0.735,
+        "cap": 0.44,
+        "alignment": 0.1,
+        "seniority": 0.475,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-037-strong",
+      "label": "strong",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.802,
+      "requirementScore": 0.809,
+      "similarity": 0.7380959251175735,
+      "capped": false,
+      "components": {
+        "coverage": 0.907,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.862,
+        "functionYears": 11.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-037-strong-2",
+      "label": "strong",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.45,
+      "requirementScore": 0.741,
+      "similarity": 0.6577503092140553,
+      "capped": true,
+      "components": {
+        "coverage": 0.834,
+        "similarity": 1,
+        "cap": 0.556,
+        "alignment": 1,
+        "seniority": 0.81,
+        "functionYears": 12.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-037-weak",
+      "label": "weak",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.23,
+      "requirementScore": 0.386,
+      "similarity": 0.6367203577531296,
+      "capped": true,
+      "components": {
+        "coverage": 0.382,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.767,
+        "functionYears": 5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-037-plausible",
+      "label": "plausible",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.706,
+      "requirementScore": 0.533,
+      "similarity": 0.6421853745278003,
+      "capped": false,
+      "components": {
+        "coverage": 0.608,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-040-strong",
+      "label": "strong",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.765,
+      "requirementScore": 0.781,
+      "similarity": 0.8034838043023592,
+      "capped": false,
+      "components": {
+        "coverage": 0.91,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.82,
+        "functionYears": 11.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-040-strong-2",
+      "label": "strong",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.794,
+      "requirementScore": 0.777,
+      "similarity": 0.7979100185540552,
+      "capped": false,
+      "components": {
+        "coverage": 0.912,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.85,
+        "functionYears": 11,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-040-weak",
+      "label": "weak",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.085,
+      "requirementScore": 0.093,
+      "similarity": 0.3735967591763134,
+      "capped": true,
+      "components": {
+        "coverage": 0.014,
+        "similarity": 0.639,
+        "cap": 0.3,
+        "alignment": 0.5,
+        "seniority": 1,
+        "functionYears": 5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-040-plausible",
+      "label": "plausible",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.866,
+      "requirementScore": 0.802,
+      "similarity": 0.7458145612354794,
+      "capped": false,
+      "components": {
+        "coverage": 0.926,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.917,
+        "functionYears": 10.1,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-041-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.864,
+      "requirementScore": 0.775,
+      "similarity": 0.7179843313700566,
+      "capped": false,
+      "components": {
+        "coverage": 0.964,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.888,
+        "functionYears": 12.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-041-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.663,
+      "requirementScore": 0.492,
+      "similarity": 0.6796204905107728,
+      "capped": true,
+      "components": {
+        "coverage": 0.551,
+        "similarity": 1,
+        "cap": 0.896,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-041-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.333,
+      "requirementScore": 0.332,
+      "similarity": 0.5345547494387239,
+      "capped": true,
+      "components": {
+        "coverage": 0.262,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 0.9,
+        "seniority": 1,
+        "functionYears": 4.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-042-strong",
+      "label": "strong",
+      "family": "machine learning engineering",
+      "band": "mid_or_below",
+      "fit": 0.784,
+      "requirementScore": 0.792,
+      "similarity": 0.7995383579357679,
+      "capped": false,
+      "components": {
+        "coverage": 0.93,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.827,
+        "functionYears": 11.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-042-strong-2",
+      "label": "strong",
+      "family": "machine learning engineering",
+      "band": "mid_or_below",
+      "fit": 0.707,
+      "requirementScore": 0.728,
+      "similarity": 0.73496678919347,
+      "capped": false,
+      "components": {
+        "coverage": 0.895,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.767,
+        "functionYears": 12.1,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-042-weak",
+      "label": "weak",
+      "family": "machine learning engineering",
+      "band": "mid_or_below",
+      "fit": 0.055,
+      "requirementScore": 0.076,
+      "similarity": 0.35491519055492954,
+      "capped": true,
+      "components": {
+        "coverage": 0.013,
+        "similarity": 0.585,
+        "cap": 0.3,
+        "alignment": 0.35,
+        "seniority": 1,
+        "functionYears": 7.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-043-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.693,
+      "requirementScore": 0.751,
+      "similarity": 0.6350521993650339,
+      "capped": false,
+      "components": {
+        "coverage": 0.918,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.738,
+        "functionYears": 12.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-043-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.361,
+      "requirementScore": 0.422,
+      "similarity": 0.6472594601580327,
+      "capped": true,
+      "components": {
+        "coverage": 0.451,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 0.977,
+        "functionYears": 9.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-043-weak-2",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.37,
+      "requirementScore": 0.271,
+      "similarity": 0.5996415234887932,
+      "capped": true,
+      "components": {
+        "coverage": 0.208,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-043-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.5,
+      "requirementScore": 0.538,
+      "similarity": 0.6131205160890625,
+      "capped": true,
+      "components": {
+        "coverage": 0.582,
+        "similarity": 1,
+        "cap": 0.504,
+        "alignment": 1,
+        "seniority": 0.992,
+        "functionYears": 9.1,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-045-strong",
+      "label": "strong",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.963,
+      "requirementScore": 0.829,
+      "similarity": 0.5810139459251935,
+      "capped": false,
+      "components": {
+        "coverage": 0.951,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 6.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-045-plausible",
+      "label": "plausible",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.44,
+      "requirementScore": 0.43,
+      "similarity": 0.4626939385358599,
+      "capped": true,
+      "components": {
+        "coverage": 0.511,
+        "similarity": 0.893,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-045-weak",
+      "label": "weak",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.35,
+      "requirementScore": 0.204,
+      "similarity": 0.4579631143472816,
+      "capped": true,
+      "components": {
+        "coverage": 0.174,
+        "similarity": 0.88,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 4.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-047-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.853,
+      "requirementScore": 0.81,
+      "similarity": 0.6983449996045757,
+      "capped": false,
+      "components": {
+        "coverage": 0.917,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.91,
+        "functionYears": 10.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-047-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.296,
+      "requirementScore": 0.395,
+      "similarity": 0.5116795846790666,
+      "capped": true,
+      "components": {
+        "coverage": 0.423,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 0.8,
+        "seniority": 1,
+        "functionYears": 8.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-047-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.359,
+      "requirementScore": 0.269,
+      "similarity": 0.5099345768528365,
+      "capped": true,
+      "components": {
+        "coverage": 0.203,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 0.97,
+        "functionYears": 9.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-048-strong",
+      "label": "strong",
+      "family": "embedded engineering",
+      "band": "senior_plus",
+      "fit": 0.689,
+      "requirementScore": 0.767,
+      "similarity": 0.6604685055663629,
+      "capped": false,
+      "components": {
+        "coverage": 0.891,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.75,
+        "functionYears": 13.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-048-plausible",
+      "label": "plausible",
+      "family": "embedded engineering",
+      "band": "senior_plus",
+      "fit": 0.607,
+      "requirementScore": 0.677,
+      "similarity": 0.657067425707121,
+      "capped": true,
+      "components": {
+        "coverage": 0.749,
+        "similarity": 1,
+        "cap": 0.681,
+        "alignment": 1,
+        "seniority": 0.892,
+        "functionYears": 11.1,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-048-weak",
+      "label": "weak",
+      "family": "embedded engineering",
+      "band": "senior_plus",
+      "fit": 0.122,
+      "requirementScore": 0.236,
+      "similarity": 0.3685196623110159,
+      "capped": true,
+      "components": {
+        "coverage": 0.17,
+        "similarity": 0.624,
+        "cap": 0.3,
+        "alignment": 0.55,
+        "seniority": 0.784,
+        "functionYears": 5.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-050-strong",
+      "label": "strong",
+      "family": "fullstack engineering",
+      "band": "mid_or_below",
+      "fit": 0.455,
+      "requirementScore": 0.732,
+      "similarity": 0.5984539503100107,
+      "capped": false,
+      "components": {
+        "coverage": 0.88,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.5,
+        "functionYears": 8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-050-plausible",
+      "label": "plausible",
+      "family": "fullstack engineering",
+      "band": "mid_or_below",
+      "fit": 0.211,
+      "requirementScore": 0.464,
+      "similarity": 0.590864632431914,
+      "capped": true,
+      "components": {
+        "coverage": 0.537,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.48,
+        "functionYears": 8.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-050-weak",
+      "label": "weak",
+      "family": "fullstack engineering",
+      "band": "mid_or_below",
+      "fit": 0.201,
+      "requirementScore": 0.343,
+      "similarity": 0.5273771033092322,
+      "capped": true,
+      "components": {
+        "coverage": 0.356,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 0.5,
+        "seniority": 0.913,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-051-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.872,
+      "requirementScore": 0.736,
+      "similarity": 0.7180041345140159,
+      "capped": false,
+      "components": {
+        "coverage": 0.874,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.963,
+        "functionYears": 9.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-051-strong-2",
+      "label": "strong",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.942,
+      "requirementScore": 0.781,
+      "similarity": 0.6918684756404317,
+      "capped": false,
+      "components": {
+        "coverage": 0.923,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-051-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.429,
+      "requirementScore": 0.434,
+      "similarity": 0.6171579590505404,
+      "capped": true,
+      "components": {
+        "coverage": 0.496,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.974,
+        "functionYears": 4.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-051-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.378,
+      "requirementScore": 0.524,
+      "similarity": 0.5978465873521625,
+      "capped": true,
+      "components": {
+        "coverage": 0.606,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.86,
+        "functionYears": 3.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-052-strong",
+      "label": "strong",
+      "family": "product marketing",
+      "band": "mid_or_below",
+      "fit": 0.968,
+      "requirementScore": 0.807,
+      "similarity": 0.6408088643984053,
+      "capped": false,
+      "components": {
+        "coverage": 0.957,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-052-plausible",
+      "label": "plausible",
+      "family": "product marketing",
+      "band": "mid_or_below",
+      "fit": 0.44,
+      "requirementScore": 0.463,
+      "similarity": 0.622602785530149,
+      "capped": true,
+      "components": {
+        "coverage": 0.502,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-052-weak",
+      "label": "weak",
+      "family": "product marketing",
+      "band": "mid_or_below",
+      "fit": 0.013,
+      "requirementScore": 0.319,
+      "similarity": 0.37595943950360683,
+      "capped": true,
+      "components": {
+        "coverage": 0.294,
+        "similarity": 0.646,
+        "cap": 0.328,
+        "alignment": 0.1,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-053-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.757,
+      "requirementScore": 0.57,
+      "similarity": 0.6533480315377241,
+      "capped": true,
+      "components": {
+        "coverage": 0.676,
+        "similarity": 1,
+        "cap": 0.981,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-053-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.44,
+      "requirementScore": 0.566,
+      "similarity": 0.6541248836927444,
+      "capped": true,
+      "components": {
+        "coverage": 0.608,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-053-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.44,
+      "requirementScore": 0.318,
+      "similarity": 0.5374587627263215,
+      "capped": true,
+      "components": {
+        "coverage": 0.283,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-056-strong",
+      "label": "strong",
+      "family": "data science",
+      "band": "mid_or_below",
+      "fit": 0.788,
+      "requirementScore": 0.586,
+      "similarity": 0.6530340621632506,
+      "capped": false,
+      "components": {
+        "coverage": 0.717,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-056-plausible",
+      "label": "plausible",
+      "family": "data science",
+      "band": "mid_or_below",
+      "fit": 0.44,
+      "requirementScore": 0.434,
+      "similarity": 0.662561204998411,
+      "capped": true,
+      "components": {
+        "coverage": 0.469,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-056-weak",
+      "label": "weak",
+      "family": "data science",
+      "band": "mid_or_below",
+      "fit": 0.012,
+      "requirementScore": 0.218,
+      "similarity": 0.5819201514270254,
+      "capped": true,
+      "components": {
+        "coverage": 0.144,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.1,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-058-strong",
+      "label": "strong",
+      "family": "product design",
+      "band": "senior_plus",
+      "fit": 0.748,
+      "requirementScore": 0.806,
+      "similarity": 0.616198619765809,
+      "capped": false,
+      "components": {
+        "coverage": 0.929,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.79,
+        "functionYears": 11.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-058-plausible",
+      "label": "plausible",
+      "family": "product design",
+      "band": "senior_plus",
+      "fit": 0.319,
+      "requirementScore": 0.652,
+      "similarity": 0.6196881187846406,
+      "capped": true,
+      "components": {
+        "coverage": 0.75,
+        "similarity": 1,
+        "cap": 0.382,
+        "alignment": 1,
+        "seniority": 0.835,
+        "functionYears": 11.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-058-weak",
+      "label": "weak",
+      "family": "product design",
+      "band": "senior_plus",
+      "fit": 0.012,
+      "requirementScore": 0.324,
+      "similarity": 0.4260330746081395,
+      "capped": true,
+      "components": {
+        "coverage": 0.266,
+        "similarity": 0.789,
+        "cap": 0.3,
+        "alignment": 0.1,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-061-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.891,
+      "requirementScore": 0.689,
+      "similarity": 0.6118252399633931,
+      "capped": false,
+      "components": {
+        "coverage": 0.854,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-061-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.627,
+      "requirementScore": 0.596,
+      "similarity": 0.6146183976349692,
+      "capped": false,
+      "components": {
+        "coverage": 0.711,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 0.8,
+        "seniority": 1,
+        "functionYears": 5.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-061-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.399,
+      "requirementScore": 0.34,
+      "similarity": 0.5398474759821609,
+      "capped": true,
+      "components": {
+        "coverage": 0.332,
+        "similarity": 1,
+        "cap": 0.51,
+        "alignment": 0.8,
+        "seniority": 1,
+        "functionYears": 4.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-063-strong",
+      "label": "strong",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.791,
+      "requirementScore": 0.769,
+      "similarity": 0.7098665209925532,
+      "capped": false,
+      "components": {
+        "coverage": 0.907,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.85,
+        "functionYears": 13.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-063-plausible",
+      "label": "plausible",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.37,
+      "requirementScore": 0.442,
+      "similarity": 0.72040489161911,
+      "capped": true,
+      "components": {
+        "coverage": 0.475,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-063-weak",
+      "label": "weak",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.37,
+      "requirementScore": 0.454,
+      "similarity": 0.6345872739366246,
+      "capped": true,
+      "components": {
+        "coverage": 0.495,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-064-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.681,
+      "requirementScore": 0.807,
+      "similarity": 0.7051681417655151,
+      "capped": false,
+      "components": {
+        "coverage": 0.936,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.715,
+        "functionYears": 12.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-064-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.42,
+      "requirementScore": 0.583,
+      "similarity": 0.6049603854132098,
+      "capped": true,
+      "components": {
+        "coverage": 0.629,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.955,
+        "functionYears": 9.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-064-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.02,
+      "requirementScore": 0.355,
+      "similarity": 0.5152974207136108,
+      "capped": true,
+      "components": {
+        "coverage": 0.334,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.25,
+        "seniority": 0.271,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-065-strong",
+      "label": "strong",
+      "family": "growth marketing",
+      "band": "senior_plus",
+      "fit": 0.899,
+      "requirementScore": 0.773,
+      "similarity": 0.6478132897000712,
+      "capped": false,
+      "components": {
+        "coverage": 0.942,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.94,
+        "functionYears": 11.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-065-strong-2",
+      "label": "strong",
+      "family": "growth marketing",
+      "band": "senior_plus",
+      "fit": 0.753,
+      "requirementScore": 0.562,
+      "similarity": 0.5971201597977404,
+      "capped": true,
+      "components": {
+        "coverage": 0.671,
+        "similarity": 1,
+        "cap": 0.816,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 6.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-065-weak",
+      "label": "weak",
+      "family": "growth marketing",
+      "band": "senior_plus",
+      "fit": 0.462,
+      "requirementScore": 0.372,
+      "similarity": 0.5487463830971309,
+      "capped": true,
+      "components": {
+        "coverage": 0.334,
+        "similarity": 1,
+        "cap": 0.486,
+        "alignment": 0.95,
+        "seniority": 1,
+        "functionYears": 4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-065-plausible",
+      "label": "plausible",
+      "family": "growth marketing",
+      "band": "senior_plus",
+      "fit": 0.509,
+      "requirementScore": 0.561,
+      "similarity": 0.683873340388945,
+      "capped": true,
+      "components": {
+        "coverage": 0.615,
+        "similarity": 1,
+        "cap": 0.509,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 9.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-067-strong",
+      "label": "strong",
+      "family": "data science",
+      "band": "mid_or_below",
+      "fit": 0.396,
+      "requirementScore": 0.65,
+      "similarity": 0.5682083271461819,
+      "capped": true,
+      "components": {
+        "coverage": 0.722,
+        "similarity": 1,
+        "cap": 0.483,
+        "alignment": 1,
+        "seniority": 0.82,
+        "functionYears": 1.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-067-plausible",
+      "label": "plausible",
+      "family": "data science",
+      "band": "mid_or_below",
+      "fit": 0.3,
+      "requirementScore": 0.593,
+      "similarity": 0.6202808806017492,
+      "capped": true,
+      "components": {
+        "coverage": 0.667,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": -0.1,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-067-weak",
+      "label": "weak",
+      "family": "data science",
+      "band": "mid_or_below",
+      "fit": 0.185,
+      "requirementScore": 0.307,
+      "similarity": 0.5166245592600941,
+      "capped": true,
+      "components": {
+        "coverage": 0.265,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.618,
+        "functionYears": 3.1,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-069-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.929,
+      "requirementScore": 0.736,
+      "similarity": 0.6947000538723416,
+      "capped": false,
+      "components": {
+        "coverage": 0.905,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-069-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.766,
+      "requirementScore": 0.706,
+      "similarity": 0.6682631690399844,
+      "capped": false,
+      "components": {
+        "coverage": 0.857,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.858,
+        "functionYears": 10.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-069-plausible-2",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.396,
+      "requirementScore": 0.378,
+      "similarity": 0.540031813398555,
+      "capped": true,
+      "components": {
+        "coverage": 0.365,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 0.9,
+        "seniority": 1,
+        "functionYears": 8.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-069-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.377,
+      "requirementScore": 0.299,
+      "similarity": 0.4762134393871123,
+      "capped": true,
+      "components": {
+        "coverage": 0.24,
+        "similarity": 0.932,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.913,
+        "functionYears": 4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-068-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.38,
+      "requirementScore": 0.765,
+      "similarity": 0.667025328044532,
+      "capped": true,
+      "components": {
+        "coverage": 0.858,
+        "similarity": 1,
+        "cap": 0.51,
+        "alignment": 1,
+        "seniority": 0.745,
+        "functionYears": 12.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-068-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.397,
+      "requirementScore": 0.611,
+      "similarity": 0.6673901566516429,
+      "capped": true,
+      "components": {
+        "coverage": 0.66,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.903,
+        "functionYears": 10.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-068-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.143,
+      "requirementScore": 0.327,
+      "similarity": 0.39624295011784727,
+      "capped": true,
+      "components": {
+        "coverage": 0.239,
+        "similarity": 0.704,
+        "cap": 0.3,
+        "alignment": 0.55,
+        "seniority": 0.869,
+        "functionYears": 3.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-070-strong",
+      "label": "strong",
+      "family": "embedded systems engineering",
+      "band": "mid_or_below",
+      "fit": 0.783,
+      "requirementScore": 0.808,
+      "similarity": 0.645464022166158,
+      "capped": false,
+      "components": {
+        "coverage": 0.93,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.827,
+        "functionYears": 11.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-070-plausible",
+      "label": "plausible",
+      "family": "embedded systems engineering",
+      "band": "mid_or_below",
+      "fit": 0.522,
+      "requirementScore": 0.657,
+      "similarity": 0.6276181198210848,
+      "capped": true,
+      "components": {
+        "coverage": 0.73,
+        "similarity": 1,
+        "cap": 0.534,
+        "alignment": 1,
+        "seniority": 0.977,
+        "functionYears": 9.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-070-weak",
+      "label": "weak",
+      "family": "embedded systems engineering",
+      "band": "mid_or_below",
+      "fit": 0.198,
+      "requirementScore": 0.305,
+      "similarity": 0.44879291420106265,
+      "capped": true,
+      "components": {
+        "coverage": 0.267,
+        "similarity": 0.854,
+        "cap": 0.44,
+        "alignment": 0.55,
+        "seniority": 0.869,
+        "functionYears": 3.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-071-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.82,
+      "requirementScore": 0.764,
+      "similarity": 0.6759882467419597,
+      "capped": false,
+      "components": {
+        "coverage": 0.909,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.88,
+        "functionYears": 10.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-071-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.639,
+      "requirementScore": 0.646,
+      "similarity": 0.6025054798602885,
+      "capped": false,
+      "components": {
+        "coverage": 0.788,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.76,
+        "functionYears": 12.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-071-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.355,
+      "requirementScore": 0.389,
+      "similarity": 0.5480197677763987,
+      "capped": true,
+      "components": {
+        "coverage": 0.398,
+        "similarity": 1,
+        "cap": 0.84,
+        "alignment": 1,
+        "seniority": 0.647,
+        "functionYears": 2.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-073-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.83,
+      "requirementScore": 0.724,
+      "similarity": 0.6715087638236642,
+      "capped": false,
+      "components": {
+        "coverage": 0.883,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.91,
+        "functionYears": 12.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-073-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.371,
+      "requirementScore": 0.546,
+      "similarity": 0.5530878480016921,
+      "capped": true,
+      "components": {
+        "coverage": 0.683,
+        "similarity": 1,
+        "cap": 0.371,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-073-plausible-2",
+      "label": "plausible",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.44,
+      "requirementScore": 0.33,
+      "similarity": 0.5410897220437872,
+      "capped": true,
+      "components": {
+        "coverage": 0.308,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 4.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-073-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.315,
+      "requirementScore": 0.306,
+      "similarity": 0.4943577193728268,
+      "capped": true,
+      "components": {
+        "coverage": 0.286,
+        "similarity": 0.984,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 0.851,
+        "functionYears": 2.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-072-strong",
+      "label": "strong",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.645,
+      "requirementScore": 0.734,
+      "similarity": 0.7241901155118244,
+      "capped": false,
+      "components": {
+        "coverage": 0.882,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.708,
+        "functionYears": 12.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-072-plausible",
+      "label": "plausible",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.44,
+      "requirementScore": 0.488,
+      "similarity": 0.6461341504820206,
+      "capped": true,
+      "components": {
+        "coverage": 0.615,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-072-weak",
+      "label": "weak",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.017,
+      "requirementScore": 0.307,
+      "similarity": 0.4580222811794365,
+      "capped": true,
+      "components": {
+        "coverage": 0.292,
+        "similarity": 0.88,
+        "cap": 0.44,
+        "alignment": 0.1,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-075-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.731,
+      "requirementScore": 0.708,
+      "similarity": 0.7426926941715419,
+      "capped": false,
+      "components": {
+        "coverage": 0.856,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.82,
+        "functionYears": 11.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-075-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.535,
+      "requirementScore": 0.463,
+      "similarity": 0.6902654550459997,
+      "capped": true,
+      "components": {
+        "coverage": 0.49,
+        "similarity": 1,
+        "cap": 0.535,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-075-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.412,
+      "requirementScore": 0.468,
+      "similarity": 0.6409902555118621,
+      "capped": true,
+      "components": {
+        "coverage": 0.468,
+        "similarity": 1,
+        "cap": 0.458,
+        "alignment": 0.9,
+        "seniority": 1,
+        "functionYears": 8.1,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-074-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.794,
+      "requirementScore": 0.577,
+      "similarity": 0.678818187839924,
+      "capped": false,
+      "components": {
+        "coverage": 0.725,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-074-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.748,
+      "requirementScore": 0.672,
+      "similarity": 0.6421205479556252,
+      "capped": false,
+      "components": {
+        "coverage": 0.801,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 0.9,
+        "seniority": 0.977,
+        "functionYears": 9.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-074-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.029,
+      "requirementScore": 0.253,
+      "similarity": 0.3792684584807182,
+      "capped": true,
+      "components": {
+        "coverage": 0.177,
+        "similarity": 0.655,
+        "cap": 0.3,
+        "alignment": 0.25,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-076-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.641,
+      "requirementScore": 0.767,
+      "similarity": 0.6235014422873212,
+      "capped": false,
+      "components": {
+        "coverage": 0.899,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.693,
+        "functionYears": 2.1,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-076-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.259,
+      "requirementScore": 0.387,
+      "similarity": 0.5781844936008097,
+      "capped": true,
+      "components": {
+        "coverage": 0.377,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 0.9,
+        "seniority": 0.655,
+        "functionYears": 2.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-076-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.27,
+      "requirementScore": 0.347,
+      "similarity": 0.40427289030231095,
+      "capped": true,
+      "components": {
+        "coverage": 0.273,
+        "similarity": 0.726,
+        "cap": 0.3,
+        "alignment": 0.9,
+        "seniority": 1,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-079-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.79,
+      "requirementScore": 0.741,
+      "similarity": 0.6955778220195996,
+      "capped": true,
+      "components": {
+        "coverage": 0.894,
+        "similarity": 1,
+        "cap": 0.987,
+        "alignment": 1,
+        "seniority": 0.888,
+        "functionYears": 12.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-079-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.271,
+      "requirementScore": 0.593,
+      "similarity": 0.6738928526731808,
+      "capped": true,
+      "components": {
+        "coverage": 0.677,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.903,
+        "functionYears": 12.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-079-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.27,
+      "requirementScore": 0.29,
+      "similarity": 0.5078682162444973,
+      "capped": true,
+      "components": {
+        "coverage": 0.23,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.9,
+        "seniority": 1,
+        "functionYears": 4.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-080-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.677,
+      "requirementScore": 0.652,
+      "similarity": 0.6292970064216158,
+      "capped": false,
+      "components": {
+        "coverage": 0.758,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.827,
+        "functionYears": 11.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-080-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.375,
+      "requirementScore": 0.601,
+      "similarity": 0.6041380722160993,
+      "capped": true,
+      "components": {
+        "coverage": 0.691,
+        "similarity": 1,
+        "cap": 0.684,
+        "alignment": 0.7,
+        "seniority": 0.783,
+        "functionYears": 11.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-080-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.143,
+      "requirementScore": 0.305,
+      "similarity": 0.3794523418133367,
+      "capped": true,
+      "components": {
+        "coverage": 0.271,
+        "similarity": 0.656,
+        "cap": 0.3,
+        "alignment": 0.55,
+        "seniority": 0.869,
+        "functionYears": 3.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-078-strong",
+      "label": "strong",
+      "family": "embedded engineering",
+      "band": "senior_plus",
+      "fit": 0.84,
+      "requirementScore": 0.742,
+      "similarity": 0.6672757956753274,
+      "capped": false,
+      "components": {
+        "coverage": 0.878,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.925,
+        "functionYears": 13.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-078-plausible",
+      "label": "plausible",
+      "family": "embedded engineering",
+      "band": "senior_plus",
+      "fit": 0.3,
+      "requirementScore": 0.46,
+      "similarity": 0.6217885529054836,
+      "capped": true,
+      "components": {
+        "coverage": 0.517,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 10.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-078-weak",
+      "label": "weak",
+      "family": "embedded engineering",
+      "band": "senior_plus",
+      "fit": 0.111,
+      "requirementScore": 0.232,
+      "similarity": 0.4694704275232545,
+      "capped": true,
+      "components": {
+        "coverage": 0.138,
+        "similarity": 0.913,
+        "cap": 0.3,
+        "alignment": 0.55,
+        "seniority": 0.673,
+        "functionYears": 6.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-081-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.681,
+      "requirementScore": 0.729,
+      "similarity": 0.5670491636379483,
+      "capped": false,
+      "components": {
+        "coverage": 0.872,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.753,
+        "functionYears": 12.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-081-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.74,
+      "requirementScore": 0.641,
+      "similarity": 0.5783228321150651,
+      "capped": true,
+      "components": {
+        "coverage": 0.742,
+        "similarity": 1,
+        "cap": 0.816,
+        "alignment": 1,
+        "seniority": 0.917,
+        "functionYears": 10.1,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-081-plausible-2",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.186,
+      "requirementScore": 0.265,
+      "similarity": 0.5619466621684694,
+      "capped": true,
+      "components": {
+        "coverage": 0.237,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.7,
+        "seniority": 0.888,
+        "functionYears": 10.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-081-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.234,
+      "requirementScore": 0.343,
+      "similarity": 0.5558553350988259,
+      "capped": true,
+      "components": {
+        "coverage": 0.339,
+        "similarity": 1,
+        "cap": 0.343,
+        "alignment": 0.7,
+        "seniority": 0.974,
+        "functionYears": 4.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-082-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.681,
+      "requirementScore": 0.697,
+      "similarity": 0.6895555550054092,
+      "capped": false,
+      "components": {
+        "coverage": 0.826,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.783,
+        "functionYears": 11.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-082-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.284,
+      "requirementScore": 0.495,
+      "similarity": 0.7279382843738682,
+      "capped": true,
+      "components": {
+        "coverage": 0.583,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 0.767,
+        "functionYears": 12.1,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-082-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.011,
+      "requirementScore": 0.267,
+      "similarity": 0.4003371541295179,
+      "capped": true,
+      "components": {
+        "coverage": 0.153,
+        "similarity": 0.715,
+        "cap": 0.302,
+        "alignment": 0.1,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-083-strong",
+      "label": "strong",
+      "family": "devops engineering",
+      "band": "mid_or_below",
+      "fit": 0.834,
+      "requirementScore": 0.631,
+      "similarity": 0.6099332806438504,
+      "capped": false,
+      "components": {
+        "coverage": 0.779,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-083-plausible",
+      "label": "plausible",
+      "family": "devops engineering",
+      "band": "mid_or_below",
+      "fit": 0.776,
+      "requirementScore": 0.579,
+      "similarity": 0.5692275472581477,
+      "capped": false,
+      "components": {
+        "coverage": 0.701,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-083-weak",
+      "label": "weak",
+      "family": "devops engineering",
+      "band": "mid_or_below",
+      "fit": 0.666,
+      "requirementScore": 0.581,
+      "similarity": 0.6510905213798618,
+      "capped": true,
+      "components": {
+        "coverage": 0.68,
+        "similarity": 1,
+        "cap": 0.666,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-084-strong",
+      "label": "strong",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.783,
+      "requirementScore": 0.749,
+      "similarity": 0.720296088078233,
+      "capped": false,
+      "components": {
+        "coverage": 0.939,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.82,
+        "functionYears": 11.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-084-plausible",
+      "label": "plausible",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.809,
+      "requirementScore": 0.667,
+      "similarity": 0.6311144262937506,
+      "capped": false,
+      "components": {
+        "coverage": 0.852,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.91,
+        "functionYears": 10.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-084-weak",
+      "label": "weak",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.135,
+      "requirementScore": 0.279,
+      "similarity": 0.3959201067401594,
+      "capped": true,
+      "components": {
+        "coverage": 0.213,
+        "similarity": 0.703,
+        "cap": 0.3,
+        "alignment": 0.5,
+        "seniority": 0.901,
+        "functionYears": 5.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-085-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.714,
+      "requirementScore": 0.526,
+      "similarity": 0.6275955227128596,
+      "capped": false,
+      "components": {
+        "coverage": 0.618,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-085-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.833,
+      "requirementScore": 0.654,
+      "similarity": 0.5263725583918811,
+      "capped": false,
+      "components": {
+        "coverage": 0.857,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.933,
+        "functionYears": 9.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-085-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.498,
+      "requirementScore": 0.444,
+      "similarity": 0.46063723246728505,
+      "capped": true,
+      "components": {
+        "coverage": 0.49,
+        "similarity": 0.888,
+        "cap": 0.615,
+        "alignment": 0.9,
+        "seniority": 0.939,
+        "functionYears": 4.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-086-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.866,
+      "requirementScore": 0.72,
+      "similarity": 0.6932048021848382,
+      "capped": false,
+      "components": {
+        "coverage": 0.821,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-086-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.266,
+      "requirementScore": 0.503,
+      "similarity": 0.6852512638822513,
+      "capped": true,
+      "components": {
+        "coverage": 0.557,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.888,
+        "functionYears": 10.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-086-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.135,
+      "requirementScore": 0.312,
+      "similarity": 0.4153355498252877,
+      "capped": true,
+      "components": {
+        "coverage": 0.278,
+        "similarity": 0.758,
+        "cap": 0.3,
+        "alignment": 0.55,
+        "seniority": 0.816,
+        "functionYears": 2.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-088-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.945,
+      "requirementScore": 0.746,
+      "similarity": 0.6524137415628347,
+      "capped": false,
+      "components": {
+        "coverage": 0.927,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-088-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.3,
+      "requirementScore": 0.518,
+      "similarity": 0.7008464665494157,
+      "capped": true,
+      "components": {
+        "coverage": 0.602,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-088-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.035,
+      "requirementScore": 0.305,
+      "similarity": 0.4843702297294217,
+      "capped": true,
+      "components": {
+        "coverage": 0.264,
+        "similarity": 0.955,
+        "cap": 0.3,
+        "alignment": 0.3,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-087-strong",
+      "label": "strong",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.709,
+      "requirementScore": 0.795,
+      "similarity": 0.8112416649350387,
+      "capped": false,
+      "components": {
+        "coverage": 0.922,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.753,
+        "functionYears": 12.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-087-plausible",
+      "label": "plausible",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.235,
+      "requirementScore": 0.618,
+      "similarity": 0.7300507943048751,
+      "capped": true,
+      "components": {
+        "coverage": 0.741,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.783,
+        "functionYears": 11.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-087-weak",
+      "label": "weak",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.284,
+      "requirementScore": 0.234,
+      "similarity": 0.5113028770599095,
+      "capped": true,
+      "components": {
+        "coverage": 0.159,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.948,
+        "functionYears": 4.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-089-strong",
+      "label": "strong",
+      "family": "machine learning engineering",
+      "band": "mid_or_below",
+      "fit": 0.768,
+      "requirementScore": 0.759,
+      "similarity": 0.8273848419127336,
+      "capped": false,
+      "components": {
+        "coverage": 0.905,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.827,
+        "functionYears": 11.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-089-strong-2",
+      "label": "strong",
+      "family": "machine learning engineering",
+      "band": "mid_or_below",
+      "fit": 0.759,
+      "requirementScore": 0.569,
+      "similarity": 0.6770434778344128,
+      "capped": false,
+      "components": {
+        "coverage": 0.679,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-089-plausible",
+      "label": "plausible",
+      "family": "machine learning engineering",
+      "band": "mid_or_below",
+      "fit": 0.292,
+      "requirementScore": 0.336,
+      "similarity": 0.5609962408616025,
+      "capped": true,
+      "components": {
+        "coverage": 0.264,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.974,
+        "functionYears": 4.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-089-plausible-2",
+      "label": "plausible",
+      "family": "machine learning engineering",
+      "band": "mid_or_below",
+      "fit": 0.271,
+      "requirementScore": 0.488,
+      "similarity": 0.5531296282519843,
+      "capped": true,
+      "components": {
+        "coverage": 0.481,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.903,
+        "functionYears": 10.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-090-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.724,
+      "requirementScore": 0.727,
+      "similarity": 0.6853647844563557,
+      "capped": false,
+      "components": {
+        "coverage": 0.853,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.813,
+        "functionYears": 11.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-090-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.356,
+      "requirementScore": 0.462,
+      "similarity": 0.6089736324707385,
+      "capped": true,
+      "components": {
+        "coverage": 0.513,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 0.963,
+        "functionYears": 9.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-090-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.058,
+      "requirementScore": 0.292,
+      "similarity": 0.47413496952506873,
+      "capped": true,
+      "components": {
+        "coverage": 0.211,
+        "similarity": 0.926,
+        "cap": 0.3,
+        "alignment": 0.5,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-092-strong",
+      "label": "strong",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.381,
+      "requirementScore": 0.509,
+      "similarity": 0.5279229184494761,
+      "capped": true,
+      "components": {
+        "coverage": 0.582,
+        "similarity": 1,
+        "cap": 0.381,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-092-plausible",
+      "label": "plausible",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.3,
+      "requirementScore": 0.582,
+      "similarity": 0.5159972113468299,
+      "capped": true,
+      "components": {
+        "coverage": 0.671,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-092-plausible-2",
+      "label": "plausible",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.131,
+      "requirementScore": 0.218,
+      "similarity": 0.3716001606741592,
+      "capped": true,
+      "components": {
+        "coverage": 0.139,
+        "similarity": 0.633,
+        "cap": 0.3,
+        "alignment": 0.5,
+        "seniority": 1,
+        "functionYears": 5.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-092-weak",
+      "label": "weak",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.382,
+      "requirementScore": 0.35,
+      "similarity": 0.509245440885409,
+      "capped": true,
+      "components": {
+        "coverage": 0.346,
+        "similarity": 1,
+        "cap": 0.382,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 4.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-093-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.79,
+      "requirementScore": 0.742,
+      "similarity": 0.691732946669862,
+      "capped": true,
+      "components": {
+        "coverage": 0.858,
+        "similarity": 1,
+        "cap": 0.91,
+        "alignment": 1,
+        "seniority": 0.955,
+        "functionYears": 9.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-093-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.44,
+      "requirementScore": 0.537,
+      "similarity": 0.7014619451265298,
+      "capped": true,
+      "components": {
+        "coverage": 0.597,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.1,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-093-plausible-2",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.394,
+      "requirementScore": 0.443,
+      "similarity": 0.5080475313654248,
+      "capped": true,
+      "components": {
+        "coverage": 0.498,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.895,
+        "functionYears": 10.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-093-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.41,
+      "requirementScore": 0.284,
+      "similarity": 0.47722055094664034,
+      "capped": true,
+      "components": {
+        "coverage": 0.25,
+        "similarity": 0.935,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.974,
+        "functionYears": 4.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-094-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.671,
+      "requirementScore": 0.786,
+      "similarity": 0.6909353876315162,
+      "capped": false,
+      "components": {
+        "coverage": 0.892,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.73,
+        "functionYears": 12.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-094-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.564,
+      "requirementScore": 0.665,
+      "similarity": 0.6253505614041067,
+      "capped": true,
+      "components": {
+        "coverage": 0.752,
+        "similarity": 1,
+        "cap": 0.933,
+        "alignment": 0.8,
+        "seniority": 0.865,
+        "functionYears": 10.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-094-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.082,
+      "requirementScore": 0.391,
+      "similarity": 0.568699861991153,
+      "capped": true,
+      "components": {
+        "coverage": 0.401,
+        "similarity": 1,
+        "cap": 0.425,
+        "alignment": 0.5,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-095-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.647,
+      "requirementScore": 0.759,
+      "similarity": 0.6264272467388596,
+      "capped": false,
+      "components": {
+        "coverage": 0.899,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.7,
+        "functionYears": 13.1,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-095-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.374,
+      "requirementScore": 0.62,
+      "similarity": 0.585686531435803,
+      "capped": true,
+      "components": {
+        "coverage": 0.704,
+        "similarity": 1,
+        "cap": 0.472,
+        "alignment": 0.95,
+        "seniority": 0.835,
+        "functionYears": 11.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-095-plausible-2",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.246,
+      "requirementScore": 0.397,
+      "similarity": 0.4616083829074108,
+      "capped": true,
+      "components": {
+        "coverage": 0.389,
+        "similarity": 0.89,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.82,
+        "functionYears": 11.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-095-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.19,
+      "requirementScore": 0.217,
+      "similarity": 0.5060147408495094,
+      "capped": true,
+      "components": {
+        "coverage": 0.135,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.7,
+        "seniority": 0.903,
+        "functionYears": 10.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-098-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.919,
+      "requirementScore": 0.832,
+      "similarity": 0.6838872534577873,
+      "capped": false,
+      "components": {
+        "coverage": 0.97,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.94,
+        "functionYears": 9.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-098-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.589,
+      "requirementScore": 0.543,
+      "similarity": 0.6893811473108501,
+      "capped": true,
+      "components": {
+        "coverage": 0.628,
+        "similarity": 1,
+        "cap": 0.589,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-098-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.043,
+      "requirementScore": 0.392,
+      "similarity": 0.42463549012705987,
+      "capped": true,
+      "components": {
+        "coverage": 0.355,
+        "similarity": 0.785,
+        "cap": 0.374,
+        "alignment": 0.3,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-097-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.753,
+      "requirementScore": 0.658,
+      "similarity": 0.6424391488873334,
+      "capped": false,
+      "components": {
+        "coverage": 0.776,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.905,
+        "functionYears": 6.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-097-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.207,
+      "requirementScore": 0.463,
+      "similarity": 0.5340225928825563,
+      "capped": true,
+      "components": {
+        "coverage": 0.48,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 0.8,
+        "seniority": 0.588,
+        "functionYears": 9.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-097-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.328,
+      "requirementScore": 0.302,
+      "similarity": 0.5205987668159132,
+      "capped": true,
+      "components": {
+        "coverage": 0.234,
+        "similarity": 1,
+        "cap": 0.41,
+        "alignment": 0.8,
+        "seniority": 1,
+        "functionYears": 4.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-100-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.512,
+      "requirementScore": 0.758,
+      "similarity": 0.7922560265919307,
+      "capped": true,
+      "components": {
+        "coverage": 0.806,
+        "similarity": 1,
+        "cap": 0.642,
+        "alignment": 1,
+        "seniority": 0.798,
+        "functionYears": 11.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-100-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.346,
+      "requirementScore": 0.338,
+      "similarity": 0.6238904577008841,
+      "capped": true,
+      "components": {
+        "coverage": 0.316,
+        "similarity": 1,
+        "cap": 0.346,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-100-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.084,
+      "requirementScore": 0.161,
+      "similarity": 0.43567034848821096,
+      "capped": true,
+      "components": {
+        "coverage": 0.074,
+        "similarity": 0.816,
+        "cap": 0.3,
+        "alignment": 0.5,
+        "seniority": 0.65,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-102-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.873,
+      "requirementScore": 0.707,
+      "similarity": 0.7547635044302773,
+      "capped": false,
+      "components": {
+        "coverage": 0.866,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.97,
+        "functionYears": 11.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-102-strong-2",
+      "label": "strong",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.816,
+      "requirementScore": 0.63,
+      "similarity": 0.6263809200782533,
+      "capped": false,
+      "components": {
+        "coverage": 0.754,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 10.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-102-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.043,
+      "requirementScore": 0.524,
+      "similarity": 0.44865458184762946,
+      "capped": true,
+      "components": {
+        "coverage": 0.627,
+        "similarity": 0.853,
+        "cap": 0.637,
+        "alignment": 0.25,
+        "seniority": 0.271,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-102-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.44,
+      "requirementScore": 0.661,
+      "similarity": 0.6900010891412159,
+      "capped": true,
+      "components": {
+        "coverage": 0.763,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-101-strong",
+      "label": "strong",
+      "family": "product marketing",
+      "band": "senior_plus",
+      "fit": 0.881,
+      "requirementScore": 0.821,
+      "similarity": 0.7010109232354894,
+      "capped": false,
+      "components": {
+        "coverage": 0.95,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.915,
+        "functionYears": 10.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-101-strong-2",
+      "label": "strong",
+      "family": "product marketing",
+      "band": "senior_plus",
+      "fit": 0.785,
+      "requirementScore": 0.612,
+      "similarity": 0.6470316311093578,
+      "capped": false,
+      "components": {
+        "coverage": 0.713,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 9.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-101-weak",
+      "label": "weak",
+      "family": "product marketing",
+      "band": "senior_plus",
+      "fit": 0.272,
+      "requirementScore": 0.38,
+      "similarity": 0.5321599256607993,
+      "capped": true,
+      "components": {
+        "coverage": 0.393,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.908,
+        "functionYears": 10.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-101-plausible",
+      "label": "plausible",
+      "family": "product marketing",
+      "band": "senior_plus",
+      "fit": 0.665,
+      "requirementScore": 0.606,
+      "similarity": 0.6369996647058337,
+      "capped": false,
+      "components": {
+        "coverage": 0.705,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.854,
+        "functionYears": 6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-104-strong",
+      "label": "strong",
+      "family": "product design",
+      "band": "mid_or_below",
+      "fit": 0.725,
+      "requirementScore": 0.806,
+      "similarity": 0.6570413465379891,
+      "capped": false,
+      "components": {
+        "coverage": 0.955,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.75,
+        "functionYears": 13.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-104-plausible",
+      "label": "plausible",
+      "family": "product design",
+      "band": "mid_or_below",
+      "fit": 0.86,
+      "requirementScore": 0.705,
+      "similarity": 0.6708018129669981,
+      "capped": false,
+      "components": {
+        "coverage": 0.813,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 9.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-104-weak",
+      "label": "weak",
+      "family": "product design",
+      "band": "mid_or_below",
+      "fit": 0.008,
+      "requirementScore": 0.441,
+      "similarity": 0.46394616313052456,
+      "capped": true,
+      "components": {
+        "coverage": 0.444,
+        "similarity": 0.897,
+        "cap": 0.51,
+        "alignment": 0.1,
+        "seniority": 0.154,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-105-plausible",
+      "label": "plausible",
+      "family": "product design",
+      "band": "senior_plus",
+      "fit": 0.704,
+      "requirementScore": 0.744,
+      "similarity": 0.6295771524418602,
+      "capped": false,
+      "components": {
+        "coverage": 0.843,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.798,
+        "functionYears": 11.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-105-plausible-2",
+      "label": "plausible",
+      "family": "product design",
+      "band": "senior_plus",
+      "fit": 0.419,
+      "requirementScore": 0.601,
+      "similarity": 0.620158979857019,
+      "capped": true,
+      "components": {
+        "coverage": 0.675,
+        "similarity": 1,
+        "cap": 0.464,
+        "alignment": 1,
+        "seniority": 0.903,
+        "functionYears": 10.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-105-plausible-3",
+      "label": "plausible",
+      "family": "product design",
+      "band": "senior_plus",
+      "fit": 0.522,
+      "requirementScore": 0.434,
+      "similarity": 0.5317693591201174,
+      "capped": true,
+      "components": {
+        "coverage": 0.44,
+        "similarity": 1,
+        "cap": 0.667,
+        "alignment": 0.9,
+        "seniority": 1,
+        "functionYears": 6.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-105-weak",
+      "label": "weak",
+      "family": "product design",
+      "band": "senior_plus",
+      "fit": 0.274,
+      "requirementScore": 0.399,
+      "similarity": 0.47785771320919646,
+      "capped": true,
+      "components": {
+        "coverage": 0.368,
+        "similarity": 0.937,
+        "cap": 0.347,
+        "alignment": 0.9,
+        "seniority": 0.878,
+        "functionYears": 3.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-110-strong",
+      "label": "strong",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.938,
+      "requirementScore": 0.77,
+      "similarity": 0.7427847298726843,
+      "capped": false,
+      "components": {
+        "coverage": 0.917,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-110-strong-2",
+      "label": "strong",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.754,
+      "requirementScore": 0.539,
+      "similarity": 0.6369269376860266,
+      "capped": true,
+      "components": {
+        "coverage": 0.672,
+        "similarity": 1,
+        "cap": 0.804,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-110-weak",
+      "label": "weak",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.017,
+      "requirementScore": 0.435,
+      "similarity": 0.521904006127823,
+      "capped": true,
+      "components": {
+        "coverage": 0.432,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 0.1,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-110-plausible",
+      "label": "plausible",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.657,
+      "requirementScore": 0.583,
+      "similarity": 0.6607432926324033,
+      "capped": true,
+      "components": {
+        "coverage": 0.688,
+        "similarity": 1,
+        "cap": 0.995,
+        "alignment": 1,
+        "seniority": 0.858,
+        "functionYears": 12.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-111-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.771,
+      "requirementScore": 0.77,
+      "similarity": 0.7039144033446727,
+      "capped": false,
+      "components": {
+        "coverage": 0.856,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.865,
+        "functionYears": 10.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-111-strong-2",
+      "label": "strong",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.44,
+      "requirementScore": 0.497,
+      "similarity": 0.5854271356231242,
+      "capped": true,
+      "components": {
+        "coverage": 0.558,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-111-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.332,
+      "requirementScore": 0.351,
+      "similarity": 0.4830979910499009,
+      "capped": true,
+      "components": {
+        "coverage": 0.359,
+        "similarity": 0.952,
+        "cap": 0.376,
+        "alignment": 1,
+        "seniority": 0.883,
+        "functionYears": 5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-111-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.356,
+      "requirementScore": 0.547,
+      "similarity": 0.6707517340990355,
+      "capped": true,
+      "components": {
+        "coverage": 0.638,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 0.962,
+        "functionYears": 5.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-113-strong",
+      "label": "strong",
+      "family": "client success",
+      "band": "senior_plus",
+      "fit": 0.918,
+      "requirementScore": 0.696,
+      "similarity": 0.6647243176701699,
+      "capped": false,
+      "components": {
+        "coverage": 0.891,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 10.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-113-plausible",
+      "label": "plausible",
+      "family": "client success",
+      "band": "senior_plus",
+      "fit": 0.457,
+      "requirementScore": 0.619,
+      "similarity": 0.646631502657367,
+      "capped": true,
+      "components": {
+        "coverage": 0.758,
+        "similarity": 1,
+        "cap": 0.457,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-113-plausible-2",
+      "label": "plausible",
+      "family": "client success",
+      "band": "senior_plus",
+      "fit": 0.396,
+      "requirementScore": 0.503,
+      "similarity": 0.5926992946595657,
+      "capped": true,
+      "components": {
+        "coverage": 0.588,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 0.9,
+        "seniority": 1,
+        "functionYears": 9.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-113-weak",
+      "label": "weak",
+      "family": "client success",
+      "band": "senior_plus",
+      "fit": 0.348,
+      "requirementScore": 0.416,
+      "similarity": 0.5860463494360616,
+      "capped": true,
+      "components": {
+        "coverage": 0.483,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.79,
+        "functionYears": 2.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-116-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.806,
+      "requirementScore": 0.593,
+      "similarity": 0.6702717993143679,
+      "capped": false,
+      "components": {
+        "coverage": 0.741,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-116-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.433,
+      "requirementScore": 0.503,
+      "similarity": 0.6646148920236117,
+      "capped": true,
+      "components": {
+        "coverage": 0.58,
+        "similarity": 1,
+        "cap": 0.433,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-116-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.067,
+      "requirementScore": 0.449,
+      "similarity": 0.403849236728836,
+      "capped": true,
+      "components": {
+        "coverage": 0.506,
+        "similarity": 0.725,
+        "cap": 0.345,
+        "alignment": 0.5,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-117-strong",
+      "label": "strong",
+      "family": "embedded systems engineering",
+      "band": "mid_or_below",
+      "fit": 0.715,
+      "requirementScore": 0.719,
+      "similarity": 0.6514522673445376,
+      "capped": false,
+      "components": {
+        "coverage": 0.809,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.835,
+        "functionYears": 11.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-117-plausible",
+      "label": "plausible",
+      "family": "embedded systems engineering",
+      "band": "mid_or_below",
+      "fit": 0.605,
+      "requirementScore": 0.679,
+      "similarity": 0.5663012724034786,
+      "capped": true,
+      "components": {
+        "coverage": 0.778,
+        "similarity": 1,
+        "cap": 0.665,
+        "alignment": 1,
+        "seniority": 0.91,
+        "functionYears": 10.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-117-plausible-2",
+      "label": "plausible",
+      "family": "embedded systems engineering",
+      "band": "mid_or_below",
+      "fit": 0.333,
+      "requirementScore": 0.363,
+      "similarity": 0.5255579239948276,
+      "capped": true,
+      "components": {
+        "coverage": 0.391,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 0.9,
+        "seniority": 1,
+        "functionYears": 5.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-117-weak",
+      "label": "weak",
+      "family": "embedded systems engineering",
+      "band": "mid_or_below",
+      "fit": 0.254,
+      "requirementScore": 0.283,
+      "similarity": 0.49968854134076224,
+      "capped": true,
+      "components": {
+        "coverage": 0.259,
+        "similarity": 0.999,
+        "cap": 0.37,
+        "alignment": 0.9,
+        "seniority": 0.764,
+        "functionYears": 2.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-119-strong",
+      "label": "strong",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.888,
+      "requirementScore": 0.679,
+      "similarity": 0.7081306630713148,
+      "capped": false,
+      "components": {
+        "coverage": 0.851,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-119-plausible",
+      "label": "plausible",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.767,
+      "requirementScore": 0.751,
+      "similarity": 0.6928650388290255,
+      "capped": true,
+      "components": {
+        "coverage": 0.842,
+        "similarity": 1,
+        "cap": 0.779,
+        "alignment": 1,
+        "seniority": 0.985,
+        "functionYears": 9.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-119-weak",
+      "label": "weak",
+      "family": "marketing",
+      "band": "mid_or_below",
+      "fit": 0.304,
+      "requirementScore": 0.248,
+      "similarity": 0.4332474621955594,
+      "capped": true,
+      "components": {
+        "coverage": 0.192,
+        "similarity": 0.809,
+        "cap": 0.37,
+        "alignment": 0.9,
+        "seniority": 0.974,
+        "functionYears": 4.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-120-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.812,
+      "requirementScore": 0.626,
+      "similarity": 0.6331011890354755,
+      "capped": false,
+      "components": {
+        "coverage": 0.749,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.1,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-120-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.621,
+      "requirementScore": 0.661,
+      "similarity": 0.5622934201040171,
+      "capped": true,
+      "components": {
+        "coverage": 0.715,
+        "similarity": 1,
+        "cap": 0.871,
+        "alignment": 1,
+        "seniority": 0.79,
+        "functionYears": 11.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-120-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "mid_or_below",
+      "fit": 0.029,
+      "requirementScore": 0.495,
+      "similarity": 0.5442177005497393,
+      "capped": true,
+      "components": {
+        "coverage": 0.519,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.25,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-122-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.712,
+      "requirementScore": 0.719,
+      "similarity": 0.7228063461332885,
+      "capped": false,
+      "components": {
+        "coverage": 0.825,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.82,
+        "functionYears": 11.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-122-plausible-2",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.351,
+      "requirementScore": 0.609,
+      "similarity": 0.7368730301163389,
+      "capped": true,
+      "components": {
+        "coverage": 0.711,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 0.948,
+        "functionYears": 9.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-122-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.072,
+      "requirementScore": 0.498,
+      "similarity": 0.5512286239541242,
+      "capped": true,
+      "components": {
+        "coverage": 0.521,
+        "similarity": 1,
+        "cap": 0.369,
+        "alignment": 0.5,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-122-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.815,
+      "requirementScore": 0.636,
+      "similarity": 0.7050023867591457,
+      "capped": false,
+      "components": {
+        "coverage": 0.754,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-124-strong",
+      "label": "strong",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.036,
+      "requirementScore": 0.81,
+      "similarity": 0.6956663527877278,
+      "capped": false,
+      "components": {
+        "coverage": 0.888,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 0.1,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-124-strong-2",
+      "label": "strong",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.021,
+      "requirementScore": 0.759,
+      "similarity": 0.7197623049899489,
+      "capped": true,
+      "components": {
+        "coverage": 0.834,
+        "similarity": 1,
+        "cap": 0.544,
+        "alignment": 0.1,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-124-weak",
+      "label": "weak",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.012,
+      "requirementScore": 0.494,
+      "similarity": 0.5332137880835759,
+      "capped": true,
+      "components": {
+        "coverage": 0.493,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.1,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-124-plausible",
+      "label": "plausible",
+      "family": "product management",
+      "band": "senior_plus",
+      "fit": 0.032,
+      "requirementScore": 0.702,
+      "similarity": 0.6802778657041413,
+      "capped": true,
+      "components": {
+        "coverage": 0.782,
+        "similarity": 1,
+        "cap": 0.965,
+        "alignment": 0.1,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-123-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.538,
+      "requirementScore": 0.725,
+      "similarity": 0.5686996895371631,
+      "capped": false,
+      "components": {
+        "coverage": 0.905,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.58,
+        "functionYears": 3.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-123-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.213,
+      "requirementScore": 0.444,
+      "similarity": 0.5716675494624817,
+      "capped": true,
+      "components": {
+        "coverage": 0.469,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 0.483,
+        "functionYears": 4.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-123-plausible-2",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.184,
+      "requirementScore": 0.416,
+      "similarity": 0.5769443541703493,
+      "capped": true,
+      "components": {
+        "coverage": 0.395,
+        "similarity": 1,
+        "cap": 0.38,
+        "alignment": 1,
+        "seniority": 0.483,
+        "functionYears": 4.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-123-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "mid_or_below",
+      "fit": 0.243,
+      "requirementScore": 0.339,
+      "similarity": 0.5272634021705905,
+      "capped": true,
+      "components": {
+        "coverage": 0.285,
+        "similarity": 1,
+        "cap": 0.358,
+        "alignment": 1,
+        "seniority": 0.678,
+        "functionYears": 2.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-126-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.84,
+      "requirementScore": 0.646,
+      "similarity": 0.6375816258379402,
+      "capped": false,
+      "components": {
+        "coverage": 0.786,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-126-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.334,
+      "requirementScore": 0.677,
+      "similarity": 0.6333079788887784,
+      "capped": true,
+      "components": {
+        "coverage": 0.784,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 0.903,
+        "functionYears": 10.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-126-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.017,
+      "requirementScore": 0.354,
+      "similarity": 0.4199645937951573,
+      "capped": true,
+      "components": {
+        "coverage": 0.328,
+        "similarity": 0.771,
+        "cap": 0.44,
+        "alignment": 0.1,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-127-strong",
+      "label": "strong",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.706,
+      "requirementScore": 0.786,
+      "similarity": 0.6417434458969533,
+      "capped": false,
+      "components": {
+        "coverage": 0.917,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.753,
+        "functionYears": 12.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-127-plausible",
+      "label": "plausible",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.291,
+      "requirementScore": 0.67,
+      "similarity": 0.6099969557800012,
+      "capped": true,
+      "components": {
+        "coverage": 0.779,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.97,
+        "functionYears": 9.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-127-plausible-2",
+      "label": "plausible",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.3,
+      "requirementScore": 0.343,
+      "similarity": 0.5752149590254929,
+      "capped": true,
+      "components": {
+        "coverage": 0.332,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 6.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-127-weak",
+      "label": "weak",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.274,
+      "requirementScore": 0.359,
+      "similarity": 0.4842459860276893,
+      "capped": true,
+      "components": {
+        "coverage": 0.353,
+        "similarity": 0.955,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.913,
+        "functionYears": 4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-125-strong",
+      "label": "strong",
+      "family": "embedded engineering",
+      "band": "senior_plus",
+      "fit": 0.773,
+      "requirementScore": 0.653,
+      "similarity": 0.6924854821627595,
+      "capped": true,
+      "components": {
+        "coverage": 0.782,
+        "similarity": 1,
+        "cap": 0.851,
+        "alignment": 1,
+        "seniority": 0.925,
+        "functionYears": 13.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-125-strong-2",
+      "label": "strong",
+      "family": "embedded engineering",
+      "band": "senior_plus",
+      "fit": 0.726,
+      "requirementScore": 0.57,
+      "similarity": 0.6850354210017023,
+      "capped": true,
+      "components": {
+        "coverage": 0.713,
+        "similarity": 1,
+        "cap": 0.992,
+        "alignment": 1,
+        "seniority": 0.925,
+        "functionYears": 13.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-125-plausible",
+      "label": "plausible",
+      "family": "embedded engineering",
+      "band": "senior_plus",
+      "fit": 0.3,
+      "requirementScore": 0.451,
+      "similarity": 0.56029598800513,
+      "capped": true,
+      "components": {
+        "coverage": 0.509,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 11.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-125-weak",
+      "label": "weak",
+      "family": "embedded engineering",
+      "band": "senior_plus",
+      "fit": 0.283,
+      "requirementScore": 0.458,
+      "similarity": 0.5548733466160747,
+      "capped": true,
+      "components": {
+        "coverage": 0.482,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.942,
+        "functionYears": 8.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-128-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.676,
+      "requirementScore": 0.767,
+      "similarity": 0.6235812945753946,
+      "capped": false,
+      "components": {
+        "coverage": 0.863,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.753,
+        "functionYears": 12.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-128-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.281,
+      "requirementScore": 0.443,
+      "similarity": 0.5827557101840153,
+      "capped": true,
+      "components": {
+        "coverage": 0.5,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.95,
+        "seniority": 0.985,
+        "functionYears": 9.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-128-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.015,
+      "requirementScore": 0.355,
+      "similarity": 0.46049926196276897,
+      "capped": true,
+      "components": {
+        "coverage": 0.34,
+        "similarity": 0.887,
+        "cap": 0.387,
+        "alignment": 0.1,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-129-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.357,
+      "requirementScore": 0.666,
+      "similarity": 0.7229734137374944,
+      "capped": true,
+      "components": {
+        "coverage": 0.807,
+        "similarity": 1,
+        "cap": 0.51,
+        "alignment": 1,
+        "seniority": 0.7,
+        "functionYears": 13.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-129-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.859,
+      "requirementScore": 0.666,
+      "similarity": 0.6025665175822712,
+      "capped": false,
+      "components": {
+        "coverage": 0.811,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-129-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.359,
+      "requirementScore": 0.306,
+      "similarity": 0.4916606679235411,
+      "capped": true,
+      "components": {
+        "coverage": 0.248,
+        "similarity": 0.976,
+        "cap": 0.359,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-130-strong",
+      "label": "strong",
+      "family": "devops engineering",
+      "band": "mid_or_below",
+      "fit": 0.86,
+      "requirementScore": 0.679,
+      "similarity": 0.584361155299146,
+      "capped": false,
+      "components": {
+        "coverage": 0.814,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-130-plausible",
+      "label": "plausible",
+      "family": "devops engineering",
+      "band": "mid_or_below",
+      "fit": 0.86,
+      "requirementScore": 0.663,
+      "similarity": 0.5504911840546599,
+      "capped": false,
+      "components": {
+        "coverage": 0.813,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 3.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-130-weak",
+      "label": "weak",
+      "family": "devops engineering",
+      "band": "mid_or_below",
+      "fit": 0.032,
+      "requirementScore": 0.246,
+      "similarity": 0.32967662925692576,
+      "capped": true,
+      "components": {
+        "coverage": 0.13,
+        "similarity": 0.513,
+        "cap": 0.3,
+        "alignment": 0.25,
+        "seniority": 0.563,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-132-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.876,
+      "requirementScore": 0.7,
+      "similarity": 0.5865327274764947,
+      "capped": false,
+      "components": {
+        "coverage": 0.834,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-132-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.303,
+      "requirementScore": 0.63,
+      "similarity": 0.5821793469239803,
+      "capped": true,
+      "components": {
+        "coverage": 0.703,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 0.82,
+        "functionYears": 11.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-132-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.034,
+      "requirementScore": 0.258,
+      "similarity": 0.3684770430745794,
+      "capped": true,
+      "components": {
+        "coverage": 0.185,
+        "similarity": 0.624,
+        "cap": 0.44,
+        "alignment": 0.3,
+        "seniority": 0.388,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-133-strong",
+      "label": "strong",
+      "family": "systems engineering",
+      "band": "mid_or_below",
+      "fit": 0.688,
+      "requirementScore": 0.723,
+      "similarity": 0.7280320113939168,
+      "capped": false,
+      "components": {
+        "coverage": 0.873,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.76,
+        "functionYears": 12.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-133-plausible",
+      "label": "plausible",
+      "family": "systems engineering",
+      "band": "mid_or_below",
+      "fit": 0.447,
+      "requirementScore": 0.596,
+      "similarity": 0.7197871792313719,
+      "capped": true,
+      "components": {
+        "coverage": 0.688,
+        "similarity": 1,
+        "cap": 0.479,
+        "alignment": 1,
+        "seniority": 0.933,
+        "functionYears": 9.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-133-weak",
+      "label": "weak",
+      "family": "systems engineering",
+      "band": "mid_or_below",
+      "fit": 0.3,
+      "requirementScore": 0.351,
+      "similarity": 0.6045045418778578,
+      "capped": true,
+      "components": {
+        "coverage": 0.329,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 5.9,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-134-plausible",
+      "label": "plausible",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.279,
+      "requirementScore": 0.709,
+      "similarity": 0.8256524153333712,
+      "capped": true,
+      "components": {
+        "coverage": 0.807,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 0.753,
+        "functionYears": 12.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-134-strong",
+      "label": "strong",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.728,
+      "requirementScore": 0.807,
+      "similarity": 0.7277983073192871,
+      "capped": false,
+      "components": {
+        "coverage": 0.956,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.753,
+        "functionYears": 12.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-134-weak",
+      "label": "weak",
+      "family": "machine learning engineering",
+      "band": "senior_plus",
+      "fit": 0.192,
+      "requirementScore": 0.121,
+      "similarity": 0.3760685981494565,
+      "capped": true,
+      "components": {
+        "coverage": 0.069,
+        "similarity": 0.646,
+        "cap": 0.3,
+        "alignment": 0.9,
+        "seniority": 1,
+        "functionYears": 5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-135-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.883,
+      "requirementScore": 0.674,
+      "similarity": 0.6897390530533186,
+      "capped": false,
+      "components": {
+        "coverage": 0.843,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-135-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.3,
+      "requirementScore": 0.376,
+      "similarity": 0.6986227082824621,
+      "capped": true,
+      "components": {
+        "coverage": 0.365,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-135-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.251,
+      "requirementScore": 0.23,
+      "similarity": 0.4378065327248686,
+      "capped": true,
+      "components": {
+        "coverage": 0.2,
+        "similarity": 0.822,
+        "cap": 0.3,
+        "alignment": 0.9,
+        "seniority": 0.93,
+        "functionYears": 4.2,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-136-strong",
+      "label": "strong",
+      "family": "machine learning engineering",
+      "band": "mid_or_below",
+      "fit": 0.708,
+      "requirementScore": 0.811,
+      "similarity": 0.807541456615534,
+      "capped": false,
+      "components": {
+        "coverage": 0.921,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.753,
+        "functionYears": 12.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-136-plausible",
+      "label": "plausible",
+      "family": "machine learning engineering",
+      "band": "mid_or_below",
+      "fit": 0.248,
+      "requirementScore": 0.577,
+      "similarity": 0.7687400062445853,
+      "capped": true,
+      "components": {
+        "coverage": 0.637,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 0.827,
+        "functionYears": 11.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-136-weak",
+      "label": "weak",
+      "family": "machine learning engineering",
+      "band": "mid_or_below",
+      "fit": 0.077,
+      "requirementScore": 0.081,
+      "similarity": 0.34827406440927255,
+      "capped": true,
+      "components": {
+        "coverage": 0.015,
+        "similarity": 0.566,
+        "cap": 0.3,
+        "alignment": 0.5,
+        "seniority": 1,
+        "functionYears": 5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-137-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.66,
+      "requirementScore": 0.681,
+      "similarity": 0.6268447695712389,
+      "capped": false,
+      "components": {
+        "coverage": 0.848,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.745,
+        "functionYears": 12.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-137-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.3,
+      "requirementScore": 0.479,
+      "similarity": 0.6035429500844033,
+      "capped": true,
+      "components": {
+        "coverage": 0.548,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-137-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.325,
+      "requirementScore": 0.416,
+      "similarity": 0.5659169095761575,
+      "capped": true,
+      "components": {
+        "coverage": 0.404,
+        "similarity": 1,
+        "cap": 0.325,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-138-strong",
+      "label": "strong",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.73,
+      "requirementScore": 0.729,
+      "similarity": 0.724758011098738,
+      "capped": false,
+      "components": {
+        "coverage": 0.886,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.798,
+        "functionYears": 11.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-138-plausible",
+      "label": "plausible",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.343,
+      "requirementScore": 0.621,
+      "similarity": 0.638730353044232,
+      "capped": true,
+      "components": {
+        "coverage": 0.745,
+        "similarity": 1,
+        "cap": 0.465,
+        "alignment": 1,
+        "seniority": 0.738,
+        "functionYears": 12.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-138-weak",
+      "label": "weak",
+      "family": "sales",
+      "band": "mid_or_below",
+      "fit": 0.008,
+      "requirementScore": 0.286,
+      "similarity": 0.4514820125302519,
+      "capped": true,
+      "components": {
+        "coverage": 0.224,
+        "similarity": 0.861,
+        "cap": 0.3,
+        "alignment": 0.1,
+        "seniority": 0.271,
+        "functionYears": 0,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-140-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.506,
+      "requirementScore": 0.672,
+      "similarity": 0.657730116652356,
+      "capped": true,
+      "components": {
+        "coverage": 0.741,
+        "similarity": 1,
+        "cap": 0.58,
+        "alignment": 1,
+        "seniority": 0.873,
+        "functionYears": 10.7,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-140-plausible-2",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.44,
+      "requirementScore": 0.579,
+      "similarity": 0.544000044247554,
+      "capped": true,
+      "components": {
+        "coverage": 0.632,
+        "similarity": 1,
+        "cap": 0.44,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-140-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.133,
+      "requirementScore": 0.081,
+      "similarity": 0.5147299489842955,
+      "capped": true,
+      "components": {
+        "coverage": 0.029,
+        "similarity": 1,
+        "cap": 0.3,
+        "alignment": 0.633,
+        "seniority": 0.773,
+        "functionYears": 2.4,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-140-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.889,
+      "requirementScore": 0.791,
+      "similarity": 0.6802763402227877,
+      "capped": false,
+      "components": {
+        "coverage": 0.908,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.955,
+        "functionYears": 9.6,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-139-plausible",
+      "label": "plausible",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.535,
+      "requirementScore": 0.553,
+      "similarity": 0.54095343865063,
+      "capped": true,
+      "components": {
+        "coverage": 0.649,
+        "similarity": 1,
+        "cap": 0.535,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 6.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-139-plausible-2",
+      "label": "plausible",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.37,
+      "requirementScore": 0.643,
+      "similarity": 0.5396036586904762,
+      "capped": true,
+      "components": {
+        "coverage": 0.716,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 7.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-139-weak",
+      "label": "weak",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.348,
+      "requirementScore": 0.242,
+      "similarity": 0.6483469813480944,
+      "capped": true,
+      "components": {
+        "coverage": 0.206,
+        "similarity": 1,
+        "cap": 0.37,
+        "alignment": 1,
+        "seniority": 0.94,
+        "functionYears": 9.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-139-strong",
+      "label": "strong",
+      "family": "embedded engineering",
+      "band": "mid_or_below",
+      "fit": 0.763,
+      "requirementScore": 0.575,
+      "similarity": 0.5433108189344483,
+      "capped": false,
+      "components": {
+        "coverage": 0.684,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 6.5,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-141-strong",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.866,
+      "requirementScore": 0.791,
+      "similarity": 0.6544842556419691,
+      "capped": false,
+      "components": {
+        "coverage": 0.895,
+        "similarity": 1,
+        "cap": 1,
+        "alignment": 1,
+        "seniority": 0.94,
+        "functionYears": 9.8,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-141-strong-2",
+      "label": "strong",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.758,
+      "requirementScore": 0.61,
+      "similarity": 0.6334283021309465,
+      "capped": true,
+      "components": {
+        "coverage": 0.678,
+        "similarity": 1,
+        "cap": 0.793,
+        "alignment": 1,
+        "seniority": 1,
+        "functionYears": 8.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-141-plausible",
+      "label": "plausible",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.474,
+      "requirementScore": 0.455,
+      "similarity": 0.46982314617637067,
+      "capped": true,
+      "components": {
+        "coverage": 0.485,
+        "similarity": 0.914,
+        "cap": 0.677,
+        "alignment": 0.8,
+        "seniority": 1,
+        "functionYears": 8.3,
+        "place": 1,
+        "quality": "full"
+      }
+    },
+    {
+      "pairId": "cal-141-weak",
+      "label": "weak",
+      "family": "backend engineering",
+      "band": "senior_plus",
+      "fit": 0.219,
+      "requirementScore": 0.269,
+      "similarity": 0.49389888097227735,
+      "capped": true,
+      "components": {
+        "coverage": 0.209,
+        "similarity": 0.983,
+        "cap": 0.3,
+        "alignment": 0.8,
+        "seniority": 0.913,
+        "functionYears": 4,
+        "place": 1,
+        "quality": "full"
+      }
+    }
+  ]
+}

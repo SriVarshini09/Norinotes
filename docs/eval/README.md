@@ -51,8 +51,20 @@ apply-live run says what filling actually looks like.
 A synthetic, fully labelled calibration set for the fit scale (PRE-61): synthetic on-lane postings across function
 families and seniority bands, each with three constructed candidates — strong, plausible, weak — as career-graph
 points. Labels are re-derived by a deterministic check in the builder (exact skill coverage, years, family, level),
-not by model judgement. Rebuild with `npx tsx scripts/eval/calibration-build.mts --db <pglite dir>` (needs a model
-key; spend is capped by the ledger). No real posting text, company or person is stored.
+not by model judgement. Since PRE-66 B2 the checker audits the scorer's full must-have row set -
+`buildRequirements` restricted to must-have rows, so required skills-list entries are part of every label -
+treats expired or in-progress certification points as non-evidence, and requires named-credential evidence
+for licence/certification musts. Rebuild with `npx tsx scripts/eval/calibration-build.mts --db <pglite dir>
+` (needs a model key; spend is capped by the ledger). Re-audit an existing fixture in place - relabel
+everything against the current checker, then rebuild only the slots that lost a class - with
+`npx tsx scripts/eval/calibration-build.mts --topup scripts/eval/fixtures/calibration.json` (writes the
+relabeled fixture before any model spend). No real posting text, company or person is stored.
+
+Run reports: `calibration-run1.md` (the original labels, kept as history - its below-floor-strong finding
+overstated scorer error because of the label gaps), `calibration-run2.md` (relabeled fixture, corrected
+point-skill canonicalization, 10% below-floor residual) and `fit-benchmark-run2.md` (hand set with
+canonicalized points; run1 baseline in `fit-benchmark-run1.md`). The tracer and its analysis:
+`score-trace.mts` -> `score-root-cause-m1.md`, `score-root-cause-m2.md`.
 
 ## The fit benchmark (`scripts/eval/fit-benchmark.mts`)
 

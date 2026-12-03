@@ -277,3 +277,24 @@ cases a labeler must confirm.
    small vocabulary additions (A*, gRPC); and the roles.ts title precedence fix. The cap arithmetic, the
    0.6 lane floor and the calibration mapping itself stay as they are until the corrected-label rerun says
    otherwise.
+
+## Status after the B2 relabel (December 2026)
+
+The label-side causes this trace isolated were fixed in `scripts/eval/calibration-build.mts` and the
+fixture was re-audited and re-scored; see `docs/eval/calibration-run2.md` and
+`docs/eval/score-root-cause-m2.md` for the corrected population. What moved:
+
+- Calibration strongs below the raw 0.6 lane floor: **23/106 (22%) before, 13/127 (10%) after**. The four
+  expired-credential postings (PE, PMP x2, CKR/CKA, CISSP) and the skills-list caps ("Go", "R") no longer
+  mislabel candidates or cap scorings; their postings now field checked-strongs at 0.70-0.86.
+- Both eval harnesses now canonicalize point skills as `loadMatchProfile` does, removing the raw-spelling
+  blind spot in every seeded route.
+- The remaining 13 are all scorer-side, and they are the Phase-2 scope: title-family misreads (cal-124),
+  phrase-reach musts (cal-092, cal-067, cal-014, cal-100), seed/ontology reach (cal-111, cal-037), one
+  bare-skills text-vs-skill divergence (cal-068), and four uncapped coverage-path lows.
+
+One correction to this trace's class (c): NORI-38 found the bare-alias bug (a title like "Oracle SQL
+Developer" seeding the generic "developer") was live in matching since PR #90, not just in widening - the
+PR #97 guard covers it, and PR #100 may therefore be redundant; that verification belongs to NORI-38. No
+traced pair in this investigation reproduced the bug (no phantom product seeds appeared), which is
+consistent with the guard being active on main.

@@ -1,18 +1,18 @@
 {
   "entries": {
     "setup|text-embedding-3-small": {
-      "calls": 28,
-      "promptTokens": 73340,
+      "calls": 39,
+      "promptTokens": 105130,
       "cachedTokens": 0,
       "completionTokens": 0,
-      "micros": 1487
+      "micros": 2130
     },
     "setup|gpt-4.1-mini": {
-      "calls": 36,
-      "promptTokens": 32598,
+      "calls": 48,
+      "promptTokens": 43464,
       "cachedTokens": 0,
-      "completionTokens": 9717,
-      "micros": 28602
+      "completionTokens": 12935,
+      "micros": 38102
     }
   },
   "startedAt": "2026-12-03T06:29:21.285Z"

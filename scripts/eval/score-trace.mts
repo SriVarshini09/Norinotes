@@ -80,7 +80,10 @@ const run1Fit = new Map<string, { fit: number; calibrated: number; capped: boole
 for (const r of run1All.pairs) {
   run1Fit.set(r.pairId, { fit: r.fit, calibrated: r.calibrated, capped: r.capped, rowScores: Object.fromEntries(r.requirements.map((q) => [q.requirement, q.score])) });
 }
-const run1Cal = JSON.parse(readFileSync(path.join(root, "scripts/eval/results/calibration-scores.json"), "utf8")) as {
+// The calibration score file to select below-floor pairs from: pass the corrected-run scores here to trace
+// the post-relabel population (scripts/eval/calibration-score.mts --scores calibration-scores-run2.json).
+const calScoresFile = path.join(root, "scripts/eval/results", args.includes("--scores2") ? args[args.indexOf("--scores2") + 1]! : "calibration-scores.json");
+const run1Cal = JSON.parse(readFileSync(calScoresFile, "utf8")) as {
   pairs: Array<{ pairId: string; label: string; fit: number; calibrated: number; capped: boolean }>;
 };
 
@@ -112,8 +115,9 @@ const handChosen = [
   ...pairs.filter((p) => p.source === "fit" && p.label === "strong" && p.run1 != null && p.run1.fit < 0.6),
   ...pairs.filter((p) => p.source === "fit" && ["fb-003-weak", "fb-018-weak"].includes(p.candidateId)),
 ];
-const chosen = [...calChosen, ...handChosen];
-console.log(`${calStrongBelow.length} calibration + ${handChosen.filter((p) => p.label === "strong").length} hand strongs below the floor; tracing ${chosen.length} pairs`);
+const onlyIds = args.includes("--ids") ? args[args.indexOf("--ids") + 1]!.split(",") : null;
+const chosen = onlyIds ? pairs.filter((p) => onlyIds.includes(p.candidateId)) : [...calChosen, ...handChosen];
+console.log(`${calStrongBelow.length} calibration + ${handChosen.filter((p) => p.label === "strong").length} hand strongs below the floor; tracing ${chosen.length} pairs${onlyIds ? ` (filtered to ${onlyIds.length} ids)` : ""}`);
 
 // ---- embeddings ------------------------------------------------------------------------------------------------------
 

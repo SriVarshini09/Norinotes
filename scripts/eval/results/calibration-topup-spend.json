@@ -1,0 +1,12 @@
+{
+  "entries": {
+    "setup|gpt-4.1-mini": {
+      "calls": 967,
+      "promptTokens": 971670,
+      "cachedTokens": 23552,
+      "completionTokens": 341712,
+      "micros": 928735
+    }
+  },
+  "startedAt": "2026-12-03T07:02:30.447Z"
+}

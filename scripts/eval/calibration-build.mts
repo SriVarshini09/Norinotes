@@ -26,11 +26,12 @@ import path from "node:path";
 import { z } from "zod";
 import { connect, eq, jobs, companies, type Db } from "@norinote/db";
 import {
-  DEFAULT_SKILL_MAP, UNDERSTAND_SYSTEM, JobSpecModelOutput, canonicalSkill, finalizeSpec, findSkillsInText, jobLevelBand, levelFromYears,
-  roleFamilyOf, seniorityFromTitle, titleMatches, unionYears, pointInterval, type EvidencePoint, type StoredJobSpec,
+  DEFAULT_SKILL_MAP, UNDERSTAND_SYSTEM, JobSpecModelOutput, buildRequirements, canonicalSkill, finalizeSpec, jobLevelBand, levelFromYears,
+  roleFamilyOf, seniorityFromTitle, skillDisplayName, titleMatches, unionYears, pointInterval, type EvidencePoint, type StoredJobSpec,
 } from "@norinote/match";
+import { certificationStatus } from "../../packages/match/src/fit.js";
 import { complete, getProvider, setProvider } from "@norinote/ai";
-import { instrumentProvider, Ledger } from "./lib/spend.js";
+import { BudgetStopError, instrumentProvider, Ledger } from "./lib/spend.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
@@ -41,6 +42,8 @@ const opt = (n: string, d?: string) => { const i = args.indexOf(`--${n}`); retur
 const dbDir = path.resolve(opt("db", path.join(os.tmpdir(), "norinote-eval"))!);
 const COUNT = Number(opt("count", "100"));
 const BUDGET_USD = Number(opt("budget", process.env.EVAL_BUDGET_USD ?? "3"));
+// A separate ledger for re-audit work: the build ledger already carries the original construction's spend.
+const topupPath = opt("topup");
 const outPath = path.resolve(root, opt("out", "scripts/eval/fixtures/calibration.json")!);
 const SEED = Number(opt("seed", "30"));
 const CONCURRENCY = 4;
@@ -50,7 +53,7 @@ const NOW = new Date("2026-12-03T12:00:00Z");
 if (/norinote-cov\b/.test(dbDir)) throw new Error("Refusing to run on the original collection (norinote-cov). Copy it first.");
 process.env.AI_DAILY_TOKEN_BUDGET = "0";
 
-const ledger = new Ledger(path.join(here, "results", "calibration-build-spend.json"), BUDGET_USD);
+const ledger = new Ledger(path.join(here, "results", topupPath ? "calibration-topup-spend.json" : "calibration-build-spend.json"), BUDGET_USD);
 const real = getProvider();
 if (real.name !== "openai") throw new Error("OPENAI_API_KEY is not set (or loaded as fake): the builder needs the real model.");
 setProvider(instrumentProvider(real, ledger));
@@ -161,7 +164,7 @@ Reply with JSON only.`;
 /** One call per class, with the builder naming exactly which requirements to evidence and which to keep absent. */
 function classInstruction(label: Label, spec: StoredJobSpec, omit: string[], variant: "low_coverage" | "wrong_function"): string {
   if (label === "strong") {
-    return `Construct a realistic STRONG applicant for this exact posting. EVERY must-have is evidenced: each requirement's skill, or its own words, appear by name in some point's skills or text (phrase requirements like "strong communication" must appear nearly verbatim in a point's text), and the dates of the points covering a "N+ years" requirement add up to at least N years. Total experience and level match or slightly exceed the posting. The most recent role title clearly names the spec's role family ('${spec.roleFamily}'). laneTitles target this posting's lane.`;
+    return `Construct a realistic STRONG applicant for this exact posting. EVERY must-have is evidenced: each requirement's skill, or its own words, appear by name in some point's skills or text (phrase requirements like "strong communication" must appear nearly verbatim in a point's text) — and this includes every skill the spec's SKILL LIST marks required: each such skill is itself a must-have even where the must-have sentences never name it — and the dates of the points covering a "N+ years" requirement add up to at least N years. Total experience and level match or slightly exceed the posting. The most recent role title clearly names the spec's role family ('${spec.roleFamily}'). laneTitles target this posting's lane.`;
   }
   if (label === "plausible") {
     return `Construct a realistic BORDERLINE applicant for this posting, same function, at most one level off the posting's seniority. Evidence must-haves normally EXCEPT these, which must not be evidenced anywhere (their skills and their own words appear in no point, and their years are not met): ${omit.map((t) => `"${t}"`).join("; ")}. The other must-haves are clearly evidenced by name and date. The most recent role title clearly names the spec's role family ("${spec.roleFamily}"). laneTitles target this posting's lane.`;
@@ -183,27 +186,36 @@ async function writeCandidate(label: Label, spec: StoredJobSpec, title: string, 
 type Label = "strong" | "plausible" | "weak";
 
 /**
- * What one must-have asks for, as matchable seeds: canonical skills found in the requirement text plus every spec skill
- * whose name appears in the text (the spec's own vocabulary, e.g. "account management" for a phrase requirement). Each
- * seed keeps its canonical key and the raw lower-case name for text matching.
+ * What the scorer enforces as a must-have, derived the same way scoreFit derives rows: buildRequirements
+ * (must-have texts plus every required skills-list entry no requirement text already names, with its years
+ * parsing and post-hire demotion) restricted to must-have rows. Each row keeps canonical seeds and, for
+ * phrase rows, the spec's own skill vocabulary named in the text. Matching stays deliberately simpler than
+ * the scorer - name matching only, no relation ladder, no embeddings, no weights. The run-1 audit saw only
+ * spec.mustHaves and so never judged the skills-list musts the scorer enforces; that mismatch is fixed here.
  */
 function requirementSeeds(spec: StoredJobSpec): Array<{ text: string; seeds: Array<{ key: string; name: string }>; years: number | null }> {
-  return spec.mustHaves.map((text) => {
-    const lower = text.toLowerCase();
-    const found = new Map<string, string>();
-    for (const k of findSkillsInText(text, DEFAULT_SKILL_MAP)) found.set(k, k);
-    for (const s of spec.skills) {
-      const name = s.name.trim().toLowerCase();
-      if (name.length >= 3 && lower.includes(name)) found.set(canonicalSkill(s.name, DEFAULT_SKILL_MAP), s.name.trim());
-    }
-    const seeds = [...found.entries()].map(([key, name]) => ({ key, name }));
-    const years = /(\d{1,2})\s*\+?\s*(?:years?|yrs?)\b/i.exec(text)?.[1];
-    return { text, seeds, years: years ? Number(years) : null };
-  });
+  return buildRequirements(spec)
+    .filter((r) => r.mustHave)
+    .map((r) => {
+      const lower = r.text.toLowerCase();
+      const found = new Map<string, string>();
+      for (const k of r.skills) found.set(k, skillDisplayName(k, DEFAULT_SKILL_MAP));
+      for (const s of spec.skills) {
+        const name = s.name.trim().toLowerCase();
+        if (name.length >= 3 && lower.includes(name)) found.set(canonicalSkill(s.name, DEFAULT_SKILL_MAP), s.name.trim());
+      }
+      return { text: r.text, seeds: [...found.entries()].map(([key, name]) => ({ key, name })), years: r.years };
+    });
 }
 
 function pointMatchesSeed(p: EvidencePoint, seed: { key: string; name: string }): boolean {
-  return p.skills.map((s) => canonicalSkill(s, DEFAULT_SKILL_MAP)).includes(seed.key) || p.text.toLowerCase().includes(seed.name.toLowerCase());
+  if (p.skills.map((x) => canonicalSkill(x, DEFAULT_SKILL_MAP)).includes(seed.key)) return true;
+  // Short names ("Go", "R", "C") never match as plain substrings: "algorithm" contains "go", "grid" contains "r".
+  // The same guard the scorer's namedInTexts applies to spec-vocabulary acronyms.
+  const name = seed.name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return seed.name.trim().length >= 4
+    ? p.text.toLowerCase().includes(seed.name.toLowerCase()) || new RegExp(`\\b${name}(?:s|es)?\\b`, "i").test(p.text)
+    : new RegExp(`\\b${name}\\b`, "i").test(p.text);
 }
 
 function coveredYears(points: EvidencePoint[], seeds: Array<{ key: string; name: string }>): number {
@@ -225,24 +237,40 @@ const SIGNIFICANT = /\b[a-z]{4,}\b/g;
  */
 function assessLabel(label: Label, points: EvidencePoint[], spec: StoredJobSpec, laneTitles: string[], title: string): { label: Label; covered: string[]; missing: string[]; note: string } {
   const reqs = requirementSeeds(spec);
+  // Mirror the scorer: an expired or in-progress certification point is not evidence (scoreRequirement skips
+  // inactive certification points). A lapsed licence no more covers a "valid X licence" must today than it
+  // would for the scorer.
+  const livePoints = points.filter((p) => p.kind !== "certification" || certificationStatus(p, NOW) === "active");
   const covered: string[] = [];
   const missing: string[] = [];
   for (const r of reqs) {
     let namesCovered = false;
+    const words = [...new Set([...r.text.toLowerCase().matchAll(SIGNIFICANT)].map((m) => m[0]!))]
+      .filter((w) => !["years", "experience", "with", "ability", "abilities", "strong", "skills", "plus", "proven", "success", "equivalent", "related"].includes(w))
+      .map((w) => (w.length > 4 && w.endsWith("s") ? w.slice(0, -1) : w))
+      // Compare on a shared 6-char prefix so "collaboratively" meets "collaboration" and
+      // "engineering" still matches a point titled "Software Engineer".
+      .map((w) => (w.length > 6 ? w.slice(0, 6) : w));
+    const inWords = (p: EvidencePoint) => `${p.title} ${p.text}`.toLowerCase();
+    const wordCovered = words.length > 0 && words.filter((w) => livePoints.some((p) => inWords(p).includes(w) || p.skills.join(" ").toLowerCase().includes(w))).length >= Math.min(2, words.length);
     if (r.seeds.length > 0) {
-      namesCovered = r.seeds.some((seed) => points.some((p) => pointMatchesSeed(p, seed)));
-    } else {
-      const words = [...new Set([...r.text.toLowerCase().matchAll(SIGNIFICANT)].map((m) => m[0]!))]
-        .filter((w) => !["years", "experience", "with", "ability", "abilities", "strong", "skills", "plus", "proven", "success", "equivalent", "related"].includes(w))
-        .map((w) => (w.length > 4 && w.endsWith("s") ? w.slice(0, -1) : w));
-      const inWords = (p: EvidencePoint) => `${p.title} ${p.text}`.toLowerCase();
-      namesCovered = words.length > 0 && words.filter((w) => points.some((p) => inWords(p).includes(w) || p.skills.join(" ").toLowerCase().includes(w))).length >= Math.min(2, words.length);
+      // A named seed or the row's own words count as evidence - the same either-or the scorer's
+      // relation and words routes give a point. A licence or certification must is the exception: only a
+      // named credential counts (the scorer scores such rows through certification points and skill names,
+      // and generic words like "engineer" in a role title must not stand in for a lapsed licence).
+      const certRow = /licen[cs]e|certification/i.test(r.text);
+      namesCovered = r.seeds.some((seed) => livePoints.some((p) => pointMatchesSeed(p, seed))) || (!certRow && wordCovered);
       if (!namesCovered && /bachelor|master|degree|diploma/i.test(r.text)) {
-        namesCovered = points.some((p) => p.kind === "education" && /bachelor|master|b\.s\.|m\.s\.|\bba\b|\bbs\b|degree|diploma/i.test(`${p.title} ${p.text}`));
+        namesCovered = livePoints.some((p) => p.kind === "education" && /bachelor|master|\bba\b|\bbs\b|\bma\b|\bms\b|degree|diploma/i.test(`${p.title} ${p.text}`.replace(/\./g, " ")));
+      }
+    } else {
+      namesCovered = wordCovered;
+      if (!namesCovered && /bachelor|master|degree|diploma/i.test(r.text)) {
+        namesCovered = livePoints.some((p) => p.kind === "education" && /bachelor|master|\bba\b|\bbs\b|\bma\b|\bms\b|degree|diploma/i.test(`${p.title} ${p.text}`.replace(/\./g, " ")));
       }
     }
-    const years = coveredYears(points, r.seeds);
-    const totalRoleYears = unionYears(points.filter((p) => p.kind === "role").map((p) => pointInterval(p, NOW)).filter((i): i is [number, number] => i !== null));
+    const years = coveredYears(livePoints, r.seeds);
+    const totalRoleYears = unionYears(livePoints.filter((p) => p.kind === "role").map((p) => pointInterval(p, NOW)).filter((i): i is [number, number] => i !== null));
     // A "5+ years of X" requirement is met when the seeded points show it, or the candidate's whole career in this
     // function is long enough while the skill is present — the same call a human labeler makes.
     const yearsOk = r.years == null || years >= r.years * 0.9 || totalRoleYears >= r.years * 0.9;
@@ -256,7 +284,9 @@ function assessLabel(label: Label, points: EvidencePoint[], spec: StoredJobSpec,
   const band = jobLevelBand(title, spec);
   const inBand = level >= band[0] - 1 && level <= band[1] + (band[1] <= 2 ? 2.5 : 1.5);
 
-  const seededMissing = reqs.some((r) => r.seeds.length > 0 && missing.includes(r.text));
+  // A seeded row or any licence/certification must missing blocks strong: unseeded cert rows are still
+  // must-haves the scorer caps on, so a candidate without them is not a strong match.
+  const seededMissing = reqs.some((r) => (r.seeds.length > 0 || /licen[cs]e|certification/i.test(r.text)) && missing.includes(r.text));
   let verdict: Label;
   if (!sameFamily || share < 0.5) verdict = "weak";
   else if (share >= 0.85 && !seededMissing && inBand) verdict = "strong";
@@ -284,6 +314,181 @@ type FixturePosting = {
   sourceFamily: string; sourceBand: string; spec: StoredJobSpec; specModel: string; candidates: FixtureCandidate[];
 };
 
+// ---- top-up: re-audit an existing fixture in place (PRE-66 B2) --------------------------------------------------------
+//
+// Pass 1 (free, deterministic): re-runs the checker over every candidate of an existing fixture with the
+// score-faithful audit - the full must-have row set including required skills-list entries, and expired or
+// in-progress certification points excluded from coverage - and relabels in place; the relabeled fixture is
+// written before any model spend. Pass 2: where that leaves a posting without one of its three classes, the
+// builder constructs a fresh candidate for the missing class and re-checks it; the checker's verdict is
+// stored either way. A budget stop in pass 2 keeps everything pass 1 wrote. No posting is re-sampled and no
+// spec is re-read: committed specs are reused exactly as they are.
+
+function uniqueCandidateIds(posting: FixturePosting): void {
+  const seen = new Map<string, number>();
+  for (const c of posting.candidates) {
+    const n = (seen.get(c.label) ?? 0) + 1;
+    seen.set(c.label, n);
+    c.id = n > 1 ? `${posting.id}-${c.label}-${n}` : `${posting.id}-${c.label}`;
+  }
+}
+
+async function runTopup(fixtureFile: string): Promise<void> {
+  const doc = JSON.parse(readFileSync(fixtureFile, "utf8")) as {
+    version: number; generatedAt: string; generator: string; seed: number; now: string; notes: string;
+    counts: Record<string, number | string>; failures: string[]; postings: FixturePosting[];
+  };
+  const want: Label[] = ["strong", "plausible", "weak"];
+  const relabels: string[] = [];
+  const regenerated: string[] = [];
+  const stillMissing: string[] = [];
+  let noted = false;
+  const write = (why: string): void => {
+    for (const posting of doc.postings) uniqueCandidateIds(posting);
+    const byLabel = (l: Label) => doc.postings.reduce((n, p) => n + p.candidates.filter((c) => c.label === l).length, 0);
+    doc.version = 2;
+    doc.generatedAt = new Date().toISOString();
+    if (!noted) {
+      doc.notes += " Re-audited in place by the builder's --topup (PRE-66 B2" + (why ? ", " + why : "") + "): the checker now audits the scorer's full must-have set (required skills-list entries included) and treats expired or in-progress certification points as non-evidence; emptied slots were re-constructed.";
+      noted = true;
+    }
+    doc.counts = {
+      postings: doc.postings.length, pairs: doc.postings.reduce((n, p) => n + p.candidates.length, 0),
+      strong: byLabel("strong"), plausible: byLabel("plausible"), weak: byLabel("weak"),
+      relabels: relabels.length, regenerated: regenerated.length,
+    };
+    writeFileSync(fixtureFile, JSON.stringify(doc, null, 2) + "\n");
+  };
+
+  // Pass 1: relabel what is already on disk. Deterministic, no model calls.
+  for (const posting of doc.postings) {
+    const original = posting.candidates.map((c) => c.label);
+    for (let i = 0; i < posting.candidates.length; i++) {
+      const c = posting.candidates[i]!;
+      const a = assessLabel(original[i]!, c.points, posting.spec, c.laneTitles, posting.title);
+      c.label = a.label;
+      c.labelBasis = { covered: a.covered, missing: a.missing, note: a.note };
+      if (a.label !== original[i]!) relabels.push(`${original[i]!} at ${posting.id} -> ${a.label} (${a.note})`);
+    }
+    uniqueCandidateIds(posting);
+  }
+  write(relabels.length ? "relabels only so far" : "");
+  console.log(`pass 1: ${relabels.length} relabels, written`);
+
+  // Pass 2: repair the three-class design; the checker's verdict wins over the design.
+/**
+ * Fill a missing plausible or weak slot deterministically: take an existing candidate and strip the points
+ * that evidence the rows a candidate of the wanted class must not carry (1-2 rows for plausible, every
+ * seeded row but one for weak). No model call; the checker's verdict decides whether the result stores.
+ */
+function demoteSlot(posting: FixturePosting, to: "plausible" | "weak"): boolean {
+  const src = posting.candidates.find((c) => c.label === "strong")
+    ?? posting.candidates.find((c) => c.label === (to === "plausible" ? "weak" : "plausible"))
+    ?? posting.candidates[0];
+  if (!src) return false;
+  const reqs = requirementSeeds(posting.spec);
+  const seeded = reqs.filter((r) => r.seeds.length > 0);
+  if (seeded.length === 0) return false;
+  const omitRows = to === "plausible"
+    ? seeded.slice().sort((x, y) => y.seeds.length - x.seeds.length).slice(0, reqs.length >= 6 ? 2 : 1)
+    : seeded.slice(0, -1);
+  const omitSeeds = new Set(omitRows.flatMap((r) => r.seeds.map((x) => x.key)));
+  const stripped = src.points.filter((pt) => !pt.skills.some((sk) => omitSeeds.has(canonicalSkill(sk, DEFAULT_SKILL_MAP))));
+  if (stripped.length === src.points.length) return false;
+  const a = assessLabel(to, stripped, posting.spec, src.laneTitles, posting.title);
+  if (a.label !== to) return false;
+  posting.candidates.push({
+    id: `${posting.id}-${to}`, label: a.label, laneTitles: src.laneTitles, points: stripped.map((pt) => ({ ...pt })),
+    labelBasis: { covered: a.covered, missing: a.missing, note: a.note },
+  });
+  regenerated.push(`${posting.id} demoted an existing ${src.label} -> checked ${a.label} (${a.note})`);
+  return true;
+}
+
+  async function buildSlot(posting: FixturePosting, label: Label, attempt: number, feedback?: string): Promise<void> {
+    const reqs = requirementSeeds(posting.spec);
+    const seeded = reqs.filter((r) => r.seeds.length > 0);
+    const omit = label === "plausible"
+      ? seeded.slice().sort((x, y) => y.seeds.length - x.seeds.length).slice(0, reqs.length >= 6 ? 2 : 1).map((r) => r.text)
+      : label === "weak" ? [(seeded.at(-1) ?? reqs.at(-1))?.text ?? ""].filter(Boolean) : [];
+    const variant = seeded.length > 0 ? "low_coverage" : "wrong_function";
+    const draft = await writeCandidate(label, posting.spec, posting.title, omit, variant, feedback);
+    const a = assessLabel(label, toPoints(draft.points), posting.spec, draft.laneTitles, posting.title);
+    posting.candidates.push({
+      id: `${posting.id}-${label}`, label: a.label, laneTitles: draft.laneTitles, points: toPoints(draft.points),
+      labelBasis: { covered: a.covered, missing: a.missing, note: a.note },
+    });
+    regenerated.push(`${posting.id} built ${label} -> checked ${a.label} (${a.note})`);
+
+    if (a.label !== label && attempt < 3) {
+      const expectedCovered = label === "strong" ? reqs.map((r) => r.text) : label === "plausible" ? reqs.map((r) => r.text).filter((t) => !omit.includes(t)) : omit;
+      const expectedAbsent = reqs.map((r) => r.text).filter((t) => !expectedCovered.includes(t));
+      const fb = `the checker read it as ${a.label} (${a.note}). For a ${label} candidate, exactly these must-haves must be evidenced by name and date: ${expectedCovered.join("; ")} — and these must not be evidenced anywhere: ${expectedAbsent.join("; ") || "none"}.`;
+      posting.candidates.pop();
+      regenerated.pop();
+      await buildSlot(posting, label, attempt + 1, fb);
+    } else if (a.label !== label) {
+      // A rebuild whose verdict is another open slot's class is still an honestly checked candidate:
+      // berth it there. Only discard when its verdict duplicates a label the posting already has.
+      const others = posting.candidates.slice(0, -1);
+      const berth = (want as readonly string[]).includes(a.label) && !others.some((c) => c.label === a.label);
+      if (!berth) {
+        if ((label === "plausible" || label === "weak") && demoteSlot(posting, label)) {
+          posting.candidates.pop();
+          regenerated.pop();
+        } else {
+          console.log(`  [miss] ${posting.id} ${label}: verdict ${a.label} duplicates an existing slot (missing rows: ${a.missing.join(" | ") || "none"}) :: ${a.note}`);
+          posting.candidates.pop();
+          regenerated.pop();
+        }
+      }
+    }
+  }
+
+  let stopped: string | null = null;
+  outer: for (const posting of doc.postings) {
+    // The first three slots are the original build; anything beyond is a previous repair attempt. Drop the
+    // failed ones - they duplicate a label the posting already has - and keep successful repairs, so a rerun
+    // resumes instead of tearing down what earlier passes got right.
+    if (posting.candidates.length > 3) {
+      const originals = posting.candidates.slice(0, 3);
+      posting.candidates = [
+        ...originals,
+        ...posting.candidates.slice(3).filter((c) => posting.candidates.filter((x) => x.label === c.label).length === 1),
+      ];
+    }
+    uniqueCandidateIds(posting);
+    for (const label of want) {
+      if (posting.candidates.some((c) => c.label === label)) continue;
+      try {
+        await buildSlot(posting, label, 0);
+      } catch (e) {
+        if (e instanceof BudgetStopError) { stopped = `budget stopped at ${posting.id} reconstructing ${label}`; break outer; }
+        throw e;
+      }
+    }
+    for (const label of want) {
+      if (!posting.candidates.some((c) => c.label === label)) stillMissing.push(`${posting.id}: no ${label}`);
+    }
+    uniqueCandidateIds(posting);
+    write(stopped ?? "");
+  }
+
+  const byLabel: Record<string, number> = {};
+  for (const l of want) byLabel[l] = doc.postings.reduce((n, p) => n + p.candidates.filter((c) => c.label === l).length, 0);
+  console.log(`relabels: ${relabels.length}, regenerated: ${regenerated.length}${stopped ? `, ${stopped}` : ""}`);
+  for (const r of relabels) console.log(`  relabel ${r}`);
+  for (const r of regenerated) console.log(`  build ${r}`);
+  if (stillMissing.length) console.log(`still missing: ${stillMissing.join(", ")}`);
+  write(stopped ?? "complete");
+  console.log(`wrote ${fixtureFile}: ${doc.postings.length} postings, labels ${JSON.stringify(byLabel)}`);
+  console.log(`spend: $${ledger.totalUsd().toFixed(3)} this ledger`);
+}
+
+if (topupPath) {
+  await runTopup(path.resolve(root, topupPath));
+}
+if (!topupPath) {
 const handle = await connect({ pgliteDir: dbDir });
 try {
   const sampled = await samplePostings(handle.db);
@@ -315,8 +520,8 @@ try {
         let c = await writeCandidate(label, spec, draft.title, omit, weakVariant);
         let a = assessLabel(label, toPoints(c.points), spec, c.laneTitles, draft.title);
         if (a.label !== label) {
-          const expectedCovered = label === "strong" ? spec.mustHaves : label === "plausible" ? spec.mustHaves.filter((t) => !plausibleOmit.includes(t)) : [weakKeep];
-          const expectedAbsent = spec.mustHaves.filter((t) => !expectedCovered.includes(t));
+          const expectedCovered = label === "strong" ? reqs.map((r) => r.text) : label === "plausible" ? reqs.map((r) => r.text).filter((t) => !plausibleOmit.includes(t)) : [weakKeep];
+          const expectedAbsent = reqs.map((r) => r.text).filter((t) => !expectedCovered.includes(t));
           const why = `the checker read it as ${a.label} (${a.note}). For a ${label} candidate, exactly these must-haves must be evidenced by name and date: ${expectedCovered.join("; ")} — and these must not be evidenced anywhere: ${expectedAbsent.join("; ") || "none"}.`;
           c = await writeCandidate(label, spec, draft.title, omit, weakVariant, why);
           a = assessLabel(label, toPoints(c.points), spec, c.laneTitles, draft.title);
@@ -378,4 +583,5 @@ try {
   if (failures.length) console.log("failures:", failures.length);
 } finally {
   await handle.close();
+}
 }

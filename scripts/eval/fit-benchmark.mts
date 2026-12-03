@@ -16,7 +16,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { embed, getProvider, setProvider } from "@norinote/ai";
 import { embeddingText, pointWeight } from "@norinote/graph";
-import { jobEmbeddingText, type EvidencePoint, type StoredJobSpec } from "@norinote/match";
+import { canonicalSkills, jobEmbeddingText, type EvidencePoint, type StoredJobSpec } from "@norinote/match";
 import {
   FIT_FIXTURES, NOW, type FailureClass, type FitLabel, type FitPostingFixture,
 } from "../../packages/match/src/benchmark/fixtures.ts";
@@ -116,7 +116,7 @@ function profileEmbeddingOf(points: EvidencePoint[]): number[] | null {
 const results: FitPairResult[] = [];
 
 async function scoreShim(posting: FitPostingFixture, candidate: { id: string; label: string; laneTitles: string[]; points: EvidencePoint[]; tags?: FailureClass[] }, source: string): Promise<void> {
-  const points = candidate.points.map((p) => ({ ...p, embedding: vecOf(`point|${candidate.id}|${p.id}`) ?? null }));
+  const points = candidate.points.map((p) => ({ ...p, skills: canonicalSkills(p.skills), embedding: vecOf(`point|${candidate.id}|${p.id}`) ?? null }));
   const profileVec = profileEmbeddingOf(points);
   const jobVec = vecOf(`job|${posting.id}`);
   results.push(scoreFixturePair(posting, {
@@ -133,7 +133,7 @@ async function scoreShim(posting: FitPostingFixture, candidate: { id: string; la
 }
 
 for (const p of FIT_FIXTURES) for (const c of p.candidates) {
-  const points = c.points.map((pt) => ({ ...pt, embedding: vecOf(`point|${c.id}|${pt.id}`) ?? null }));
+  const points = c.points.map((pt) => ({ ...pt, skills: canonicalSkills(pt.skills), embedding: vecOf(`point|${c.id}|${pt.id}`) ?? null }));
   const profileVec = profileEmbeddingOf(points);
   const jobVec = vecOf(`job|${p.id}`);
   results.push(scoreFixturePair(p, { ...c, points }, {
