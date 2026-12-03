@@ -123,7 +123,7 @@ export type Requirements = {
 /** A row of GET /api/jobs: the job, the person's fit (null when it hasn't been scored for them) and their application. */
 export type JobListItem = { job: Job; match: Match | null; applicationStatus: AppStatus | null; saved?: boolean; locations?: number; locationNames?: string[] };
 /** `saved`: the person's saved jobs, newest saved first, whatever their age. `location`: the place contains it. */
-export type JobsQuery = { view: "best" | "new" | "saved"; q?: string; maxAgeHours?: number; clearance?: "hide" | "show"; location?: string; remote?: boolean; limit?: number };
+export type JobsQuery = { view: "best" | "new" | "saved"; q?: string; maxAgeHours?: number; clearance?: "hide" | "show"; location?: string; remote?: boolean; lanes?: boolean; limit?: number };
 
 /** One row of today's shortlist (`GET /api/shortlist`). */
 export type ShortlistEntry = {
@@ -364,8 +364,8 @@ export const api = {
   job: (id: string) => call<{ job: Job }>(`/jobs/${encodeURIComponent(id)}`),
   // The Jobs page: open jobs from the last 7 days (all of them, or those that fit the person's searches), one job with
   // what it asks for and the person's fit, and the counts.
-  jobs: ({ view, q, maxAgeHours, clearance, location, remote, limit }: JobsQuery) => {
-    const p = new URLSearchParams({ view, lanes: view === "best" ? "true" : "false", limit: String(limit ?? 100) });
+  jobs: ({ view, q, maxAgeHours, clearance, location, remote, lanes, limit }: JobsQuery) => {
+    const p = new URLSearchParams({ view, lanes: String(lanes ?? view === "best"), limit: String(limit ?? 100) });
     if (q) p.set("q", q);
     if (maxAgeHours) p.set("maxAgeHours", String(maxAgeHours));
     if (clearance) p.set("clearance", clearance);
