@@ -1,0 +1,12 @@
+{
+  "entries": {
+    "setup|text-embedding-3-small": {
+      "calls": 492,
+      "promptTokens": 1953134,
+      "cachedTokens": 0,
+      "completionTokens": 0,
+      "micros": 39322
+    }
+  },
+  "startedAt": "2026-12-03T05:38:28.538Z"
+}

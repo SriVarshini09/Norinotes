@@ -54,6 +54,22 @@ points. Labels are re-derived by a deterministic check in the builder (exact ski
 not by model judgement. Rebuild with `npx tsx scripts/eval/calibration-build.mts --db <pglite dir>` (needs a model
 key; spend is capped by the ledger). No real posting text, company or person is stored.
 
+## The fit benchmark (`scripts/eval/fit-benchmark.mts`)
+
+A hand-labelled resume x posting scoring set (PRE-66): 22 fully synthetic postings with matching v1 specs and four
+labelled candidates each (strong / plausible / weak / irrelevant) across the senior IC, new grad, career changer,
+contractor and non-tech personas. Fixtures and labels live in `packages/match/src/benchmark/fixtures.ts`; the scoring
+and metrics harness is `packages/match/src/benchmark/harness.ts` (its test runs without embeddings). The runner embeds
+the requirement and point texts, runs `scoreFit` exactly as the shortlist calls it, and writes a run report with
+per-class distributions, precision/recall at the lane floor, a per-failure-class breakdown and a per-requirement
+evidence audit. It can also re-score `calibration.json` on the same code path as a comparison set.
+
+```
+npx tsx scripts/eval/fit-benchmark.mts                       # embeds + scores, ~0.01 USD (ledger-capped)
+npx tsx scripts/eval/fit-benchmark.mts --tag run2            # writes results/fit-benchmark-run2.json + docs/eval/
+npx tsx scripts/eval/fit-benchmark.mts --skip-calibration    # fast iteration on the hand set alone
+```
+
 ## Older eval scripts (`scripts/eval/`)
 
 `apply-live.mts` and the fixture-based runs predate the verify harness; `*-live.mts`/`*-targets.mts` pairs per system
