@@ -2,7 +2,7 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { applications, companies, jobs, shortlist, type Db } from "@norinote/db";
+import { applications, companies, eq, jobs, shortlist, users, type Db } from "@norinote/db";
 import { createTestDb } from "@norinote/db/testing";
 import { MemoryQueue, type JobName } from "@norinote/queue";
 import { isUsPlace } from "@norinote/shared";
@@ -55,13 +55,14 @@ export async function makeApi(over: { config?: Partial<ApiConfig>; addJob?: ApiD
     return { status: res.status, json: json as T, headers: res.headers };
   }
 
-  /** Creates an account and returns the session cookie to send with later calls. */
-  async function signup(email = "ada@example.com", password = "correct horse battery", name = "Ada Lovelace") {
+  /** Creates an account and returns the session cookie to send with later calls. The email counts as confirmed unless `verified` is false. */
+  async function signup(email = "ada@example.com", password = "correct horse battery", name = "Ada Lovelace", { verified = true } = {}) {
     ipSeq += 1;
     const res = await call("POST", "/api/auth/signup", { body: { email, password, name }, headers: { "x-forwarded-for": `10.1.${Math.floor(ipSeq / 250)}.${ipSeq % 250}` } });
     if (res.status !== 201) throw new Error(`signup failed: ${res.status} ${JSON.stringify(res.json)}`);
     const cookie = cookieOf(res.headers);
     if (!cookie) throw new Error("no session cookie");
+    if (verified) await (t.db as Db).update(users).set({ emailVerifiedAt: new Date() }).where(eq(users.id, res.json.user.id));
     return { cookie, user: res.json.user as { id: string; email: string; name: string | null }, password };
   }
 

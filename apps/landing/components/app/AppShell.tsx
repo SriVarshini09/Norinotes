@@ -313,7 +313,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           {unverified && gate === "in" && (
             <div role="status" className="mx-auto mt-4 flex max-w-[960px] flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-[14px] bg-tint px-4 py-3 text-small text-ink max-tablet:mx-4 tablet:mx-8 laptop:mx-auto laptop:mt-7 laptop:w-[calc(100%-80px)]">
               <span>
-                <b>Confirm your email</b> so employers&rsquo; replies reach you. We sent a link to {me.data?.user.email}.
+                <b>Confirm your email</b> so Nori can send applications. We sent a link to {me.data?.user.email}.
               </span>
               <button
                 type="button"
