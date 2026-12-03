@@ -33,7 +33,7 @@ async function seed(o: { laneJobs: number; adjacent?: number; remote?: number; s
   const co = await seedCompany(t.db, { name: "Index Co" });
   const userId = await seedUser(t.db, { location: "San Francisco, CA", workAuth: { US: { authorized: true, needsSponsorship: false } } });
   await seedPoint(t.db, userId, { title: "Frontend Engineer", org: "Prev", start: "2021-01", end: null, text: "Built React apps", skills: ["react", "typescript"] });
-  if (o.lanes !== false) await seedLane(t.db, userId, { titles: ["Frontend Engineer"], locations: ["San Francisco, CA"], remote: false, minFit: 0.2 });
+  if (o.lanes !== false) await seedLane(t.db, userId, { titles: ["Frontend Engineer"], locations: ["San Francisco, CA"], remote: false, minFit: 0.05 });  // the ladder tests want a floor that never binds; on the calibrated scale (see calibration-run1) that is 0.05
   if (o.remoteExcluded) await t.db.update(profiles).set({ preferences: { remote: "no" } }).where(eq(profiles.userId, userId));
   const make = async (n: number, title: (i: number) => string, over: Partial<Parameters<typeof seedJob>[1]> | ((i: number) => Partial<Parameters<typeof seedJob>[1]>) = {}) => {
     const ids: string[] = [];
