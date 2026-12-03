@@ -1,4 +1,5 @@
 import type { FitMapEntry } from "@norinote/shared";
+import { calibrateFit } from "./calibration.js";
 import type { StoredJobSpec } from "./understand.js";
 import { familyYears, seniorityFit, titleAlignment, type MatchTarget, type SeniorityFit } from "./alignment.js";
 import { pointInterval, unionYears, type EvidencePoint } from "./profile.js";
@@ -145,6 +146,9 @@ export type FitMapItem = FitMapEntry & { weight: number; evidence: FitEvidence; 
 export type FitResult = {
   /** 0 to 1. */
   fit: number;
+  /** The fit calibrated to a probability: P(candidate is strong | raw fit) for the job's function family
+   * (packages/match/src/calibration.ts). What the lane floor and the decision bands read. */
+  calibrated: number;
   fitMap: FitMapItem[];
   reasons: string[];
   /** Weighted requirement score before capping and penalties. */
@@ -365,6 +369,9 @@ function noteFor(req: Requirement, s: RequirementScore): string {
 //   0.30 to 0.45  weak
 //   below 0.30    irrelevant: another function, or a must-have the user clearly lacks
 // The default lane minimum (`DEFAULT_MIN_FIT`, the lanes table default) is 0.6: plausible and better.
+// Calibration (calibration.ts): the raw scale is not a probability — measured against labelled pairs, the classes
+// overlap (docs/eval/calibration-run1.md). `FitResult.calibrated` re-anchors a raw score to P(strong candidate) per
+// function family; that is what the shortlist stores and what thresholds and decision text read.
 //
 // fit = min(core, mustHaveCap) x functionAlignment x seniority x place, then capped by spec quality, where
 //   core = 0.75 x requirement coverage + 0.25 x profile similarity (coverage alone when no similarity is known)
@@ -552,7 +559,8 @@ export function scoreFit(args: ScoreFitArgs): FitResult {
     coverage: round(coverage), similarity: round(simScore), cap: round(cap), alignment, seniority: level.score, functionYears, place, quality: quality.level,
   };
   return {
-    fit: round(clamp(fit)), fitMap, reasons: reasonsFor(fitMap, args, simScore, alignment, level, functionYears, held ? hold : null),
+    fit: round(clamp(fit)), calibrated: calibrateFit(clamp(fit), args.spec.roleFamily), fitMap,
+    reasons: reasonsFor(fitMap, args, simScore, alignment, level, functionYears, held ? hold : null),
     requirementScore: round(requirementScore), capped, confidence: quality.confidence, components,
   };
 }

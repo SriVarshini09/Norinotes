@@ -15,9 +15,7 @@ import {
   and, applications, asc, companies, eq, inArray, inboxMessages, isNull, jobSpecs, jobs, or, outcomes, resumes, shortlist, sql, type Db,
 } from "@norinote/db";
 import { INBOX_OUTCOME_KINDS } from "@norinote/shared";
-import { ghostPenaltyOf } from "./ghost.js";
 import { roleFamilyOf } from "./roles.js";
-import { skipPenaltyOf } from "./skip-feedback.js";
 
 export const OUTCOME_KINDS = ["reply", "interview", "rejection", "offer"] as const;
 export type OutcomeKind = (typeof OUTCOME_KINDS)[number];
@@ -215,9 +213,7 @@ export function outcomeNudgeOf(reasons: readonly string[] | null | undefined): n
 }
 
 /** A shortlist row's fit without its outcome nudge, skip penalty and ghost penalty, as the gates and the lane minimum saw it. */
-export function rawFitOf(fit: number, reasons: readonly string[] | null | undefined): number {
-  return Math.round((fit - outcomeNudgeOf(reasons) - skipPenaltyOf(reasons) + ghostPenaltyOf(reasons)) * 1000) / 1000;
-}
+
 
 // ---- history ------------------------------------------------------------------------------------------------------------
 
@@ -305,7 +301,8 @@ export async function loadOutcomeHistory(db: Db, opts: { userId?: string; since?
     const role = roleFamilyOf(b.title);
     const specSeniority = seniority.get(b.jobId);
     const widened = (b.reasons ?? []).some((r) => r.startsWith("widened:"));
-    const fit = b.fit == null ? null : rawFitOf(Number(b.fit), b.reasons);
+    // The shortlist row's fit is the calibrated probability (penalties already included); band it as it is.
+    const fit = b.fit == null ? null : Number(b.fit);
     return {
       applicationId: b.applicationId, userId: b.userId, jobId: b.jobId, title: b.title, companyName: b.companyName, system: b.system,
       roleFamily: role.family, seniority: specSeniority && specSeniority !== "unknown" ? specSeniority : role.seniority,

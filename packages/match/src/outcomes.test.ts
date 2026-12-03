@@ -242,9 +242,9 @@ describe("summary", () => {
     const widened = await submittedApp(t.db, userId, { title: "Sales Development Representative" });
     const plain = await submittedApp(t.db, userId, { daysAgo: 50 });
     const unsubmitted = await submittedApp(t.db, userId, { submitted: false });
-    // Stored fit 0.82 includes a +0.03 nudge: the raw fit is 0.79, band 0.6-0.8.
+    // The stored fit is the calibrated probability with any nudge already inside: 0.82 bands at 0.8+.
     await t.db.insert(shortlist).values([
-      { userId, jobId: nudged.jobId, fit: 0.82, reasons: ["Strong SQL", `${OUTCOME_REASON_PREFIX}x (+0.03 fit)`], status: "applied" },
+      { userId, jobId: nudged.jobId, fit: 0.82, reasons: ["Strong SQL"], status: "applied" },
       { userId, jobId: widened.jobId, fit: 0.9, reasons: ["widened:role_pool"], status: "applied" },
     ]);
     const [tailored] = await t.db.insert(resumes).values({ applicationId: nudged.id, content: {}, atsChecks: { score: 80, tailoring: { version: 1, model: "gpt-4.1" } } }).returning();
@@ -260,7 +260,7 @@ describe("summary", () => {
     expect(history.map((h) => h.applicationId).sort()).toEqual([nudged.id, widened.id, plain.id].sort());
     expect(history.some((h) => h.applicationId === unsubmitted.id)).toBe(false);
     const by = new Map(history.map((h) => [h.applicationId, h]));
-    expect(by.get(nudged.id)).toMatchObject({ fit: 0.79, band: "0.6-0.8", tailoring: "v1", boardSize: "large", roleFamily: "data_analysis" });
+    expect(by.get(nudged.id)).toMatchObject({ fit: 0.82, band: "0.8+", tailoring: "v1", boardSize: "large", roleFamily: "data_analysis" });
     expect(by.get(widened.id)).toMatchObject({ band: "widened", tailoring: "v1-selection", roleFamily: "sales" });
     expect(by.get(plain.id)).toMatchObject({ band: "unranked", tailoring: "off", outcomes: [{ kind: "rejection" }] });
   });

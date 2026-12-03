@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { AiUnavailableError, complete, embed, embeddingModel } from "@norinote/ai";
 import { companies, desc, eq, and, gte, jobEmbeddings, jobSpecs, jobs, type Db } from "@norinote/db";
-import { JobSpec, REMOTE_RULES, SENIORITIES, SKILL_LEVELS, SPONSORSHIP } from "@norinote/shared";
+import { cleanForEmbedding, JobSpec, REMOTE_RULES, SENIORITIES, SKILL_LEVELS, SPONSORSHIP } from "@norinote/shared";
 import { detectRestrictions } from "./clearance.js";
 import { heuristicSpec } from "./heuristic-spec.js";
 import { DEFAULT_SKILL_MAP, canonicalSkill, skillDisplayName, type SkillMap } from "./skills.js";
@@ -146,7 +146,7 @@ export function jobEmbeddingText(job: Pick<JobRow, "title" | "location" | "descr
     spec.mustHaves.length ? `Requirements: ${spec.mustHaves.slice(0, 6).join("; ")}.` : "",
     spec.responsibilities.length ? `Responsibilities: ${spec.responsibilities.slice(0, 3).join("; ")}.` : "",
     job.location ? `Location: ${job.location}.` : "",
-    clean(job.descriptionText).slice(0, 500),
+    clean(cleanForEmbedding(job.descriptionText)).slice(0, 500),
   ];
   return parts.filter(Boolean).join(" ").slice(0, 2000);
 }

@@ -2,8 +2,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { fakeEmbedding } from "@norinote/ai";
 import { eq, jobs, shortlist } from "@norinote/db";
 import { createTestDb, type TestDb } from "@norinote/db/testing";
-import { GHOST_FIT_PENALTY, ghostRepostCounts, ghostRepostsOf, isGhost } from "./ghost.js";
-import { rawFitOf } from "./outcomes.js";
+import { ghostRepostCounts, ghostRepostsOf, isGhost } from "./ghost.js";
 import { buildShortlist, clearRequirementVectorCache } from "./shortlist.js";
 import { NOW, baseSpec, daysAgo, hoursAgo, seedCompany, seedJob, seedLane, seedPoint, seedUser } from "./test-helpers.js";
 
@@ -63,7 +62,8 @@ describe("ghost jobs", () => {
     const p = rows.get(twin)!;
     expect(g.reasons).toContain("Reposted 3 times in 60 days");
     expect(p.reasons.some((r) => r.startsWith("Reposted"))).toBe(false);
-    expect(g.fit).toBeCloseTo(p.fit - GHOST_FIT_PENALTY, 3);
-    expect(rawFitOf(g.fit, g.reasons)).toBeCloseTo(p.fit, 3);
+    // The stored fit is the calibrated probability; the ghost penalty moves the raw score down before it, so the
+    // ghost's probability must sit visibly below its twin's without the reason text explaining the gap.
+    expect(g.fit).toBeLessThan(p.fit);
   });
 });

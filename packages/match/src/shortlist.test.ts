@@ -308,15 +308,16 @@ describe("buildShortlist: detailed fit, gates and saving", () => {
     expect(citizens && lowFit).toBeTruthy();
   });
 
-  it("re-checks old rows against the lane minimum with the raw fit, so an outcome nudge never removes a row", async () => {
+  it("re-checks old rows against the lane minimum with the stored fit, so an outcome nudge never removes a row", async () => {
     const { userId, laneId, job } = await setup();
     await t.db.execute(sql`UPDATE lanes SET min_fit = 0.6 WHERE id = ${laneId}`);
     const best = await job("Lambda Engineer", baseSpec({ mustHaves: ["TypeScript"] }));
     // Neither is a candidate this run (no spec, no embedding), so both fall outside its rows and are re-checked.
     const nudged = await job("Lambda Engineer, Tools", baseSpec(), { spec: undefined, embedText: undefined });
     const plain = await job("Lambda Engineer, Infra", baseSpec(), { spec: undefined, embedText: undefined });
+    // Stored fits are calibrated probabilities with the nudge already inside: the nudged row clears 0.6, the plain one does not.
     await saveShortlistRows(t.db, userId, [
-      { jobId: nudged, fit: 0.58, fitMap: [], reasons: ["Fits", `${OUTCOME_REASON_PREFIX}0 of 4 data analysis applications led to a reply or interview, against 5 of 12 overall (-0.03 fit)`] },
+      { jobId: nudged, fit: 0.61, fitMap: [], reasons: ["Fits", `${OUTCOME_REASON_PREFIX}0 of 4 data analysis applications led to a reply or interview, against 5 of 12 overall (-0.03 fit)`] },
       { jobId: plain, fit: 0.58, fitMap: [], reasons: ["Fits"] },
     ]);
 

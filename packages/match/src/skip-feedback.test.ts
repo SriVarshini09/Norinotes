@@ -3,7 +3,6 @@ import { fakeEmbedding } from "@norinote/ai";
 import { eq, lanes, profiles, shortlist, type Db } from "@norinote/db";
 import { createTestDb, type TestDb } from "@norinote/db/testing";
 import type { SkipReason } from "@norinote/shared";
-import { rawFitOf } from "./outcomes.js";
 import { buildShortlist, clearRequirementVectorCache } from "./shortlist.js";
 import {
   SKIP_REASON_PREFIX, clearSkipEffect, loadSkipEffects, skipEffectsOf, skipPenalty, skipPenaltyOf, type SkipSignal,
@@ -65,7 +64,7 @@ describe("skipEffectsOf", () => {
     expect(skipEffectsOf([...two, sig("too_senior", "Staff Engineer", { at: daysAgo(1) })], { level_above: daysAgo(4).toISOString() }, NOW)).toMatchObject([{ skips: 2 }]);
   });
 
-  it("caps the total at -0.1, names the effect with the most skips, and the raw fit can be recovered", () => {
+  it("caps the total at -0.1 and names the effect with the most skips", () => {
     const effects = skipEffectsOf([
       ...["Frontend Engineer", "Frontend Developer", "UI Frontend Engineer"].map((t) => sig("not_my_kind", t, { location: "Austin, TX" })),
       sig("too_senior", "Staff Engineer"), sig("too_senior", "Staff Engineer"),
@@ -75,7 +74,6 @@ describe("skipEffectsOf", () => {
     const p = skipPenalty(effects, { title: "Staff Frontend Engineer", location: "Austin, TX", remote: false });
     expect(p).toEqual({ delta: -0.1, reason: `${SKIP_REASON_PREFIX}3 frontend software engineering jobs as not your kind of role (-0.10 fit)` });
     expect(skipPenaltyOf(["Fits", p.reason!])).toBe(-0.1);
-    expect(rawFitOf(0.7, ["Fits", p.reason!])).toBe(0.8);
   });
 });
 
@@ -119,19 +117,24 @@ describe("skip feedback in the shortlist", () => {
     await skip(t.db, user, "Staff Software Engineer", "staff", "too_senior");
     expect(await loadSkipEffects(t.db, user, NOW)).toMatchObject([{ id: "level_above", value: "senior", skips: 2 }]);
     const after = await buildShortlist(t.db, user, opts);
-    expect(fitOf(after, senior).fit).toBeCloseTo(fitOf(base, senior).fit - 0.05, 3);
+
+    expect(fitOf(after, senior).fit).toBeLessThan(fitOf(base, senior).fit);
     expect(fitOf(after, senior).reasons.find((r) => r.startsWith(SKIP_REASON_PREFIX))).toBe(`${SKIP_REASON_PREFIX}2 jobs at senior level or above as too senior (-0.05 fit)`);
     expect(fitOf(after, mid).fit).toBe(fitOf(base, mid).fit);
     expect(fitOf(after, mid).reasons.some((r) => r.startsWith(SKIP_REASON_PREFIX))).toBe(false);
     // The gate still decides: the clearance job stays out, and the penalty does not change that.
     expect(after.gated.map((g) => g.jobId)).toContain(gated);
     const [row] = await t.db.select().from(shortlist).where(eq(shortlist.jobId, senior)).then((rows) => rows.filter((r) => r.userId === user));
-    expect(Number(row!.fit)).toBeCloseTo(fitOf(base, senior).fit - 0.05, 3);
+    expect(Number(row!.fit)).toBeCloseTo(fitOf(after, senior).fit, 3);
 
-    // The lane minimum sees the raw fit: a minimum between the penalised and the raw fit keeps the row.
-    await t.db.update(lanes).set({ minFit: fitOf(base, senior).fit - 0.01 }).where(eq(lanes.userId, user));
+    // The floor sees the fit before the penalty: a minimum exactly at the unpenalised fit keeps the row, one above
+    // it removes it (the penalty runs after the check and never drops or admits a row on its own).
+    await t.db.update(lanes).set({ minFit: fitOf(base, senior).fit }).where(eq(lanes.userId, user));
     const strict = await buildShortlist(t.db, user, opts);
     expect(strict.items.some((i) => i.jobId === senior)).toBe(true);
+    await t.db.update(lanes).set({ minFit: Math.min(1, fitOf(base, senior).fit + 0.01) }).where(eq(lanes.userId, user));
+    const stricter = await buildShortlist(t.db, user, opts);
+    expect(stricter.items.some((i) => i.jobId === senior)).toBe(false);
     await t.db.update(lanes).set({ minFit: 0.3 }).where(eq(lanes.userId, user));
 
     // Undo: the effect goes, and the next match restores the fit.

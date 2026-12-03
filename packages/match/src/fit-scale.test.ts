@@ -87,7 +87,7 @@ describe("function alignment", () => {
     const spec = baseSpec({ mustHaves: ["Figma", "Accessibility"], roleFamily: "design", seniority: "senior" });
     const graphic = fit({ spec, points: DESIGNER, similarity: 0.45, jobTitle: "Senior Graphic Designer, Video Content", target: DESIGN_TARGET, quality: full });
     const product = fit({ spec, points: DESIGNER, similarity: 0.45, jobTitle: "Senior Product Designer", target: DESIGN_TARGET, quality: full });
-    expect(graphic.fit).toBeLessThan(WIDEN_MIN_FIT);
+    expect(graphic.calibrated).toBeLessThan(WIDEN_MIN_FIT);
     expect(product.fit).toBeGreaterThanOrEqual(0.7);
   });
 });
@@ -100,7 +100,7 @@ describe("seniority and years in the function", () => {
     const j = fit({ spec: junior, points: SWITCHER, similarity: 0.45, jobTitle: "Junior Frontend Developer", target: SWITCHER_TARGET, quality: full, experienceYears: 7.8 });
     // Eight years of teaching are not eight years of software; the bootcamp projects count as a fraction of a year.
     expect(s.components.functionYears).toBeLessThan(1);
-    expect(s.fit).toBeLessThan(WIDEN_MIN_FIT);
+    expect(s.calibrated).toBeLessThan(WIDEN_MIN_FIT);
     expect(s.reasons.some((x) => /more seniority/.test(x))).toBe(true);
     expect(j.fit).toBeGreaterThanOrEqual(DEFAULT_MIN_FIT);
     expect(j.fit).toBeGreaterThan(s.fit + 0.3);
@@ -110,7 +110,7 @@ describe("seniority and years in the function", () => {
     const spec = (seniority: "senior" | "entry", yearsMin: number | null) => baseSpec({ mustHaves: ["Python", "Distributed Systems"], seniority, yearsMin });
     const senior = fit({ spec: spec("senior", 6), points: NEW_GRAD, similarity: 0.4, jobTitle: "Senior Software Engineer, Infrastructure", target: NEW_GRAD_TARGET, quality: full, experienceYears: 0.3 });
     const entry = fit({ spec: spec("entry", null), points: NEW_GRAD, similarity: 0.4, jobTitle: "Software Engineer, New Grad", target: NEW_GRAD_TARGET, quality: full, experienceYears: 0.3 });
-    expect(senior.fit).toBeLessThan(WIDEN_MIN_FIT);
+    expect(senior.calibrated).toBeLessThan(WIDEN_MIN_FIT);
     expect(entry.fit).toBeGreaterThanOrEqual(DEFAULT_MIN_FIT);
   });
 

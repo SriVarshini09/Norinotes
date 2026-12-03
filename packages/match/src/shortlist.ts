@@ -8,6 +8,7 @@ import {
 import { profileEmbedding } from "@norinote/graph";
 import { isSkippedCompany } from "@norinote/shared";
 import { matchTargetOf, widenedTooFar, type MatchTarget } from "./alignment.js";
+import { calibrateFit } from "./calibration.js";
 import { buildRequirements, relevantYears, requirementTexts, scoreFit, type FitMapItem, type QualityLevel } from "./fit.js";
 import { withReason } from "./reasons.js";
 import { checkGates } from "./gates.js";
@@ -18,7 +19,6 @@ import { lexicalOverlap, lexicalProfile, lexicalSimilarity } from "./lexical.js"
 import { warnSwallowed } from "./log.js";
 import { applyGhostPenalty } from "./ghost.js";
 import { applyOutcomeLearning } from "./outcome-learning.js";
-import { rawFitOf } from "./outcomes.js";
 import { placeFactor } from "./location.js";
 import { applySkipFeedback } from "./skip-feedback.js";
 import { loadMatchProfile, type MatchProfile } from "./profile.js";
@@ -71,6 +71,7 @@ export type BuildShortlistOptions = MatchOptions & {
 
 export type ShortlistCandidate = {
   jobId: string;
+  /** The calibrated probability P(strong) — what the lane floor, the dashboard and the decisions read. */
   fit: number;
   fitMap: FitMapItem[];
   reasons: string[];
@@ -365,7 +366,10 @@ async function scoreCandidates(db: Db, profile: MatchProfile, candidates: Candid
       jobTitle: c.title, target, quality: { heuristic, descriptionChars }, placeFactor: placeFactor(c.location, c.remote), resumeText: profile.resumeText,
     });
     out.scoredCount++;
-    if (result.fit < minFit) { out.belowMinFit++; out.belowMinFitIds.push(c.jobId); continue; }
+    // The lane floor reads the calibrated probability, not the raw score: 0.6 means "more likely than not a strong
+    // candidate" (see calibration.ts and docs/eval/calibration-run1.md).
+    const probability = calibrateFit(result.fit, spec.roleFamily);
+    if (probability < minFit) { out.belowMinFit++; out.belowMinFitIds.push(c.jobId); continue; }
     out.scored.push({
       jobId: c.jobId, fit: result.fit, fitMap: result.fitMap, reasons: result.reasons, similarity, title: c.title, companyName: c.companyName,
       confidence: result.confidence, quality: result.components.quality, recency: c.recency ?? null,
@@ -382,6 +386,10 @@ async function scoreCandidates(db: Db, profile: MatchProfile, candidates: Candid
   }, opts.now);
   // Ghost jobs (ghost.ts): reposted three or more times in 60 days rank a little lower and say so.
   await applyGhostPenalty(db, out.scored);
+  // The nudges and penalties above move the raw fit; the stored fit is the calibrated probability of the result.
+  for (const item of out.scored) {
+    item.fit = calibrateFit(item.fit, specs.get(item.jobId)!.spec.roleFamily);
+  }
   out.scored.sort(byRank);
   return out;
 }
@@ -680,7 +688,7 @@ async function removeStaleRows(db: Db, profile: MatchProfile, laneFilter: SQL, e
     const fitLanes = matchingLanes(profile.lanes, job);
     const minFit = Math.min(...(fitLanes.length > 0 ? fitLanes : profile.lanes).map((l) => l.minFit), 1);
     const skipped = profile.skipCompanies ? isSkippedCompany(profile.skipCompanies, r.companyName) : false;
-    if (!r.fitsLanes || !fitsLanesExactly(profile.lanes, job, !!engine) || skipped || rawFitOf(r.fit, r.reasons) < minFit || (spec && !checkGates(spec, profile, job, { now }).ok)) stale.push(r.jobId);
+    if (!r.fitsLanes || !fitsLanesExactly(profile.lanes, job, !!engine) || skipped || r.fit < minFit || (spec && !checkGates(spec, profile, job, { now }).ok)) stale.push(r.jobId);
   }
   if (stale.length === 0) return;
   await db.delete(shortlist).where(and(eq(shortlist.userId, profile.userId), eq(shortlist.status, "new"), inArray(shortlist.jobId, stale)));

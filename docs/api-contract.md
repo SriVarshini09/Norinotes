@@ -109,7 +109,10 @@ Session cookie: `SESSION_COOKIE_NAME` (default `norinote_session`), httpOnly, se
 
 ## Shortlist
 - GET `/api/shortlist` (optional `limit`, 1 to 200, default 50) returning
-  `[{ id, jobId, fit, reasons, status, createdAt, job: { id, companyName, companyLogoUrl, title, location, remote, applyUrl, postedAt } }]`
+  `[{ id, jobId, fit, reasons, status, createdAt, job: { id, companyName, companyLogoUrl, title, location, remote, applyUrl, postedAt } }]`.
+  `fit` is the calibrated probability (0-1) that a candidate with this history is a strong fit for the role
+  (packages/match/src/calibration.ts; the raw decomposition rides in `fitMap`/`reasons`). It is what the lane floor
+  and the fit bands read.
 - GET `/api/shortlist/meta` returning `{ total, widened, lanesMatched, poolUsed, reading }` for the list's banner. `reading` is
   `"basic"` when more than half of the listed roles were read without the AI (only a rule-based job spec, no job
   embedding, or no embedded career points, so they were ranked by skill overlap), else `"full"` (also for an empty list).

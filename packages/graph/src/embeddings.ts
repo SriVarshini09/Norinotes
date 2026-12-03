@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { careerPointEmbeddings, careerPoints, and, eq, inArray, sql, type Db } from "@norinote/db";
 import { embed, embeddingModel } from "@norinote/ai";
+import { cleanForEmbedding } from "@norinote/shared";
 import { metricsOf } from "./store.js";
 import { currentMonthIndex, monthIndex } from "./text.js";
 
@@ -8,7 +9,7 @@ type Row = typeof careerPoints.$inferSelect;
 
 /** The text that is embedded for a point: what a job spec would be compared against. */
 export function embeddingText(p: Pick<Row, "title" | "org" | "text" | "skills">): string {
-  return [p.title, p.org ?? "", p.text, p.skills.join(", ")].filter(Boolean).join("\n");
+  return [p.title, p.org ?? "", cleanForEmbedding(p.text), p.skills.join(", ")].filter(Boolean).join("\n");
 }
 
 const hashOf = (text: string) => createHash("sha256").update(text).digest("hex").slice(0, 16);

@@ -30,7 +30,9 @@ export const WIDEN_TARGET = 20;
  * Widened rows are scored with the same fit as lane matches and must reach this (or the user's own lane minimum, when that
  * is lower): a stretch, not noise. See the fit scale in fit.ts.
  */
-export const WIDEN_MIN_FIT = 0.45;
+/** Widening floor on the calibrated probability scale: the measured equivalent of the old raw 0.45
+ *  (docs/eval/calibration-run1.md); on the fitted maps, raw scores near 0.45-0.6 land here. */
+export const WIDEN_MIN_FIT = 0.3;
 
 /** Stored in `shortlist.reasons` next to the human sentences; the API strips it and reports `widenedBy` instead. */
 export const WIDENED_REASON_PREFIX = "widened:";
