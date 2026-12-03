@@ -62,7 +62,7 @@ export {
 export type { Aggressiveness, ApplyAction, ApplyDecision, ApplyDecisions, ApplyGroup, ApplyPolicy, DecideOptions, JobAssessment, JobForDecision } from "./decision.js";
 export { engineJobSql, readEngineAts } from "./engine.js";
 export {
-  FIT_BANDS, NO_RESPONSE_DAYS, OUTCOME_KINDS, OUTCOME_REASON_PREFIX, SMALL_SAMPLE, addManualOutcome, boardSizeOf, fitBandOf, listOutcomes, loadOutcomeHistory,
+  FIT_BANDS, FROM_INBOX, NO_RESPONSE_DAYS, OUTCOME_KINDS, OUTCOME_REASON_PREFIX, SMALL_SAMPLE, addManualOutcome, boardSizeOf, fitBandOf, listOutcomes, loadOutcomeHistory,
   outcomeNudgeOf, removeOutcome, removeOutcomesOfKind, resolveApplication, stampTailoringVersions, statsOf, summarizeOutcomes, syncInboxOutcomes,
 } from "./outcomes.js";
 export type { BoardSize, FitBand, OutcomeHistoryRow, OutcomeKind, OutcomeRow, OutcomeState, OutcomeStats, OutcomeSummary, Resolution, SyncResult } from "./outcomes.js";
@@ -78,6 +78,7 @@ export type { ConversionReport, EmphasisGroup } from "./segments.js";
 export {
   fixtureMailSource, noMailSource, syncMailSignals, type MailSignal, type MailSource, type MailSyncResult,
 } from "./mail-source.js";
+export { MAIL_SIGNAL_WINDOW_DAYS, ownedInboxMailSource } from "./mail-source-inbox.js";
 export {
   OUTCOME_DIMENSIONS, OUTCOME_LEARNING, applyOutcomeLearning, jobFeatures, learnFromOutcomes, loadOutcomeLearning, outcomeNudge, refreshOutcomeLearning,
 } from "./outcome-learning.js";

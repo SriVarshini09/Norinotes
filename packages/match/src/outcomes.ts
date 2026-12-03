@@ -28,7 +28,8 @@ export const SMALL_SAMPLE = 5;
 const DAY_MS = 86_400_000;
 
 /** Inbox kinds (see @norinote/shared INBOX_OUTCOME_KINDS) and the outcome each one records. */
-const FROM_INBOX: Record<string, OutcomeKind> = { recruiter_reply: "reply", interview: "interview", rejection: "rejection", offer: "offer" };
+/** Inbox kind (see @norinote/shared INBOX_OUTCOME_KINDS) and the outcome each one records; shared by every mail reader. */
+export const FROM_INBOX: Record<string, OutcomeKind> = { recruiter_reply: "reply", interview: "interview", rejection: "rejection", offer: "offer" };
 
 /** Submitted, by status or by a submission time (a status may move on later, the submission stands). */
 const submittedSql = () => or(eq(applications.status, "submitted"), sql`${applications.submittedAt} IS NOT NULL`);
@@ -48,12 +49,16 @@ export type SyncResult = {
   stamped: number;
 };
 
-type MessageMeta = { spam?: boolean; trusted?: boolean };
+type MessageMeta = { spam?: boolean; trusted?: boolean; link?: { ambiguous?: boolean } };
 
-/** A message counts only when it is linked, not spam, and from the company or its job system (the inbox's `trusted`). */
+/**
+ * A message counts only when it is linked, not spam, and from the company or its job system (the inbox's `trusted`).
+ * The inbox's own arrival path already refuses to record from a link it flagged ambiguous (a tie is a guess spelled
+ * out); the sync must not record one behind its back either.
+ */
 const usable = (meta: unknown) => {
   const m = (meta ?? {}) as MessageMeta;
-  return m.spam !== true && m.trusted === true;
+  return m.spam !== true && m.trusted === true && m.link?.ambiguous !== true;
 };
 
 const isUniqueViolation = (e: unknown) => (e as { code?: string; cause?: { code?: string } })?.code === "23505" || (e as { cause?: { code?: string } })?.cause?.code === "23505";

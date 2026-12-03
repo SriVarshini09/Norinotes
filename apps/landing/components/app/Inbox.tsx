@@ -157,6 +157,57 @@ function Settings({ initial, onSaved }: { initial: InboxSettings; onSaved: (s: I
   );
 }
 
+/** The one-time Gmail filter that forwards employer replies to the Nori inbox, the address to paste, and the filter
+   string of the sender domains the person's own applications surface (docs/outcomes.md). */
+function RepliesSetup({ address, domains }: { address: string; domains: string[] }) {
+  const filter = domains.length ? `from:(${domains.join(" OR ")})` : null;
+  return (
+    <details className="group rounded-[14px] border-[1.5px] border-line bg-surface">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 [&::-webkit-details-marker]:hidden">
+        <span>
+          <span className="font-semibold text-ink">Connect my replies</span> <span className="text-small text-ink-2">· one-time Gmail filter</span>
+        </span>
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" className="flex-none transition-transform group-open:rotate-180">
+          <path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      </summary>
+      <div className="flex flex-col gap-4 border-t-[1.5px] border-line px-4 pt-4 pb-4 text-ink">
+        <p className="text-body">
+          Employers answer at your own email address. A filter in your Gmail forwards their replies here, so Nori records
+          what happened &mdash; a reply, an interview, a rejection &mdash; on the right application. Only mail from the
+          senders the filter lists leaves your mailbox; Nori signs in nowhere.
+        </p>
+        <ol className="flex list-decimal flex-col gap-3 pl-5">
+          <li>
+            In Gmail, under Settings &rsaquo; <span className="font-semibold">Forwarding and POP/IMAP</span>, choose{" "}
+            <span className="font-semibold">Add a forwarding address</span> and paste your Nori address. Gmail sends a
+            confirmation code there; it appears in this inbox &mdash; enter it in Gmail.
+          </li>
+          <li>
+            Open the filter menu in Gmail&rsquo;s search bar &rsaquo; <span className="font-semibold">Create filter</span>{" "}
+            &rsaquo; <span className="font-semibold">Has the words</span>, paste the filter below, then choose{" "}
+            <span className="font-semibold">Forward it to</span> your Nori address. Leave the master Forwarding switch
+            off: the filter does the forwarding.
+          </li>
+        </ol>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span className="text-small text-ink-2">Forward to:</span>
+          <span className="font-semibold break-all">{address}</span>
+          <CopyButton text={address} label="Copy the address" />
+        </div>
+        {filter ? (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <code className="min-w-0 flex-1 break-all rounded-[10px] bg-surface-2 px-3 py-2 text-small">{filter}</code>
+            <CopyButton text={filter} label="Copy the filter" />
+          </div>
+        ) : (
+          <p className="text-small text-ink-2">Apply to a few jobs first: then the filter lists those companies&rsquo; senders.</p>
+        )}
+      </div>
+    </details>
+  );
+}
+
 /** "today at 10:42", "yesterday at 09:05", "on 2 Nov at 11:20": when Nori used a code or link (usedAt). */
 function usedWhen(iso: string) {
   const d = new Date(iso);
@@ -351,6 +402,9 @@ export function Inbox() {
           </div>
         )}
         {address.data && configured && current && <Settings initial={current} onSaved={setSettings} />}
+        {address.data && configured && address.data.address && (
+          <RepliesSetup address={address.data.address} domains={address.data.replyDomains} />
+        )}
       </div>
 
       {address.data && !configured ? (

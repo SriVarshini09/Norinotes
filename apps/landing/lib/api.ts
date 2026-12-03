@@ -350,7 +350,7 @@ export const api = {
   resumeText: (text: string) => call<Ingest>("/profile/resume", { json: { text } }),
   graph: () => call<{ nodes: GraphNode[]; edges: GraphEdge[] }>("/graph"),
   lanes: () => call<Lane[]>("/lanes"),
-  inboxAddress: () => call<{ address: string | null; configured: boolean; settings: InboxSettings }>("/inbox/address"),
+  inboxAddress: () => call<{ address: string | null; configured: boolean; settings: InboxSettings; replyDomains: string[] }>("/inbox/address"),
   shortlist: () => call<ShortlistEntry[]>("/shortlist"),
   shortlistMaybe: () => call<ShortlistEntry[]>("/shortlist/maybe"),
   // The dashboard (4a spec sections 7 and 8).

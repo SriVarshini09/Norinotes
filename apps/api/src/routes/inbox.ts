@@ -1,9 +1,9 @@
 import { Hono } from "hono";
 import type { Context } from "hono";
 import { z } from "zod";
-import { and, applications, companies, desc, eq, inboxMessages, jobs } from "@norinote/db";
+import { and, applications, companies, desc, eq, gte, inboxMessages, jobs, or } from "@norinote/db";
 import {
-  assignInboxAddress, ENVELOPE_TO_HEADER, fromGeneric, fromPostmark, getGmailConnection, getInboxAddress, getInboxSettings, INBOUND_MAX_BYTES, INBOUND_PROVIDERS, saveGmailConnection,
+  ATS_MAIL_DOMAINS, assignInboxAddress, ENVELOPE_TO_HEADER, fromGeneric, fromPostmark, getGmailConnection, getInboxAddress, getInboxSettings, INBOUND_MAX_BYTES, INBOUND_PROVIDERS, REPLY_WINDOW_DAYS, saveGmailConnection,
   InboundTooLargeError, parseMime, receiveInbound, storeInbound, updateInboxSettings, verifyInboundSecret, verifyProviderRequest,
   type InboundEmail, type InboundPayload, type InboundProvider, type InboxMeta, type ReceiveResult,
 } from "@norinote/inbox";
@@ -79,13 +79,36 @@ export function inboxRoutes(ctx: Ctx): Hono<AppEnv> {
     return finish(c, ctx, await storeInbound(db, email, { now: ctx.now() }));
   });
 
-  /** The user's inbound address (created on first call) and their forwarding and retention settings. */
+  /** The user's inbound address (created on first call) and their forwarding and retention settings, plus the sender
+   * domains their mail filter should forward employer replies from (empty until something was submitted). */
   r.get("/address", auth, async (c) => {
     const userId = c.get("user").id;
     const domain = ctx.config.inboundEmailDomain;
     const address = domain ? await assignInboxAddress(db, userId, domain) : await getInboxAddress(db, userId);
-    return c.json({ address, configured: !!domain, settings: await getInboxSettings(db, userId) });
+    return c.json({ address, configured: !!domain, settings: await getInboxSettings(db, userId), replyDomains: await replyDomainsFor(userId) });
   });
+
+  /**
+   * The sender domains a forwarding filter should match for this person: their submitted applications' companies (own
+   * domain or apply-URL host) and the mail domains of those applications' job systems. Sorted, unique; this is a list
+   * of employer mail sources, never anything else read or stored.
+   */
+  async function replyDomainsFor(userId: string): Promise<string[]> {
+    const since = new Date(ctx.now().getTime() - REPLY_WINDOW_DAYS * 86_400_000);
+    const rows = await db.select({ companyDomain: companies.domain, atsType: jobs.atsType, applyUrl: jobs.applyUrl })
+      .from(applications)
+      .innerJoin(jobs, eq(jobs.id, applications.jobId))
+      .innerJoin(companies, eq(companies.id, jobs.companyId))
+      .where(and(eq(applications.userId, userId), or(eq(applications.status, "submitted"), gte(applications.submittedAt, since))))
+      .limit(200);
+    const out = new Set<string>();
+    for (const r of rows) {
+      if (r.companyDomain && r.companyDomain.includes(".")) out.add(r.companyDomain.toLowerCase().replace(/^https?:\/\//, "").split("/")[0]!);
+      try { const host = new URL(r.applyUrl).hostname; if (host.includes(".")) out.add(host.toLowerCase()); } catch { /* no usable host */ }
+      for (const d of ATS_MAIL_DOMAINS[r.atsType] ?? []) out.add(d);
+    }
+    return [...out].sort();
+  }
 
   // ---- connected Gmail (Composio): emailed codes are read from the person's own mailbox while a run waits ----------
   /** Whether Gmail can be connected here, and whether this person has. */

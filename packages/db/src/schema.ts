@@ -393,6 +393,13 @@ export const applications = pgTable("applications", {
   /** The job system confirmed receipt (a `confirmation` mail in the owned inbox). Not an outcome. */
   confirmedAt: ts("confirmed_at"),
   /**
+   * The addresses employer replies may surface at for this application: the one submitted from (the contact email, or
+   * the account email) and the person's Norinote inbox address, each lower-cased with its plus-tag-free variant. Stamped
+   * when the application is submitted; the outcome engine maps forwarded employer mail to applications by matching a
+   * message's recipient headers against these keys (docs/outcomes.md).
+   */
+  replyAddresses: jsonb("reply_addresses").$type<string[]>().notNull().default([]),
+  /**
    * Which tailoring produced the submitted resume, recorded once after submission: `off` (no tailoring report), `v<N>`
    * (tailoring report version N with model rewrites), `v<N>-selection` (selection only, the model was unavailable).
    */

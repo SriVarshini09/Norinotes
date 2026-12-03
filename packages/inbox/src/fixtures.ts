@@ -1,6 +1,6 @@
 /** Sample inbound mail for the tests, written the way the real job systems send it. `{{to}}` is replaced by the test's inbox address. */
 
-const mime = (headers: string[], body: string): string => `${headers.join("\r\n")}\r\n\r\n${body}`.replace(/\r?\n/g, "\r\n");
+export const mime = (headers: string[], body: string): string => `${headers.join("\r\n")}\r\n\r\n${body}`.replace(/\r?\n/g, "\r\n");
 
 export const GREENHOUSE_CODE = mime([
   "From: Acme Robotics via Greenhouse <no-reply@us.greenhouse-mail.io>",

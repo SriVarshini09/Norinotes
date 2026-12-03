@@ -31,6 +31,12 @@ export function senderBase(address: string): string {
 
 const isAtsBase = (base: string): boolean => Object.prototype.hasOwnProperty.call(ATS_SENDERS, base);
 
+/** An address lower-cased; no address, none. Plus tags stay: they may be the application's identity (docs/outcomes.md). */
+export function addressKey(raw: string): string | null {
+  const address = raw.trim().toLowerCase();
+  return address.includes("@") ? address : null;
+}
+
 /** Mail sent by an applicant-tracking system (greenhouse-mail.io, lever.co, ...). */
 export const fromAts = (address: string): boolean => isAtsBase(senderBase(address));
 
@@ -79,6 +85,8 @@ export function senderSpeaksFor(from: { address: string; name: string }, company
 export type AppCandidate = {
   id: string; status: ApplicationStatus; companyName: string; companyDomain: string | null; atsType: AtsType; atsToken: string;
   title: string; applyUrl: string; externalId: string; updatedAt: Date;
+  /** The addresses employer mail may surface at for this application (stamped at submission, docs/outcomes.md). */
+  replyAddresses?: readonly string[];
 };
 
 /**
@@ -99,6 +107,7 @@ export async function loadCandidates(db: Db, userId: string, now: Date): Promise
     .select({
       id: applications.id, status: applications.status, companyName: companies.name, companyDomain: companies.domain, atsType: jobs.atsType,
       atsToken: companies.atsToken, title: jobs.title, applyUrl: jobs.applyUrl, externalId: jobs.externalId, updatedAt: applications.updatedAt,
+      replyAddresses: applications.replyAddresses,
     })
     .from(applications)
     .innerJoin(jobs, eq(jobs.id, applications.jobId))
@@ -106,7 +115,7 @@ export async function loadCandidates(db: Db, userId: string, now: Date): Promise
     .where(and(eq(applications.userId, userId), gte(applications.createdAt, since)));
 }
 
-export type LinkMail = { from: string; fromName: string; subject: string; text: string; links?: readonly string[] };
+export type LinkMail = { from: string; fromName: string; subject: string; text: string; links?: readonly string[]; to?: readonly string[] };
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -126,9 +135,12 @@ function referenceScore(c: AppCandidate, hay: string, links: readonly string[]):
 }
 
 /**
- * How strongly a message points at one application, 0 for none. Sender domain naming the company (or matching its careers
- * or apply domain) 4; the ATS display name naming it 4; a job reference id 5; a board link 3; the subject naming the
- * company 3; the start of the body 2. Plus 1 when the job title appears, plus 1 when the sending ATS is the job's ATS.
+ * How strongly a message points at one application, 0 for none. A job reference id 5; sender domain naming the company
+ * (or matching its careers or apply domain) 4; the ATS display name naming it 4; a board link 3; the subject naming the
+ * company 3; a recipient header naming one of the application's reply keys 3 (the person's own address, stamped at
+ * submission - it says the mail is theirs, never which company); the start of the body 2. Plus 1 when the job title
+ * appears, plus 1 when the sending ATS is the job's ATS. The keys never distinguish two applications that share them
+ * (one mailbox, one address): content still decides, and a tie stays a tie.
  */
 function evidence(c: AppCandidate, email: LinkMail): { score: number; why: string[] } {
   const company = norm(c.companyName);
@@ -137,6 +149,10 @@ function evidence(c: AppCandidate, email: LinkMail): { score: number; why: strin
   const why: string[] = [];
   let score = 0;
   const bump = (s: number, w: string) => { if (s > score) score = s; why.push(w); };
+  if (email.to?.length && c.replyAddresses?.length) {
+    const keys = new Set(c.replyAddresses);
+    if (email.to.some((a) => { const k = addressKey(a); return k !== null && keys.has(k); })) bump(3, "recipient address");
+  }
   if (company.length >= 2 && base && !MAIL_PROVIDERS.has(base) && !isAtsBase(base)) {
     const applyBase = hostBase(c.applyUrl);
     const careers = c.companyDomain ? norm(domainBase(c.companyDomain.toLowerCase().replace(/^https?:\/\//, "").split("/")[0] ?? "")) : "";
@@ -173,7 +189,12 @@ export type LinkResult = {
  */
 export function linkApplication(candidates: readonly AppCandidate[], email: LinkMail, kind: InboxKind): LinkResult {
   const verification = kind === "verification_code";
-  const scored = candidates.map((c) => ({ c, ...evidence(c, email) })).filter((x) => x.score > 0);
+  const keyed = (c: AppCandidate): boolean => {
+    if (!email.to?.length || !c.replyAddresses?.length) return false;
+    const keys = new Set(c.replyAddresses);
+    return email.to.some((a) => { const k = addressKey(a); return k !== null && keys.has(k); });
+  };
+  const scored = candidates.map((c) => ({ c, keyed: keyed(c), ...evidence(c, email) })).filter((x) => x.score > 0);
   if (!scored.length) {
     if (!verification) return { app: null, ambiguous: false, why: [] };
     const ats = atsOfSender(email.from);
@@ -182,9 +203,10 @@ export function linkApplication(candidates: readonly AppCandidate[], email: Link
     return { app: null, ambiguous: waiting.length > 1, why: [] };
   }
   const phase = (c: AppCandidate) => ((verification ? WAITING.includes(c.status) : c.status === "submitted") ? 1 : 0);
-  scored.sort((a, b) => b.score - a.score || phase(b.c) - phase(a.c) || b.c.updatedAt.getTime() - a.c.updatedAt.getTime());
+  // A level score prefers the application whose own reply keys the message is addressed to (a plus tag pins it).
+  scored.sort((a, b) => b.score - a.score || (b.keyed ? 1 : 0) - (a.keyed ? 1 : 0) || phase(b.c) - phase(a.c) || b.c.updatedAt.getTime() - a.c.updatedAt.getTime());
   const [top, second] = scored;
-  const tied = !!second && second.score === top!.score && phase(second.c) === phase(top!.c);
+  const tied = !!second && second.score === top!.score && (second.keyed ? 1 : 0) === (top!.keyed ? 1 : 0) && phase(second.c) === phase(top!.c);
   if (tied && verification) return { app: null, ambiguous: true, why: top!.why };
   return { app: top!.c, ambiguous: tied, why: top!.why };
 }

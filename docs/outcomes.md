@@ -10,7 +10,7 @@ history, summary), `packages/match/src/outcome-learning.ts` (the nudge), `apps/a
 | What happened | Where it comes from | Stored as |
 |---|---|---|
 | recruiter reply, interview/scheduling, rejection, offer | a classified inbox message linked to a submitted application, not spam, from the company or its job system (`meta.trusted`) | `outcomes` row: application_id, kind (`reply`, `interview`, `rejection`, `offer`), at = arrival time, source `inbox`, message_id |
-| the same, arriving at the user's own mailbox | read from their connected Gmail (employer replies, docs/inbox.md), stored as a snippet and recorded the same way; or the user: `POST /api/applications/:id/outcomes` | `outcomes` row, source `inbox` (with message_id) or `manual` |
+| the same, reaching the person by their own mail | forwarded to their Norinote inbox by their own mail filter (below), recorded like any inbound mail; or read from their connected Gmail (docs/inbox.md, the future OAuth path); or the user: `POST /api/applications/:id/outcomes` | `outcomes` row, source `inbox` (with message_id) or `manual` |
 | confirmation of receipt | a linked, trusted `confirmation` message | `applications.confirmed_at` and `receipt.confirmation` (not an outcome) |
 | no response | 30 days after submission with no active outcome | derived on read, never stored |
 
@@ -32,7 +32,48 @@ history, summary), `packages/match/src/outcome-learning.ts` (the nudge), `apps/a
   (200) instead of a second one; a new one answers 201. The application must be submitted (409 otherwise). Every route
   checks ownership: another user's application is a 404.
 
+## The mail branch today: the owned inbox (forwarding)
+
+Employer replies reach Norinote through the person's own mail, not an OAuth grant: a one-time filter in their mailbox
+(sign-in stays theirs) forwards mail from their applications' ATS and company sender domains to their Norinote address.
+The forwarded message arrives at the webhook like any inbound mail - the employer is still the sender, the person's
+mailbox is still the To, and the Norinote address is only the envelope. The Gmail-Composio watcher
+(docs/inbox.md) remains the future OAuth connection; it would plug into the same MailSource seam
+(`packages/match/src/mail-source.ts`: `ownedInboxMailSource` is the live provider, `syncMailSignals` its only writer).
+
+- **The mapping.** Each application is stamped with its reply keys at submission (`applications.reply_addresses`):
+  the address submitted from (the contact email, kept exactly - a plus tag such as `ada+gh7@…` is part of the key) and
+  the person's Norinote inbox address. The inbox keeps each message's recipient headers (`meta.recipients`: envelope
+  first, then To, Cc, Delivered-To, at most 10). Both sides match lower-cased and exact - no plus-tag merging, because
+  the tag can be what pins an application.
+- **When each path runs.** On arrival, `storeInbound` links and records directly, and the `inbox.receive` job
+  (`reprocessMessage`) looks again with the model when the rules were unsure. On every read that needs it,
+  `syncInboxOutcomes` brings `outcomes` back in line with the linked mail, and the MailSource pass
+  (`ownedInboxMailSource` -> `syncMailSignals`) is the catch-up: messages that arrived before the send, mail the first
+  pass could not name, and anything the inbox stored since. Both writers insert one active row per application and
+  kind and give the first message of a kind its `at`; a row written by the MailSource pass gets its message id on the
+  inbox's next own pass (`syncInboxOutcomes`).
+- **Reply-to variations.** Trust is a property of the sending domain, never the local part: `no-reply@acme.com` and
+  `careers@acme.com` pass the same rule (`senderSpeaksFor`), as does the job's own job system (`greenhouse-mail.io`
+  mail for a Greenhouse application). Nothing else changes.
+- **Multiple applications to the same company, and mailbox threads.** The reply keys say whose mailbox a message
+  reached, never which application. When two of the person's applications share the company or its job system, the
+  message itself has to say which one: a job reference id (5), the job title (+1), or a plus-tagged address that only
+  one application is stamped with. A tie nothing names is a guess spelled out: the arrival refuses to record
+  (`recordOutcome` skips a link the linker flagged `ambiguous`), the sync walk-on (`syncInboxOutcomes`' `usable`) and
+  the MailSource pass (`meta.link.ambiguous` / a mapped tie) refuse too - the message stays in the inbox, linked to
+  nothing, and no outcome is invented. The person can add or correct the outcome by hand.
+- **Threads.** A thread forwards one message at a time (each new message triggers the filter), each keeping its own
+  Message-ID, so a retried forward stores once and the first message of a kind still wins. Whole-thread manual forwards
+  reach the person's Nori address with the person as the sender: they are kept but never trusted, so they never record
+  anything. Automatic filter forwarding is the supported path.
+- **Unevidenced stays unclassified.** A forwarded rejection only records when the text parses as a rejection, the
+  sender speaks for the company or job system, the link is unambiguous, and the application is submitted. Otherwise it
+  shows in the inbox unclassified and the person decides.
+
 ## Summary: `GET /api/outcomes/summary`
+
+For the signed-in user only. `overall`, then `bySystem`, `byRoleFamily` (from the title, the same classifier matching uses),
 
 For the signed-in user only. `overall`, then `bySystem`, `byRoleFamily` (from the title, the same classifier matching uses),
 `byFitBand` and `byResume`; each group has:
@@ -113,17 +154,19 @@ PGlite.
 
 ## Mail sources (`MailSource`)
 
-Where mail-derived outcome signals would come from once a provider exists
-(`packages/match/src/mail-source.ts`). `syncMailSignals(db, userId, source)` records a provider's signals into
-`outcomes` with the same rules as every other writer (one active outcome per application and kind, submitted
-applications only, first of a kind wins). Two providers stand today:
+`packages/match/src/mail-source.ts` is the single seam every mail-derived signal reaches `outcomes` through:
+`syncMailSignals(db, userId, source)` records a provider's signals with the rules every writer keeps (one active
+outcome per application and kind, submitted applications only, the first of a kind wins, a kind the person removed
+stays removed). The providers:
 
-- `noMailSource`: the production seam - nothing extra is recorded beyond the owned inbox's own path.
-- `fixtureMailSource`: replays recorded signals, for tests and the smoke benchmark, through the exact function the real
-  provider will call.
+- `ownedInboxMailSource` (mail-source-inbox.ts): the live provider - employer replies arriving at the person's
+  Norinote address by their own mail filter (see "The mail branch today" above). Wired into every outcomes read next
+  to `syncInboxOutcomes`.
+- `noMailSource`: a provider that yields nothing (kept for tests and as the unconnected state).
+- `fixtureMailSource`: replays recorded signals for tests and the smoke benchmark, through the same writer.
 
-The real provider is the connected-Gmail employer-replies watcher (blocked on the person's Google OAuth client). When it
-lands it adapts to `MailSource` and the wiring is one call site.
+The connected-Gmail employer-replies watcher (docs/inbox.md) stays reserved as the future OAuth provider (Prem, no
+Gmail tokens): it would adapt to the same `MailSource`, and the wiring is one call site.
 
 ## Conversion segments: `GET /api/outcomes/conversion`
 
