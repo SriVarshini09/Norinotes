@@ -1094,7 +1094,7 @@ export function NoriV2() {
           setup, and can be undone.
         </p>
       </PageHead>
-      <div className="flex flex-col gap-4 laptop:grid laptop:grid-cols-[minmax(0,1fr)_340px] laptop:items-start laptop:gap-6">
+      <div className="flex flex-col gap-4 laptop:grid laptop:grid-cols-[minmax(0,1fr)_340px] laptop:grid-rows-[auto_1fr] laptop:items-start laptop:gap-6">
         <SetupCard setup={setup} prefill={prefill} onChanged={refreshSetup} />
         <section
           aria-labelledby="chat-title"
