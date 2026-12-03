@@ -1,6 +1,6 @@
 import { bannedIn, boilerplateIn, isStrongVerb, isWeakVerb, openerTense, openingWord, sameVerb, tackedOnPhrases } from "./phrases.js";
 import { releaseYearOf } from "./release-years.js";
-import { containsPhrase } from "./key-phrases.js";
+import { containsPhrase } from "@norinote/shared";
 import { sharesFact } from "./facts.js";
 import { COMMON_TECH_TERMS, TITLE_WORDS, containsTerm, countTerm, findTerms, mentionsSkill, numbersIn, sameSkill, tokensOf, uniq, wordCount } from "./text.js";
 

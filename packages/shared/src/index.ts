@@ -8,5 +8,5 @@ export * from "./work-auth.js";
 export * from "./profile.js";
 export * from "./skip-companies.js";
 export * from "./inbox.js";
-export * from "./inbox.js";
 export * from "./text-hygiene.js";
+export * from "./key-phrases.js";

@@ -1,6 +1,6 @@
 import type { CareerPoint, FitMapEntry, JobSpec } from "@norinote/shared";
 import { canonicalTerm } from "./aliases.js";
-import { containsPhrase, keyPhraseOf, softOf, SOFT_BEHAVIOURS } from "./key-phrases.js";
+import { containsPhrase, keyPhraseOf, softOf, SOFT_BEHAVIOURS } from "@norinote/shared";
 import { verbLemma } from "./phrases.js";
 import { findTerms, mentionsName, mentionsSkill, norm } from "./text.js";
 import type { CoverageScore, ResumeContent } from "./types.js";

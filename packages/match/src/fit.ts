@@ -1,4 +1,5 @@
 import type { FitMapEntry } from "@norinote/shared";
+import { softOf, keyPhraseOf, SOFT_BEHAVIOURS, containsPhrase } from "@norinote/shared";
 import { calibrateFit } from "./calibration.js";
 import type { StoredJobSpec } from "./understand.js";
 import { familyYears, seniorityFit, titleAlignment, type MatchTarget, type SeniorityFit } from "./alignment.js";
@@ -39,9 +40,13 @@ export type Requirement = {
   /** Canonical skill keys the requirement is about; empty for a purely descriptive requirement. */
   skills: string[];
   years: number | null;
+  /** The posting's own key phrase for a descriptive requirement, lead-ins removed; null for term requirements. */
+  keyPhrase?: string | null;
+  /** The behaviour class a descriptive requirement asks for (key into SOFT_BEHAVIOURS), or null. */
+  soft?: string | null;
 };
 
-export type FitEvidence = "exact" | "related" | "semantic" | "words" | "none";
+export type FitEvidence = "exact" | "related" | "semantic" | "words" | "behaviour" | "none";
 
 // ---- evidence from words ------------------------------------------------------------------------------------------------
 //
@@ -187,15 +192,26 @@ export function buildRequirements(spec: StoredJobSpec, skills: SkillMap = DEFAUL
   const out: Requirement[] = [];
   const named = new Set<string>();
   const add = (text: string, mustHave: boolean, fallbackWeight: number) => {
-    const found = findSkillsInText(text, skills);
+    let found = findSkillsInText(text, skills);
+    // A phrase requirement that names a skill the spec lists anyway ("Deep experience with Go") carries that seed: the
+    // posting's own vocabulary speaks for the requirement even where the finder would not resolve it from prose.
+    if (found.length === 0) {
+      const lower = text.toLowerCase();
+      found = spec.skills
+        .filter((s) => namedInTexts(s.name, [lower]) || lower.includes(s.name.toLowerCase()))
+        .map((s) => canonicalSkill(s.name, skills))
+        .filter((k, i, a) => k && a.indexOf(k) === i);
+    }
     // A certificate or degree the hire may obtain later ("ACLS within 6 months of hire") is not a must-have today.
     const postHire = POST_HIRE.test(text);
     const parsed = postHire ? null : /(\d{1,2})\s*\+?\s*(?:years?|yrs?)\b/i.exec(text);
     const years = parsed ? Number(parsed[1]) : (found.length === 1 && !postHire ? (specYears.get(found[0]!) ?? null) : null);
     for (const f of found) named.add(f);
     const weight = clamp(weights[text] ?? fallbackWeight);
+    const soft = softOf(text);
     out.push({
       text, mustHave: mustHave && !postHire, weight: postHire ? Math.min(weight, DEFAULT_NICE_WEIGHT) : weight, skills: found, years: years && years > 0 ? years : null,
+      keyPhrase: keyPhraseOf(text, soft), soft: soft?.key ?? null,
     });
   };
   for (const t of spec.mustHaves) add(t, true, DEFAULT_MUST_WEIGHT);
@@ -209,6 +225,7 @@ export function buildRequirements(spec: StoredJobSpec, skills: SkillMap = DEFAUL
     out.push({
       // Known skills by their canonical name; others as the posting wrote them, so acronyms (BLS, ACLS) stay recognisable.
       text: skills.display.has(key) ? skillDisplayName(key, skills) : s.name.trim(), mustHave: s.required, weight: s.required ? 0.8 : 0.3, skills: [key], years: years && years > 0 ? years : null,
+      keyPhrase: null, soft: null,
     });
   }
   // Keep the heaviest when a posting is very long: must-haves first, then by weight.
@@ -287,7 +304,12 @@ function certificationSkillRelevance(req: Requirement, p: EvidencePoint, skills:
   return { relevance, viaSkill };
 }
 
-type PointMatch = { point: EvidencePoint; relevance: number; via: FitEvidence; viaSkill: string | null };
+/** The text of a point that the descriptive-requirement rules read (metrics carry the numbers - "team of 8"). */
+export function pointCorpusForPhrases(p: Pick<EvidencePoint, "title" | "org" | "text" | "skills" | "metrics">): string {
+  return [p.title, p.org ?? "", p.text, p.skills.join(" "), ...Object.values(p.metrics ?? {}).map((m) => String(m))].filter(Boolean).join("\n");
+}
+
+type PointMatch = { point: EvidencePoint; relevance: number; via: FitEvidence; viaSkill: string | null; sim?: number };
 
 function matchPoint(req: Requirement, p: EvidencePoint, vector: number[] | undefined, skills: SkillMap): PointMatch {
   let relation = 0;
@@ -303,12 +325,50 @@ function matchPoint(req: Requirement, p: EvidencePoint, vector: number[] | undef
     const c = certificationSkillRelevance(req, p, skills);
     if (c.relevance > relation) { relation = c.relevance; viaSkill = c.viaSkill; }
   }
-  const semantic = vector && p.embedding ? similarityToRelevance(cosine(vector, p.embedding)) : 0;
+  // Every requirement also gets the phrase path as a fallback (the behaviour the requirement asks for, the posting's
+  // own key phrase, at least two of its own nouns in the point, or a semantic match); the best route wins, so a
+  // seeded requirement that the alias ladder answered stays exact, and one the ladder cannot see (an ESCO concept the
+  // candidate's points never name) is still readable.
+  const phrase = phraseMatch(req, p, vector);
+  const sim = vector && p.embedding ? cosine(vector, p.embedding) : undefined;
+  const semantic = sim != null ? similarityToRelevance(sim) : 0;
   const byWords = relation < 1 ? wordRelevance(requirementWords(req.text), p, req.text) : 0;
-  if (relation === 0 && semantic === 0 && byWords === 0) return { point: p, relevance: 0, via: "none", viaSkill: null };
-  if (relation >= semantic && relation >= byWords) return { point: p, relevance: relation, via: relation === 1 ? "exact" : "related", viaSkill };
-  if (byWords > semantic) return { point: p, relevance: byWords, via: "words", viaSkill: null };
-  return { point: p, relevance: semantic, via: "semantic", viaSkill: null };
+  type Candidate = { relevance: number; via: FitEvidence; viaSkill: string | null; sim?: number };
+  const items: Array<Candidate | null> = [
+    { relevance: relation, via: (relation === 1 ? "exact" : "related") as FitEvidence, viaSkill },
+    phrase && phrase.relevance > 0 ? { relevance: phrase.relevance, via: phrase.via, viaSkill: null, sim: phrase.sim } : null,
+    { relevance: byWords, via: "words" as FitEvidence, viaSkill: null },
+    { relevance: semantic, via: "semantic" as FitEvidence, viaSkill: null, sim },
+  ];
+  const best = items.filter((x): x is Candidate => x != null).sort((a, b) => b.relevance - a.relevance)[0];
+  if (!best || best.relevance <= 0) return { point: p, relevance: 0, via: "none", viaSkill: null };
+  return { point: p, relevance: best.relevance, via: best.via, viaSkill: best.viaSkill ?? null, sim: best.sim };
+}
+
+/** Behaviour verbs and filler nouns that do not anchor a descriptive requirement on their own. */
+const PHRASE_STOPLIST = new Set(("partner partners partnered partnering collaborating collaborat communicate communicated communication communicating " +
+  "explain explaining writing wrote written verbal presenting present stakeholder stakeholders coordinating coordinate " +
+  "ownership owning owned account able ability comfortable running run working work building build built leading lead " +
+  "track record shipping ship shipped keeping keep kept narrating breaking broke").split(" "));
+
+/** The behaviour, key phrase, noun anchors, or semantic overlap that evidence a descriptive requirement in one point. */
+function phraseMatch(req: Requirement, p: EvidencePoint, vector: number[] | undefined): PointMatch | null {
+  const corpus = pointCorpusForPhrases(p);
+  const lower = corpus.toLowerCase();
+  if (req.soft) {
+    const b = SOFT_BEHAVIOURS.find((x) => x.key === req.soft);
+    if (b && b.evidence.test(corpus)) return { point: p, relevance: 0.8, via: "behaviour", viaSkill: null };
+  }
+  if (req.keyPhrase && containsPhrase(corpus, req.keyPhrase)) return { point: p, relevance: 0.75, via: "words", viaSkill: null };
+  let anchors = 0;
+  for (const w of requirementWords(req.text)) {
+    if (w.startsWith("!") || PHRASE_STOPLIST.has(w)) continue;
+    if (lower.includes(w) || lower.includes(w.replace(/ing$/, ""))) anchors++;
+  }
+  const sim = vector && p.embedding ? cosine(vector, p.embedding) : null;
+  if (anchors >= 2) return { point: p, relevance: 0.6, via: "words", viaSkill: null, sim: sim ?? undefined };
+  if (sim != null && sim >= 0.45) return { point: p, relevance: Math.min(0.85, 0.5 + (sim - 0.45) * 7), via: "semantic", viaSkill: null, sim };
+  return null;
 }
 
 const where = (p: EvidencePoint) => `${p.title}${p.org ? ` at ${p.org}` : ""}`;
@@ -351,7 +411,11 @@ export function scoreRequirement(req: Requirement, points: readonly EvidencePoin
 }
 
 function noteFor(req: Requirement, s: RequirementScore): string {
-  if (!s.best) return "No matching experience found.";
+  if (!s.best) {
+    return req.soft != null || req.keyPhrase != null
+      ? `Nothing in your history shows this yet.`
+      : "No matching experience found.";
+  }
   const years = s.yearsOfEvidence >= 0.5 ? `, about ${round(s.yearsOfEvidence, 1)} years` : "";
   const m = s.best;
   if (m.via === "exact") return `${req.text}: ${where(m.point)}${years}.`;

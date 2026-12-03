@@ -63,7 +63,8 @@ relabeled fixture before any model spend). No real posting text, company or pers
 Run reports: `calibration-run1.md` (the original labels, kept as history - its below-floor-strong finding
 overstated scorer error because of the label gaps), `calibration-run2.md` (relabeled fixture, corrected
 point-skill canonicalization, 10% below-floor residual) and `fit-benchmark-run2.md` (hand set with
-canonicalized points; run1 baseline in `fit-benchmark-run1.md`). The tracer and its analysis:
+canonicalized points; run1 baseline in `fit-benchmark-run1.md`), `fit-benchmark-run3.md` (the rescored
+Phase-2 evidence path against that baseline). The tracer and its analysis:
 `score-trace.mts` -> `score-root-cause-m1.md`, `score-root-cause-m2.md`.
 
 ## The fit benchmark (`scripts/eval/fit-benchmark.mts`)

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { CareerPoint, FitMapEntry, JobSpec } from "@norinote/shared";
 import { buildEvidence, buildRequirements, bulletSupports, coverageScore, requirementShown } from "./evidence.js";
 import { SPEC } from "./test-fixtures.js";
-import { containsPhrase, keyPhraseOf } from "./key-phrases.js";
+import { containsPhrase, keyPhraseOf } from "@norinote/shared";
 import type { ResumeContent } from "./types.js";
 
 const pt = (id: string, p: Partial<CareerPoint> & Pick<CareerPoint, "kind" | "title">): CareerPoint => ({

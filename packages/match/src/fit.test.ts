@@ -185,3 +185,65 @@ describe("scoreFit", () => {
     expect(bare.reasons.length).toBeGreaterThanOrEqual(2);
   });
 });
+
+describe("descriptive requirements: the phrase evidence path", () => {
+  const opts = { now: NOW };
+  it("classifies a partnering requirement as the stakeholder behaviour and evidences it", () => {
+    const built = buildRequirements(baseSpec({ mustHaves: ["Comfortable partnering directly with engineering and design"] }));
+    expect(built[0]!.soft).toBe("stakeholders");
+    const r = built[0]!;
+    const partner = point({ title: "Product Manager", text: "Run the trio with engineering and design; shipped the assistant end to end." });
+    const quiet = point({ title: "Data Analyst", text: "Built the dashboard SQL models." });
+    const scored = scoreRequirement(r, [partner, quiet], undefined, opts);
+    expect(scored.best?.via).toBe("behaviour");
+    expect(scored.score).toBeGreaterThan(0.6);
+    const solo = scoreRequirement(r, [quiet], undefined, opts);
+    expect(solo.best).toBeNull();
+    expect(solo.score).toBe(0);
+  });
+
+  it("credits the posting's own key phrase or two of its nouns in a point, not topic similarity alone", () => {
+    const r = req({ text: "Experience running usability research sessions", skills: [] });
+    const shows = point({ title: "Product Designer", text: "I run moderated usability sessions with five users before every release." });
+    const scored = scoreRequirement(r, [shows], undefined, opts);
+    expect(scored.best?.via).toBe("words");
+    expect(scored.score).toBeGreaterThanOrEqual(0.5);
+    const elsewhere = point({ title: "Product Designer", text: "Drew every flow in Figma and shipped it." });
+    expect(scoreRequirement(r, [elsewhere], undefined, opts).best).toBeNull();
+  });
+
+  it("evidences a mentoring requirement through the behaviour, even when similarity is only partial", () => {
+    const built = buildRequirements(baseSpec({ mustHaves: ["Experience mentoring mid-level engineers"] }));
+    expect(built[0]!.soft).toBe("mentoring");
+    const mentor = point({ text: "Ran the twice-weekly review clinic and mentored two engineers through promotion." });
+    const r = built[0]!;
+    const scored = scoreRequirement(r, [mentor], undefined, opts);
+    expect(scored.best?.via).toBe("behaviour");
+    expect(scored.score).toBeGreaterThan(0.6);
+  });
+
+  it("scales a stated minimum by the depth of the tenure shown", () => {
+    const r = req({ text: "4+ years of backend engineering experience", skills: [], years: 4 });
+    const shortStints = point({ startDate: "2024-03", endDate: null, text: "Backend engineering in Go; owned the pricing service end to end.", skills: ["go"] });
+    const scored = scoreRequirement(r, [shortStints], undefined, opts);
+    expect(scored.score).toBeGreaterThanOrEqual(0.55);
+    expect(scored.score).toBeLessThan(0.8);
+    expect(scored.yearsOfEvidence).toBeGreaterThan(0);
+    expect(scored.yearsOfEvidence).toBeLessThan(4);
+  });
+
+  it("leaves undated licence evidence at full weight instead of reading it as zero tenure", () => {
+    const r = req({ text: "2+ years of acute care nursing experience", skills: [], years: 2 });
+    const resumeLine = point({ kind: "resume", title: "your resume", text: "Six years of medical-surgical nursing and acute care.", startDate: null, endDate: null });
+    const scored = scoreRequirement(r, [resumeLine], undefined, opts);
+    expect(scored.score).toBeGreaterThan(0.4);
+  });
+
+  it("records an unmatched descriptive requirement clearly in the fit map note", () => {
+    const spec = baseSpec({ mustHaves: ["Comfortable narrating outages and writing postmortems"] });
+    const out = scoreFit({ spec, points: [point({ title: "Backend Engineer", text: "Wrote Go services for the ingest edge." })], now: NOW });
+    const row = out.fitMap.find((e) => e.requirement === "Comfortable narrating outages and writing postmortems")!;
+    expect(row.evidence).toBe("none");
+    expect(row.note).toMatch(/Nothing in your history shows this yet/);
+  });
+});

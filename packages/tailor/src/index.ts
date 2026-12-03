@@ -21,7 +21,7 @@ export { ALIAS_GROUPS, aliasGroupOf, canonicalTerm, acronymPair } from "./aliase
 export { BANNED_PHRASES, STRONG_VERBS, WEAK_VERBS, bannedIn, boilerplateIn, tackedOnPhrases, sameVerb, isStrongVerb, isWeakVerb } from "./phrases.js";
 export { cleanTitle, roleFamily, roleHead, roleNoun, summarySkills, cleanStrength } from "./summary.js";
 export { RELEASE_YEARS, releaseYearOf } from "./release-years.js";
-export { SOFT_BEHAVIOURS, keyPhraseOf, softOf, containsPhrase } from "./key-phrases.js";
+export { SOFT_BEHAVIOURS, keyPhraseOf, softOf, containsPhrase } from "@norinote/shared";
 export { closeSharedBrowser, chromiumInstalled } from "./browser.js";
 export { FONT_IDS } from "./fonts.js";
 export type * from "./types.js";

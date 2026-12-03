@@ -24,13 +24,21 @@ export const SOFT_BEHAVIOURS: readonly SoftBehaviour[] = [
     evidence: /\bown(?:ed|s|ing|ership)?\b|\bowner\b|\baccountable\b/i,
   },
   {
+    key: "communication", req: /\bcommunicat\w*|\bwritten\b|\bverbal\b|\bexplaining\b|\bpresenting\b/i, phrase: null,
+    evidence: /\bwrote\b|\bwritten\b|\bwrite\w*|\bdocs?\b|\bdocument\w*|\brelease notes\b|\bdecision log\b|\bspecs?\b|\bpresent(?:ed|s|ing)?\b|\bnarrat\w*|\brunbooks?\b/i,
+  },
+  {
+    key: "reliability", req: /\bon[- ]?call(?:\s+\w+){0,2}\s+(?:rotat\w*|coverage|pages?)\b|\bcarry(?:ing)? the pager\b|\bpostmortem\w*|\bincident\w* (?:response|management|reviews?)\b|\bnarrat\w* outages?\b|\boutage\w*\b|\breliabilit\w*\b|\bpage[d]?\b|\bpager\b/i, phrase: null,
+    evidence: /\bon[- ]?call\b|\bpager\b|\bpage[d]?\b|\bincident\w*|\boutage\w*|\bpostmortem\w*|\berror budgets?\b|\buptime\b|\bsla\b/i,
+  },
+  {
     key: "startup", req: /\bstart-?ups?\b|\bhigh[- ]growth\b|\bearly[- ]stage\b|\bfast[- ]paced\b|\bscrappy\b/i, phrase: null,
     evidence: /\bstart-?ups?\b|\bseed[- ]stage\b|\bseries [a-d]\b|\bearly[- ]stage\b|\bfounding\b|\bhigh[- ]growth\b|\bfirst (?:engineer|hire|designer|product manager|pm)\b|\bfast[- ]paced\b/i,
   },
   {
-    key: "stakeholders", req: /\bstakeholders?\b|\bcross[- ]functional\b|\bpartner(?:ing)? with\b|\bcollaborat\w*/i,
+    key: "stakeholders", req: /\bstakeholders?\b|\bcross[- ]functional\b|\bpartner(?:ing)?(?:\s+\w+){0,2}\s+with\b|\bcollaborat\w*/i,
     phrase: /\bcross[- ]functional\b|\b(?:[a-z]+\s+)?stakeholders?\b/i,
-    evidence: /\bstakeholders?\b|\bcross[- ]functional\b|\bpartner(?:ed|s)? with\b|\bwork(?:ed|s)? closely with\b|\bcoordinat\w* with\b|\bcollaborat\w* with\b|\bpresent(?:ed|s)? to\b|\bwith (?:engineering|design|product|sales|finance|marketing|legal|operations|cardiology|physicians|supply chain)\b/i,
+    evidence: /\bstakeholders?\b|\bcross[- ]functional\b|\bpartner(?:ed|s|ing)?\b(?:\s+\w+){0,2}\s+with\b|\bwork(?:ed|s)? closely with\b|\bcoordinat\w* with\b|\bcollaborat\w* with\b|\bpresent(?:ed|s)? to\b|\bwith (?:engineering|design|product|sales|finance|marketing|legal|operations|clinical|physicians|supply chain)\b/i,
   },
   {
     key: "self-driven", req: /\bself[- ](?:driven|directed|motivated|starter)\b|\bautonom\w*|\bagency\b|\btake initiative\b/i,

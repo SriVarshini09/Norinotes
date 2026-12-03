@@ -85,9 +85,18 @@ const RULES: Rule[] = [
 
 const SOFTWARE_FALLBACK = /\b(?:engineer|engineers|engineering|developer|developers|programmer|swe|technical staff|software|architect|sre|devops|tech lead|technical lead|sdet|qa engineer)\b/;
 
-export function roleFamilyOf(title: string): RoleClass {
+/**
+ * The role's head-noun part of the title: everything before the first qualifier marker (comma, semicolon, slash, parens,
+ * pipe, or a spaced dash). Domain words in the qualifier - the product line, the team, the market - say what the role
+ * is about, not what kind of work it is ("Senior Product Manager, AI-Driven Sales Solutions" is a product job).
+ */
+export function roleHeadNoun(title: string): string {
+  const m = /^([\s\S]*?)(?:\s*[,;|/()]\s*|\s+-\s+|\s+—\s+|\s+–\s+)(.*)$/.exec(title.trim());
+  return (m?.[1] ?? title).trim();
+}
+
+function classify(title: string, seniority: RoleSeniority): RoleClass {
   const t = normalize(title);
-  const seniority: RoleSeniority = seniorityFromTitle(title) ?? "unknown";
   const software = (): RoleClass => ({ family: "software_engineering", subfamily: softwareSubfamily(t), specialty: null, seniority });
   const of = (family: RoleFamily): RoleClass => ({
     family, subfamily: null, seniority,
@@ -99,6 +108,26 @@ export function roleFamilyOf(title: string): RoleClass {
   for (const [re, family] of RULES) if (re.test(t)) return of(family);
   if (SOFTWARE_FALLBACK.test(t)) return software();
   return of("unknown");
+}
+
+export function roleFamilyOf(title: string): RoleClass {
+  const seniority: RoleSeniority = seniorityFromTitle(title) ?? "unknown";
+  // The role's own words decide the family; the qualifier tail only speaks when the head alone says nothing we know
+  // ("Manager, Product"). Domain words in the tail are the product line, not the function, so a head that names a
+  // family wins ("Senior Product Manager, AI-Driven Sales Solutions" is a product job). Subfamily and specialty still
+  // read the full title, because the tail can carry the craft ("Software Engineer, Backend" is backend work).
+  const head = roleHeadNoun(title);
+  const h = normalize(head);
+  const full = classify(title, seniority);
+  if (h && h !== normalize(title)) {
+    const cls = classify(head, seniority);
+    if (cls.family !== "unknown") {
+      // One legacy convention stays: a growth tail on a product title is a marketing-family seat (a growth PM).
+      if (cls.family === "product" && /\bgrowth\b/.test(normalize(title))) return full;
+      return { ...cls, subfamily: full.subfamily ?? cls.subfamily, specialty: full.specialty ?? cls.specialty };
+    }
+  }
+  return full;
 }
 
 /** Nursing, physicians, therapists, pharmacy, technologists, care support, dental and behavioural health are different jobs. */

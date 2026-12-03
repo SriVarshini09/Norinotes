@@ -71,6 +71,24 @@ describe("roleFamilyOf", () => {
     expect(c.subfamily).toBe(subfamily);
   });
 
+  it("reads the role's head noun, not the domain words in the qualifier tail (calibration-run1)", () => {
+    const cases: Array<[string, string]> = [
+      ["Senior Product Manager, AI-Driven Sales Solutions", "product"],
+      ["Senior Frontend Engineer, AI-Driven Sales Products", "software_engineering"],
+      ["Software Engineer, Marketing Cloud", "software_engineering"],
+      ["Product Manager, Patient Engagement", "product"],
+      ["Product Manager, Growth", "marketing"], // the legacy reading stays: a growth PM is a marketing-family seat
+      ["Staff Software Engineer, Payments Platform", "software_engineering"],
+    ];
+    for (const [title, family] of cases) expect(roleFamilyOf(title).family, title).toBe(family);
+  });
+
+  it("keeps the tail's craft when the head is generic", () => {
+    expect(roleFamilyOf("Software Engineer, Backend").subfamily).toBe("backend");
+    expect(roleFamilyOf("Engineering Manager, Data Platform").subfamily).toBe("data_ml");
+    expect(roleFamilyOf("Frontend Engineer, Payments").subfamily).toBe("frontend");
+  });
+
   it("reads seniority from the title", () => {
     expect(roleFamilyOf("Senior Frontend Engineer").seniority).toBe("senior");
     expect(roleFamilyOf("Staff Software Engineer").seniority).toBe("staff");
