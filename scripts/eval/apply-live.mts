@@ -24,7 +24,11 @@ import { seedApplicant, APPLICANT_PROFILE } from "./lib/applicant.js";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
 loadDotEnv(path.join(root, ".env"));
-delete process.env.ALLOW_REAL_SUBMIT; // never a real submission from this script
+// This harness is dry-run only: it refuses to run with a real submission allowed, rather than switching it off.
+if (process.env.ALLOW_REAL_SUBMIT) {
+  console.error("Refusing to run: ALLOW_REAL_SUBMIT is set, and the verify harness never submits.");
+  process.exit(2);
+}
 process.env.AI_DAILY_TOKEN_BUDGET = "0";
 const args = process.argv.slice(2);
 const opt = (n: string, d?: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d; };
@@ -33,8 +37,12 @@ const ONLY = new Set((opt("only", "greenhouse,lever,ashby") ?? "").split(","));
 const outJson = path.resolve(root, opt("json", "scripts/eval/results/apply-live-run1.json")!);
 const samples = path.join(root, "data", "samples", "apply");
 const ledger = new Ledger(path.join(here, "results", "apply-spend-ledger.json"), 0.30);
-const real = getProvider();
-if (real.name === "openai") { setProvider(instrumentProvider(real, ledger)); ledger.phase = "live"; }
+try {
+  const real = getProvider();
+  if (real.name === "openai") { setProvider(instrumentProvider(real, ledger)); ledger.phase = "live"; }
+} catch {
+  // No model key: the rule-based fallbacks answer everything, which is the no-model mode these runs measure.
+}
 
 type Target = { ats: "greenhouse" | "lever" | "ashby"; company: string; jobId: string; url: string; title: string; id: string };
 const manifest = JSON.parse(readFileSync(path.join(root, "packages/apply/src/fixtures/forms/manifest.json"), "utf8")) as Target[];
@@ -45,6 +53,15 @@ const PICK: Record<Target["ats"], string[]> = {
   ashby: ["ashby-ramp-34413f8d", "ashby-notion-1fc309c8", "ashby-linear-d3bc1ced"],
 };
 const DRIVER = { greenhouse: greenhouseDriver, lever: leverDriver, ashby: ashbyDriver };
+
+// Fresh postings from a targets file (scripts/verify/*-targets.mts) instead of the fixture manifest.
+type FreshTarget = { ats?: Target["ats"]; company: string; token: string; id: string; title: string; url: string };
+const targetsFile = opt("targets");
+const freshTargets: Target[] = targetsFile
+  ? (JSON.parse(readFileSync(targetsFile, "utf8")) as FreshTarget[])
+      .filter((t) => !PICK_ONLY || PICK_ONLY.includes(`${t.token}-${t.id}`) || PICK_ONLY.includes(t.id))
+      .map((t) => ({ ats: t.ats ?? (ONLY.size === 1 ? [...ONLY][0] as Target["ats"] : "greenhouse"), company: t.company, jobId: t.token, url: t.url, title: t.title, id: `${t.token}-${t.id}` }))
+  : [];
 
 async function ensureJob(db: Db, t: Target): Promise<string> {
   const name = t.company.replace(/^\w/, (c) => c.toUpperCase());
@@ -66,8 +83,11 @@ async function main() {
   try {
     for (const ats of ["greenhouse", "lever", "ashby"] as const) {
       if (!ONLY.has(ats)) continue;
-      for (const id of PICK[ats].filter((x) => !PICK_ONLY || PICK_ONLY.includes(x))) {
-        const t = manifest.find((m) => m.id === id);
+      const picks: string[] = freshTargets.length
+        ? freshTargets.filter((t) => t.ats === ats).map((t) => t.id)
+        : PICK[ats].filter((x) => !PICK_ONLY || PICK_ONLY.includes(x));
+      for (const id of picks) {
+        const t = freshTargets.length ? freshTargets.find((m) => m.id === id)! : manifest.find((m) => m.id === id);
         if (!t) continue;
         const jobId = await ensureJob(db, t);
         const app = await createApplication(db, userId, jobId);

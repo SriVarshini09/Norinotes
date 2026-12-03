@@ -1,0 +1,53 @@
+# Eval and verification harness
+
+Scripts that measure what Norinote actually does against live public job boards, without ever submitting an
+application. The run reports in this folder (apply-run1.md, ashby-run1.md, …) were produced with them.
+
+Everything here is dry-run only. Every script refuses to start when `ALLOW_REAL_SUBMIT` is set, rather than switching
+it off: the harness measures prepare, decisions and fills up to the click, and submission is not part of what it does.
+No model key is needed — without one the rule-based fallbacks answer everything, which is the mode these runs measure.
+
+## The verification harness (`scripts/verify/`)
+
+Used for the cross-ATS end-to-end verification (PRE-55 / NORI-26, report in the Captain drive at
+`reports/NORI-26.md`). Pick fresh postings, decide on them through the real pipeline, fill them on the live page.
+
+1. **Pick targets** — a `*-targets.mts` script reads public boards and writes a targets JSON:
+
+   ```
+   npx tsx scripts/verify/greenhouse-targets.mts [count=34] [out=greenhouse-targets.json] [--shuffle]
+   ```
+
+   Greenhouse boards from `BOARD_REGISTRY` first, then the open-ats-feed seed list, one board at a time with a 1.5 s
+   gap (our User-Agent, robots.txt and Crawl-delay obeyed). Keeps postings published in the last 7 days whose location
+   is US, at most 2 per company.
+
+2. **Decide** — run the real decision pipeline (heuristic specs, `matchNewJobs`, `decideApplies`) over a targets file
+   on a throwaway PGlite database, and record for every posting why it got the action it got — the decision's own
+   reasons, the matcher's gate reasons, or the fit floor:
+
+   ```
+   npx tsx scripts/verify/verify-decisions.mts --system greenhouse|lever|ashby|workday|careers --targets t.json --out d.json
+   ```
+
+   Greenhouse, Lever and Ashby postings get their real description text from the same public APIs the target pickers
+   read (polite gaps); Workday and careers-site targets have titles and locations only, so their specs are thinner on
+   purpose.
+
+3. **Fill live** — `scripts/eval/apply-live.mts` takes a targets file instead of the fixture manifest:
+
+   ```
+   npx tsx scripts/eval/apply-live.mts --targets t.json [--only greenhouse,lever,ashby] [--ids token-id,...]
+   ```
+
+   Prepare (schema, recipe, plan, tailored resume) and fill run for real against the live pages; the run stops before
+   submit. The fictional Test Applicant is the only applicant.
+
+The two outputs are joined by target id (`token-jobid`): `verify-decisions` says what the pipeline would do, the
+apply-live run says what filling actually looks like.
+
+## Older eval scripts (`scripts/eval/`)
+
+`apply-live.mts` and the fixture-based runs predate the verify harness; `*-live.mts`/`*-targets.mts` pairs per system
+(Lever, Ashby, Workday, careers-site) measure one system at a time the same way. `apply.mts` replays recorded forms.
+Spend for model calls is capped by the ledger in `scripts/eval/lib/spend.ts`.
