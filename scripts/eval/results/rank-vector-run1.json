@@ -1,0 +1,2459 @@
+{
+  "generatedAt": "2026-12-03T07:08:06.579Z",
+  "tag": "run1",
+  "texts": 6030,
+  "rows": [
+    {
+      "posting": "fb-001",
+      "label": "strong",
+      "full": 0.592844068185378,
+      "recent": 0.5810664425078612
+    },
+    {
+      "posting": "fb-001",
+      "label": "plausible",
+      "full": 0.5985397645593811,
+      "recent": 0.5992048601373025
+    },
+    {
+      "posting": "fb-001",
+      "label": "weak",
+      "full": 0.36219326466241936,
+      "recent": 0.33825043420485335
+    },
+    {
+      "posting": "fb-001",
+      "label": "irrelevant",
+      "full": 0.25803208550322426,
+      "recent": 0.23905653930672618
+    },
+    {
+      "posting": "fb-002",
+      "label": "strong",
+      "full": 0.663193206551341,
+      "recent": 0.6587388332468271
+    },
+    {
+      "posting": "fb-002",
+      "label": "plausible",
+      "full": 0.5987349531120078,
+      "recent": 0.5989218889198388
+    },
+    {
+      "posting": "fb-002",
+      "label": "weak",
+      "full": 0.5840408709956841,
+      "recent": 0.6049265876661806
+    },
+    {
+      "posting": "fb-002",
+      "label": "irrelevant",
+      "full": 0.4035249686485424,
+      "recent": 0.393721559854005
+    },
+    {
+      "posting": "fb-003",
+      "label": "strong",
+      "full": 0.6613684639049279,
+      "recent": 0.6512012245623702
+    },
+    {
+      "posting": "fb-003",
+      "label": "plausible",
+      "full": 0.6297050170948442,
+      "recent": 0.6192773803566
+    },
+    {
+      "posting": "fb-003",
+      "label": "weak",
+      "full": 0.41278068708407156,
+      "recent": 0.4341522471703732
+    },
+    {
+      "posting": "fb-003",
+      "label": "irrelevant",
+      "full": 0.44122592399411437,
+      "recent": 0.4246760090884261
+    },
+    {
+      "posting": "fb-004",
+      "label": "strong",
+      "full": 0.6907788536696633,
+      "recent": 0.6915236920448756
+    },
+    {
+      "posting": "fb-004",
+      "label": "plausible",
+      "full": 0.5832183413179359,
+      "recent": 0.5790882909562404
+    },
+    {
+      "posting": "fb-004",
+      "label": "weak",
+      "full": 0.5804290033584294,
+      "recent": 0.5804290033584294
+    },
+    {
+      "posting": "fb-004",
+      "label": "irrelevant",
+      "full": 0.25993731477377774,
+      "recent": 0.23814293797574532
+    },
+    {
+      "posting": "fb-005",
+      "label": "strong",
+      "full": 0.7491841059237679,
+      "recent": 0.749512120291949
+    },
+    {
+      "posting": "fb-005",
+      "label": "plausible",
+      "full": 0.5797618111667463,
+      "recent": 0.5797618111667463
+    },
+    {
+      "posting": "fb-005",
+      "label": "weak",
+      "full": 0.35854691810147965,
+      "recent": 0.35257816388563895
+    },
+    {
+      "posting": "fb-005",
+      "label": "irrelevant",
+      "full": 0.3625236762399475,
+      "recent": 0.3625236762399475
+    },
+    {
+      "posting": "fb-006",
+      "label": "strong",
+      "full": 0.6730725965189239,
+      "recent": 0.672189632652151
+    },
+    {
+      "posting": "fb-006",
+      "label": "plausible",
+      "full": 0.5344142787981409,
+      "recent": 0.5193047511176894
+    },
+    {
+      "posting": "fb-006",
+      "label": "weak",
+      "full": 0.5264805077180192,
+      "recent": 0.5264805077180192
+    },
+    {
+      "posting": "fb-006",
+      "label": "irrelevant",
+      "full": 0.2799620231149875,
+      "recent": 0.2803285052663131
+    },
+    {
+      "posting": "fb-007",
+      "label": "strong",
+      "full": 0.7244078996775142,
+      "recent": 0.723497791581151
+    },
+    {
+      "posting": "fb-007",
+      "label": "plausible",
+      "full": 0.576726481920015,
+      "recent": 0.5713370993962827
+    },
+    {
+      "posting": "fb-007",
+      "label": "weak",
+      "full": 0.5234521500826537,
+      "recent": 0.5234521500826537
+    },
+    {
+      "posting": "fb-007",
+      "label": "irrelevant",
+      "full": 0.2910540312789363,
+      "recent": 0.2910540312789363
+    },
+    {
+      "posting": "fb-008",
+      "label": "strong",
+      "full": 0.6433077027832814,
+      "recent": 0.6401752222797843
+    },
+    {
+      "posting": "fb-008",
+      "label": "plausible",
+      "full": 0.6261243967463376,
+      "recent": 0.6261243967463376
+    },
+    {
+      "posting": "fb-008",
+      "label": "weak",
+      "full": 0.45760780323847994,
+      "recent": 0.45760780323847994
+    },
+    {
+      "posting": "fb-008",
+      "label": "irrelevant",
+      "full": 0.4620204312237656,
+      "recent": 0.4620204312237656
+    },
+    {
+      "posting": "fb-009",
+      "label": "strong",
+      "full": 0.703196784316194,
+      "recent": 0.6980935999852123
+    },
+    {
+      "posting": "fb-009",
+      "label": "plausible",
+      "full": 0.6363792360516223,
+      "recent": 0.6434031945241065
+    },
+    {
+      "posting": "fb-009",
+      "label": "weak",
+      "full": 0.4940711100566311,
+      "recent": 0.4940711100566311
+    },
+    {
+      "posting": "fb-009",
+      "label": "irrelevant",
+      "full": 0.2616388338667409,
+      "recent": 0.2616388338667409
+    },
+    {
+      "posting": "fb-010",
+      "label": "strong",
+      "full": 0.5113583963363626,
+      "recent": 0.5319307444180442
+    },
+    {
+      "posting": "fb-010",
+      "label": "plausible",
+      "full": 0.40169066587028346,
+      "recent": 0.4023496594982949
+    },
+    {
+      "posting": "fb-010",
+      "label": "weak",
+      "full": 0.32147969391443226,
+      "recent": 0.32147969391443226
+    },
+    {
+      "posting": "fb-010",
+      "label": "irrelevant",
+      "full": 0.3603887177964456,
+      "recent": 0.3603887177964456
+    },
+    {
+      "posting": "fb-011",
+      "label": "strong",
+      "full": 0.6319372635575238,
+      "recent": 0.6228193993627342
+    },
+    {
+      "posting": "fb-011",
+      "label": "plausible",
+      "full": 0.5488690230521655,
+      "recent": 0.5488690230521655
+    },
+    {
+      "posting": "fb-011",
+      "label": "weak",
+      "full": 0.5029933032011902,
+      "recent": 0.5124688982181325
+    },
+    {
+      "posting": "fb-011",
+      "label": "irrelevant",
+      "full": 0.43646216763528145,
+      "recent": 0.43646216763528145
+    },
+    {
+      "posting": "fb-012",
+      "label": "strong",
+      "full": 0.6727219343691241,
+      "recent": 0.6583656070871986
+    },
+    {
+      "posting": "fb-012",
+      "label": "plausible",
+      "full": 0.5528608321737485,
+      "recent": 0.5535559266280101
+    },
+    {
+      "posting": "fb-012",
+      "label": "weak",
+      "full": 0.5359093276004335,
+      "recent": 0.45947813542051225
+    },
+    {
+      "posting": "fb-012",
+      "label": "irrelevant",
+      "full": 0.40029921291989284,
+      "recent": 0.40029921291989284
+    },
+    {
+      "posting": "fb-013",
+      "label": "strong",
+      "full": 0.7700805632346519,
+      "recent": 0.7685744815890384
+    },
+    {
+      "posting": "fb-013",
+      "label": "plausible",
+      "full": 0.6587200621964701,
+      "recent": 0.6600217231118198
+    },
+    {
+      "posting": "fb-013",
+      "label": "weak",
+      "full": 0.4362672113000486,
+      "recent": 0.45714883966307457
+    },
+    {
+      "posting": "fb-013",
+      "label": "irrelevant",
+      "full": 0.257806088860804,
+      "recent": 0.257806088860804
+    },
+    {
+      "posting": "fb-014",
+      "label": "strong",
+      "full": 0.7233080786523022,
+      "recent": 0.711975606372844
+    },
+    {
+      "posting": "fb-014",
+      "label": "plausible",
+      "full": 0.5344086290784904,
+      "recent": 0.5193419126839383
+    },
+    {
+      "posting": "fb-014",
+      "label": "weak",
+      "full": 0.359387528501304,
+      "recent": 0.3669983680316039
+    },
+    {
+      "posting": "fb-014",
+      "label": "irrelevant",
+      "full": 0.4169984256709441,
+      "recent": 0.4169984256709441
+    },
+    {
+      "posting": "fb-015",
+      "label": "strong",
+      "full": 0.7289252283954283,
+      "recent": 0.7226537422240625
+    },
+    {
+      "posting": "fb-015",
+      "label": "plausible",
+      "full": 0.6728372368344868,
+      "recent": 0.6728372368344868
+    },
+    {
+      "posting": "fb-015",
+      "label": "weak",
+      "full": 0.5581580471497758,
+      "recent": 0.5894808612887934
+    },
+    {
+      "posting": "fb-015",
+      "label": "irrelevant",
+      "full": 0.28950159165723993,
+      "recent": 0.28950159165723993
+    },
+    {
+      "posting": "fb-016",
+      "label": "strong",
+      "full": 0.7736306680639198,
+      "recent": 0.7711261148193062
+    },
+    {
+      "posting": "fb-016",
+      "label": "plausible",
+      "full": 0.5904934959826225,
+      "recent": 0.5701956902233766
+    },
+    {
+      "posting": "fb-016",
+      "label": "weak",
+      "full": 0.5732728863299585,
+      "recent": 0.5732728863299585
+    },
+    {
+      "posting": "fb-016",
+      "label": "irrelevant",
+      "full": 0.3853483771424863,
+      "recent": 0.3853483771424863
+    },
+    {
+      "posting": "fb-017",
+      "label": "strong",
+      "full": 0.7117574274929713,
+      "recent": 0.7088467142352353
+    },
+    {
+      "posting": "fb-017",
+      "label": "plausible",
+      "full": 0.4861142518035901,
+      "recent": 0.4861142518035901
+    },
+    {
+      "posting": "fb-017",
+      "label": "weak",
+      "full": 0.4019877759290584,
+      "recent": 0.4019877759290584
+    },
+    {
+      "posting": "fb-017",
+      "label": "irrelevant",
+      "full": 0.21325298208552493,
+      "recent": 0.21325298208552493
+    },
+    {
+      "posting": "fb-018",
+      "label": "strong",
+      "full": 0.6828583068421402,
+      "recent": 0.682885506727014
+    },
+    {
+      "posting": "fb-018",
+      "label": "plausible",
+      "full": 0.49977972711567686,
+      "recent": 0.49977972711567686
+    },
+    {
+      "posting": "fb-018",
+      "label": "weak",
+      "full": 0.4798765919892607,
+      "recent": 0.4798765919892607
+    },
+    {
+      "posting": "fb-018",
+      "label": "irrelevant",
+      "full": 0.44761350494298124,
+      "recent": 0.44757700510737675
+    },
+    {
+      "posting": "fb-019",
+      "label": "strong",
+      "full": 0.6486953606679836,
+      "recent": 0.6451578608331678
+    },
+    {
+      "posting": "fb-019",
+      "label": "plausible",
+      "full": 0.656341926161368,
+      "recent": 0.6578320785669981
+    },
+    {
+      "posting": "fb-019",
+      "label": "weak",
+      "full": 0.4325085085927186,
+      "recent": 0.40891918786191
+    },
+    {
+      "posting": "fb-019",
+      "label": "irrelevant",
+      "full": 0.46665548734064527,
+      "recent": 0.46665548734064527
+    },
+    {
+      "posting": "fb-020",
+      "label": "strong",
+      "full": 0.6192293212516488,
+      "recent": 0.6192293212516488
+    },
+    {
+      "posting": "fb-020",
+      "label": "plausible",
+      "full": 0.4769144190586439,
+      "recent": 0.4769144190586439
+    },
+    {
+      "posting": "fb-020",
+      "label": "weak",
+      "full": 0.4617698421734186,
+      "recent": 0.4617698421734186
+    },
+    {
+      "posting": "fb-020",
+      "label": "irrelevant",
+      "full": 0.4177986680822212,
+      "recent": 0.4177986680822212
+    },
+    {
+      "posting": "fb-021",
+      "label": "strong",
+      "full": 0.7821560443320417,
+      "recent": 0.7821560443320417
+    },
+    {
+      "posting": "fb-021",
+      "label": "plausible",
+      "full": 0.6179090388699573,
+      "recent": 0.6195351091708605
+    },
+    {
+      "posting": "fb-021",
+      "label": "weak",
+      "full": 0.5463734905344193,
+      "recent": 0.5463734905344193
+    },
+    {
+      "posting": "fb-021",
+      "label": "irrelevant",
+      "full": 0.2768718092774436,
+      "recent": 0.2768718092774436
+    },
+    {
+      "posting": "fb-022",
+      "label": "strong",
+      "full": 0.6572626017398283,
+      "recent": 0.6529187292646934
+    },
+    {
+      "posting": "fb-022",
+      "label": "plausible",
+      "full": 0.5688540764343637,
+      "recent": 0.5650190271702532
+    },
+    {
+      "posting": "fb-022",
+      "label": "weak",
+      "full": 0.4846581523825201,
+      "recent": 0.48383815516605916
+    },
+    {
+      "posting": "fb-022",
+      "label": "irrelevant",
+      "full": 0.4496906432664626,
+      "recent": 0.4496906432664626
+    },
+    {
+      "posting": "cal-004",
+      "label": "strong",
+      "full": 0.7204065552612909,
+      "recent": 0.7075980371943861
+    },
+    {
+      "posting": "cal-004",
+      "label": "plausible",
+      "full": 0.6589815620539995,
+      "recent": 0.6505202910358275
+    },
+    {
+      "posting": "cal-004",
+      "label": "weak",
+      "full": 0.5125614575437694,
+      "recent": 0.48567716268642386
+    },
+    {
+      "posting": "cal-003",
+      "label": "strong",
+      "full": 0.6969846440672529,
+      "recent": 0.6827765127241319
+    },
+    {
+      "posting": "cal-003",
+      "label": "plausible",
+      "full": 0.6478976184129436,
+      "recent": 0.6503153503423289
+    },
+    {
+      "posting": "cal-003",
+      "label": "weak",
+      "full": 0.5951332074586927,
+      "recent": 0.5882932991181704
+    },
+    {
+      "posting": "cal-001",
+      "label": "strong",
+      "full": 0.7213755005056338,
+      "recent": 0.7097938184655158
+    },
+    {
+      "posting": "cal-001",
+      "label": "plausible",
+      "full": 0.6605695757480258,
+      "recent": 0.6411954468957212
+    },
+    {
+      "posting": "cal-001",
+      "label": "weak",
+      "full": 0.5889761185289705,
+      "recent": 0.5846134076219198
+    },
+    {
+      "posting": "cal-002",
+      "label": "strong",
+      "full": 0.7624610287671875,
+      "recent": 0.7553876316966766
+    },
+    {
+      "posting": "cal-002",
+      "label": "plausible",
+      "full": 0.7387644413424016,
+      "recent": 0.7344859112758915
+    },
+    {
+      "posting": "cal-002",
+      "label": "weak",
+      "full": 0.45471424298067176,
+      "recent": 0.4656237340898102
+    },
+    {
+      "posting": "cal-006",
+      "label": "strong",
+      "full": 0.7239307203833975,
+      "recent": 0.7173606372520257
+    },
+    {
+      "posting": "cal-006",
+      "label": "plausible",
+      "full": 0.6685350303691091,
+      "recent": 0.6654576497151935
+    },
+    {
+      "posting": "cal-006",
+      "label": "weak",
+      "full": 0.44212810401650804,
+      "recent": 0.42520242592498164
+    },
+    {
+      "posting": "cal-007",
+      "label": "strong",
+      "full": 0.8332363384883634,
+      "recent": 0.828544617364199
+    },
+    {
+      "posting": "cal-007",
+      "label": "plausible",
+      "full": 0.7595931966171099,
+      "recent": 0.7607899528220868
+    },
+    {
+      "posting": "cal-007",
+      "label": "weak",
+      "full": 0.536762090048083,
+      "recent": 0.5394524655882524
+    },
+    {
+      "posting": "cal-005",
+      "label": "strong",
+      "full": 0.7378244843033628,
+      "recent": 0.7396953770932221
+    },
+    {
+      "posting": "cal-005",
+      "label": "plausible",
+      "full": 0.5899251287009636,
+      "recent": 0.5814962673961306
+    },
+    {
+      "posting": "cal-005",
+      "label": "weak",
+      "full": 0.6296291872295353,
+      "recent": 0.6291056816342768
+    },
+    {
+      "posting": "cal-009",
+      "label": "strong",
+      "full": 0.7197450295609409,
+      "recent": 0.7059408014984933
+    },
+    {
+      "posting": "cal-009",
+      "label": "plausible",
+      "full": 0.6943517045029924,
+      "recent": 0.683181041693809
+    },
+    {
+      "posting": "cal-009",
+      "label": "weak",
+      "full": 0.5716931081830944,
+      "recent": 0.5682290041421147
+    },
+    {
+      "posting": "cal-010",
+      "label": "strong",
+      "full": 0.7334892808470894,
+      "recent": 0.7257624737908354
+    },
+    {
+      "posting": "cal-010",
+      "label": "plausible",
+      "full": 0.7394036181966308,
+      "recent": 0.7444494046075915
+    },
+    {
+      "posting": "cal-010",
+      "label": "weak",
+      "full": 0.553999598953824,
+      "recent": 0.53810793508532
+    },
+    {
+      "posting": "cal-014",
+      "label": "strong",
+      "full": 0.6862010908693782,
+      "recent": 0.6736264464969721
+    },
+    {
+      "posting": "cal-014",
+      "label": "plausible",
+      "full": 0.6242921040987343,
+      "recent": 0.6345489318517787
+    },
+    {
+      "posting": "cal-014",
+      "label": "weak",
+      "full": 0.45364876074961785,
+      "recent": 0.4564998826313834
+    },
+    {
+      "posting": "cal-016",
+      "label": "strong",
+      "full": 0.8098233159812038,
+      "recent": 0.7921988538050421
+    },
+    {
+      "posting": "cal-016",
+      "label": "plausible",
+      "full": 0.8635043453454607,
+      "recent": 0.8717409644169187
+    },
+    {
+      "posting": "cal-016",
+      "label": "weak",
+      "full": 0.5537547965070677,
+      "recent": 0.5268676989502402
+    },
+    {
+      "posting": "cal-018",
+      "label": "strong",
+      "full": 0.7670756874859703,
+      "recent": 0.7531624476925497
+    },
+    {
+      "posting": "cal-018",
+      "label": "plausible",
+      "full": 0.7821060153645253,
+      "recent": 0.7846209232261964
+    },
+    {
+      "posting": "cal-018",
+      "label": "weak",
+      "full": 0.5278398096649592,
+      "recent": 0.5067813164207736
+    },
+    {
+      "posting": "cal-017",
+      "label": "strong",
+      "full": 0.8224005949971921,
+      "recent": 0.8094825994228291
+    },
+    {
+      "posting": "cal-017",
+      "label": "plausible",
+      "full": 0.7607275688411012,
+      "recent": 0.7762554126784419
+    },
+    {
+      "posting": "cal-017",
+      "label": "weak",
+      "full": 0.5210653085996371,
+      "recent": 0.4990577356431962
+    },
+    {
+      "posting": "cal-021",
+      "label": "strong",
+      "full": 0.801542033436829,
+      "recent": 0.8004337456089432
+    },
+    {
+      "posting": "cal-021",
+      "label": "plausible",
+      "full": 0.6409799568275748,
+      "recent": 0.64282742216935
+    },
+    {
+      "posting": "cal-021",
+      "label": "weak",
+      "full": 0.6383806829654121,
+      "recent": 0.6358539703568145
+    },
+    {
+      "posting": "cal-022",
+      "label": "strong",
+      "full": 0.7436758040577967,
+      "recent": 0.7272680174074985
+    },
+    {
+      "posting": "cal-022",
+      "label": "plausible",
+      "full": 0.6624414307843315,
+      "recent": 0.656000348046845
+    },
+    {
+      "posting": "cal-022",
+      "label": "weak",
+      "full": 0.4473000045635574,
+      "recent": 0.4373862712984045
+    },
+    {
+      "posting": "cal-023",
+      "label": "strong",
+      "full": 0.7300382029593431,
+      "recent": 0.7182696503551166
+    },
+    {
+      "posting": "cal-023",
+      "label": "plausible",
+      "full": 0.6908766848181752,
+      "recent": 0.6901549543123778
+    },
+    {
+      "posting": "cal-023",
+      "label": "weak",
+      "full": 0.6020262215390949,
+      "recent": 0.585030713915511
+    },
+    {
+      "posting": "cal-025",
+      "label": "strong",
+      "full": 0.8474146966957392,
+      "recent": 0.8465404114491291
+    },
+    {
+      "posting": "cal-025",
+      "label": "plausible",
+      "full": 0.7784653972291994,
+      "recent": 0.7618166884110762
+    },
+    {
+      "posting": "cal-025",
+      "label": "weak",
+      "full": 0.5680338965031145,
+      "recent": 0.5647320266561444
+    },
+    {
+      "posting": "cal-026",
+      "label": "strong",
+      "full": 0.7266460690688558,
+      "recent": 0.7071552399696813
+    },
+    {
+      "posting": "cal-026",
+      "label": "plausible",
+      "full": 0.6001395591333955,
+      "recent": 0.5738091221032624
+    },
+    {
+      "posting": "cal-026",
+      "label": "weak",
+      "full": 0.5759254526359492,
+      "recent": 0.5403491961061402
+    },
+    {
+      "posting": "cal-028",
+      "label": "strong",
+      "full": 0.7582042975125529,
+      "recent": 0.7511558848856128
+    },
+    {
+      "posting": "cal-028",
+      "label": "plausible",
+      "full": 0.7464056640522633,
+      "recent": 0.7425368106542969
+    },
+    {
+      "posting": "cal-028",
+      "label": "weak",
+      "full": 0.5117346036612357,
+      "recent": 0.5070641553590801
+    },
+    {
+      "posting": "cal-029",
+      "label": "strong",
+      "full": 0.6431602915095935,
+      "recent": 0.6592184384198476
+    },
+    {
+      "posting": "cal-029",
+      "label": "plausible",
+      "full": 0.5806116131416873,
+      "recent": 0.5705888859954429
+    },
+    {
+      "posting": "cal-029",
+      "label": "weak",
+      "full": 0.518115567188848,
+      "recent": 0.5076262585557025
+    },
+    {
+      "posting": "cal-030",
+      "label": "strong",
+      "full": 0.7830787539883529,
+      "recent": 0.7777157441935035
+    },
+    {
+      "posting": "cal-030",
+      "label": "plausible",
+      "full": 0.5949901351228709,
+      "recent": 0.5923728913584659
+    },
+    {
+      "posting": "cal-030",
+      "label": "weak",
+      "full": 0.6148904029791316,
+      "recent": 0.6105268914306806
+    },
+    {
+      "posting": "cal-031",
+      "label": "strong",
+      "full": 0.7206236944405745,
+      "recent": 0.7011439361980433
+    },
+    {
+      "posting": "cal-031",
+      "label": "plausible",
+      "full": 0.6802430474810993,
+      "recent": 0.6604673574493222
+    },
+    {
+      "posting": "cal-031",
+      "label": "weak",
+      "full": 0.5904767059241794,
+      "recent": 0.5567642358651544
+    },
+    {
+      "posting": "cal-032",
+      "label": "strong",
+      "full": 0.7928919042306165,
+      "recent": 0.7857743466133805
+    },
+    {
+      "posting": "cal-032",
+      "label": "plausible",
+      "full": 0.711391818198925,
+      "recent": 0.692221488052997
+    },
+    {
+      "posting": "cal-032",
+      "label": "weak",
+      "full": 0.43387759109704593,
+      "recent": 0.4235282913124048
+    },
+    {
+      "posting": "cal-033",
+      "label": "strong",
+      "full": 0.7319387663848529,
+      "recent": 0.7184724094511937
+    },
+    {
+      "posting": "cal-033",
+      "label": "plausible",
+      "full": 0.6652905298367522,
+      "recent": 0.6620779869495609
+    },
+    {
+      "posting": "cal-033",
+      "label": "weak",
+      "full": 0.49264769052245466,
+      "recent": 0.49051592301366526
+    },
+    {
+      "posting": "cal-034",
+      "label": "strong",
+      "full": 0.7625789681537056,
+      "recent": 0.7622174304072494
+    },
+    {
+      "posting": "cal-034",
+      "label": "plausible",
+      "full": 0.7073076948622404,
+      "recent": 0.6958846124573301
+    },
+    {
+      "posting": "cal-034",
+      "label": "weak",
+      "full": 0.5641860732422451,
+      "recent": 0.5604899320241553
+    },
+    {
+      "posting": "cal-035",
+      "label": "strong",
+      "full": 0.7873963989760958,
+      "recent": 0.7853004629242499
+    },
+    {
+      "posting": "cal-035",
+      "label": "plausible",
+      "full": 0.706359589246305,
+      "recent": 0.6903269306190462
+    },
+    {
+      "posting": "cal-035",
+      "label": "weak",
+      "full": 0.5373945434300397,
+      "recent": 0.5398766671661719
+    },
+    {
+      "posting": "cal-036",
+      "label": "strong",
+      "full": 0.8160485096905195,
+      "recent": 0.8290089924895505
+    },
+    {
+      "posting": "cal-036",
+      "label": "plausible",
+      "full": 0.6738931379675994,
+      "recent": 0.6739073588307749
+    },
+    {
+      "posting": "cal-036",
+      "label": "weak",
+      "full": 0.5396610034684409,
+      "recent": 0.5343049928973111
+    },
+    {
+      "posting": "cal-038",
+      "label": "strong",
+      "full": 0.6901945785080291,
+      "recent": 0.6639896438478473
+    },
+    {
+      "posting": "cal-038",
+      "label": "plausible",
+      "full": 0.6834787526939661,
+      "recent": 0.647248962654617
+    },
+    {
+      "posting": "cal-038",
+      "label": "weak",
+      "full": 0.4864955823481633,
+      "recent": 0.47045467737494673
+    },
+    {
+      "posting": "cal-037",
+      "label": "strong",
+      "full": 0.7987954260654339,
+      "recent": 0.7986135397852152
+    },
+    {
+      "posting": "cal-037",
+      "label": "plausible",
+      "full": 0.7227404345115337,
+      "recent": 0.724982113888085
+    },
+    {
+      "posting": "cal-037",
+      "label": "weak",
+      "full": 0.6419134427780429,
+      "recent": 0.6342277844390922
+    },
+    {
+      "posting": "cal-040",
+      "label": "strong",
+      "full": 0.8280059613273067,
+      "recent": 0.8204621067149593
+    },
+    {
+      "posting": "cal-040",
+      "label": "plausible",
+      "full": 0.8139942093731446,
+      "recent": 0.8234810041271435
+    },
+    {
+      "posting": "cal-040",
+      "label": "weak",
+      "full": 0.34967074762458356,
+      "recent": 0.3286162411147435
+    },
+    {
+      "posting": "cal-041",
+      "label": "strong",
+      "full": 0.7517810230752452,
+      "recent": 0.7451001285886675
+    },
+    {
+      "posting": "cal-041",
+      "label": "plausible",
+      "full": 0.6900873191182548,
+      "recent": 0.6879135506181047
+    },
+    {
+      "posting": "cal-041",
+      "label": "weak",
+      "full": 0.5376864031177343,
+      "recent": 0.539678255694021
+    },
+    {
+      "posting": "cal-042",
+      "label": "strong",
+      "full": 0.8589050156296821,
+      "recent": 0.8658809887720211
+    },
+    {
+      "posting": "cal-042",
+      "label": "plausible",
+      "full": 0.7869369670873603,
+      "recent": 0.7741768170903905
+    },
+    {
+      "posting": "cal-042",
+      "label": "weak",
+      "full": 0.33642741090987127,
+      "recent": 0.3122985255663304
+    },
+    {
+      "posting": "cal-043",
+      "label": "strong",
+      "full": 0.7011473244371706,
+      "recent": 0.649338657380948
+    },
+    {
+      "posting": "cal-043",
+      "label": "plausible",
+      "full": 0.691196352874907,
+      "recent": 0.6810208757752266
+    },
+    {
+      "posting": "cal-043",
+      "label": "weak",
+      "full": 0.63512036490114,
+      "recent": 0.6219670695659405
+    },
+    {
+      "posting": "cal-045",
+      "label": "strong",
+      "full": 0.7333493321325121,
+      "recent": 0.7383631524891302
+    },
+    {
+      "posting": "cal-045",
+      "label": "plausible",
+      "full": 0.6415334347045877,
+      "recent": 0.6411185686321975
+    },
+    {
+      "posting": "cal-045",
+      "label": "weak",
+      "full": 0.5716589246381394,
+      "recent": 0.5591321507420741
+    },
+    {
+      "posting": "cal-047",
+      "label": "strong",
+      "full": 0.8056995444042578,
+      "recent": 0.8012812187120192
+    },
+    {
+      "posting": "cal-047",
+      "label": "plausible",
+      "full": 0.5811495368040542,
+      "recent": 0.5778469577326164
+    },
+    {
+      "posting": "cal-047",
+      "label": "weak",
+      "full": 0.5516276640542639,
+      "recent": 0.5312521896380884
+    },
+    {
+      "posting": "cal-048",
+      "label": "strong",
+      "full": 0.7575212657190483,
+      "recent": 0.747793580660145
+    },
+    {
+      "posting": "cal-048",
+      "label": "plausible",
+      "full": 0.7329487889739098,
+      "recent": 0.7155781654164366
+    },
+    {
+      "posting": "cal-048",
+      "label": "weak",
+      "full": 0.4455616405855124,
+      "recent": 0.4209906095472426
+    },
+    {
+      "posting": "cal-050",
+      "label": "strong",
+      "full": 0.7096208978620396,
+      "recent": 0.6949569935328203
+    },
+    {
+      "posting": "cal-050",
+      "label": "plausible",
+      "full": 0.6378388111324858,
+      "recent": 0.640858048885017
+    },
+    {
+      "posting": "cal-050",
+      "label": "weak",
+      "full": 0.5944973176643413,
+      "recent": 0.5877781543224185
+    },
+    {
+      "posting": "cal-051",
+      "label": "strong",
+      "full": 0.7588079323853474,
+      "recent": 0.753863979603589
+    },
+    {
+      "posting": "cal-051",
+      "label": "plausible",
+      "full": 0.7189242801277864,
+      "recent": 0.7255834118019154
+    },
+    {
+      "posting": "cal-051",
+      "label": "weak",
+      "full": 0.6151930747218096,
+      "recent": 0.6200759410527724
+    },
+    {
+      "posting": "cal-052",
+      "label": "strong",
+      "full": 0.7278407716435279,
+      "recent": 0.7061532720045933
+    },
+    {
+      "posting": "cal-052",
+      "label": "plausible",
+      "full": 0.7021144586873062,
+      "recent": 0.7110479626226973
+    },
+    {
+      "posting": "cal-052",
+      "label": "weak",
+      "full": 0.42909887562364046,
+      "recent": 0.4172717263172269
+    },
+    {
+      "posting": "cal-053",
+      "label": "strong",
+      "full": 0.7040377417202709,
+      "recent": 0.6813662066173282
+    },
+    {
+      "posting": "cal-053",
+      "label": "plausible",
+      "full": 0.6842958053787127,
+      "recent": 0.6846579511479473
+    },
+    {
+      "posting": "cal-053",
+      "label": "weak",
+      "full": 0.5655008563261202,
+      "recent": 0.5417707945879666
+    },
+    {
+      "posting": "cal-056",
+      "label": "strong",
+      "full": 0.7353472246178407,
+      "recent": 0.7319107902427533
+    },
+    {
+      "posting": "cal-056",
+      "label": "plausible",
+      "full": 0.7044517461575182,
+      "recent": 0.7007548209273428
+    },
+    {
+      "posting": "cal-056",
+      "label": "weak",
+      "full": 0.5776134324737481,
+      "recent": 0.5732241130330221
+    },
+    {
+      "posting": "cal-058",
+      "label": "strong",
+      "full": 0.7627796462767487,
+      "recent": 0.7444714448849176
+    },
+    {
+      "posting": "cal-058",
+      "label": "plausible",
+      "full": 0.7199503425704026,
+      "recent": 0.6969995944410743
+    },
+    {
+      "posting": "cal-058",
+      "label": "weak",
+      "full": 0.5202045325775234,
+      "recent": 0.5011744274313755
+    },
+    {
+      "posting": "cal-061",
+      "label": "strong",
+      "full": 0.674674236004642,
+      "recent": 0.6724060424822174
+    },
+    {
+      "posting": "cal-061",
+      "label": "plausible",
+      "full": 0.6353607818104438,
+      "recent": 0.6423399685641518
+    },
+    {
+      "posting": "cal-061",
+      "label": "weak",
+      "full": 0.5732078838619454,
+      "recent": 0.5631489945981254
+    },
+    {
+      "posting": "cal-063",
+      "label": "strong",
+      "full": 0.78434622065927,
+      "recent": 0.7647603313865027
+    },
+    {
+      "posting": "cal-063",
+      "label": "plausible",
+      "full": 0.7773669451039654,
+      "recent": 0.7719728933254941
+    },
+    {
+      "posting": "cal-063",
+      "label": "weak",
+      "full": 0.6845568671535537,
+      "recent": 0.6829585569065766
+    },
+    {
+      "posting": "cal-064",
+      "label": "strong",
+      "full": 0.7663357822625948,
+      "recent": 0.7676856663713281
+    },
+    {
+      "posting": "cal-064",
+      "label": "plausible",
+      "full": 0.6566682719599147,
+      "recent": 0.6451387665129662
+    },
+    {
+      "posting": "cal-064",
+      "label": "weak",
+      "full": 0.5458260398950149,
+      "recent": 0.4960964797559259
+    },
+    {
+      "posting": "cal-065",
+      "label": "strong",
+      "full": 0.738849630876539,
+      "recent": 0.7168636438877726
+    },
+    {
+      "posting": "cal-065",
+      "label": "plausible",
+      "full": 0.6804636283402133,
+      "recent": 0.6694315420228015
+    },
+    {
+      "posting": "cal-065",
+      "label": "weak",
+      "full": 0.6001298457717076,
+      "recent": 0.5838081867274513
+    },
+    {
+      "posting": "cal-067",
+      "label": "strong",
+      "full": 0.6541118011038554,
+      "recent": 0.6778591840456033
+    },
+    {
+      "posting": "cal-067",
+      "label": "plausible",
+      "full": 0.6289778499128124,
+      "recent": 0.6450034311457095
+    },
+    {
+      "posting": "cal-067",
+      "label": "weak",
+      "full": 0.503624011188708,
+      "recent": 0.49853520713590443
+    },
+    {
+      "posting": "cal-069",
+      "label": "strong",
+      "full": 0.74439674772791,
+      "recent": 0.7329457781154994
+    },
+    {
+      "posting": "cal-069",
+      "label": "plausible",
+      "full": 0.7048288179078928,
+      "recent": 0.7011861014327442
+    },
+    {
+      "posting": "cal-069",
+      "label": "weak",
+      "full": 0.5548817363881329,
+      "recent": 0.5328804793488755
+    },
+    {
+      "posting": "cal-068",
+      "label": "strong",
+      "full": 0.7594645828930429,
+      "recent": 0.7467515547919562
+    },
+    {
+      "posting": "cal-068",
+      "label": "plausible",
+      "full": 0.7148077465661069,
+      "recent": 0.7204127498167864
+    },
+    {
+      "posting": "cal-068",
+      "label": "weak",
+      "full": 0.4270640174822532,
+      "recent": 0.41360022230544036
+    },
+    {
+      "posting": "cal-070",
+      "label": "strong",
+      "full": 0.7467407368812403,
+      "recent": 0.7399395423291958
+    },
+    {
+      "posting": "cal-070",
+      "label": "plausible",
+      "full": 0.7043763067560735,
+      "recent": 0.7035503830087362
+    },
+    {
+      "posting": "cal-070",
+      "label": "weak",
+      "full": 0.5307275242789287,
+      "recent": 0.5288320710734666
+    },
+    {
+      "posting": "cal-071",
+      "label": "strong",
+      "full": 0.720677581455217,
+      "recent": 0.714663445952611
+    },
+    {
+      "posting": "cal-071",
+      "label": "plausible",
+      "full": 0.6320603670459767,
+      "recent": 0.6030627768412247
+    },
+    {
+      "posting": "cal-071",
+      "label": "weak",
+      "full": 0.6008158399201153,
+      "recent": 0.5955555734570978
+    },
+    {
+      "posting": "cal-073",
+      "label": "strong",
+      "full": 0.7171780133908683,
+      "recent": 0.7061696332537027
+    },
+    {
+      "posting": "cal-073",
+      "label": "plausible",
+      "full": 0.5894111464929364,
+      "recent": 0.581446679164555
+    },
+    {
+      "posting": "cal-073",
+      "label": "weak",
+      "full": 0.5775379383188819,
+      "recent": 0.5773564410326679
+    },
+    {
+      "posting": "cal-072",
+      "label": "strong",
+      "full": 0.8143335336888785,
+      "recent": 0.8077845826263156
+    },
+    {
+      "posting": "cal-072",
+      "label": "plausible",
+      "full": 0.7328898513690766,
+      "recent": 0.751153939376466
+    },
+    {
+      "posting": "cal-072",
+      "label": "weak",
+      "full": 0.545325095200567,
+      "recent": 0.5172014484733446
+    },
+    {
+      "posting": "cal-075",
+      "label": "strong",
+      "full": 0.7700664470989392,
+      "recent": 0.765022873869813
+    },
+    {
+      "posting": "cal-075",
+      "label": "plausible",
+      "full": 0.7103631194424843,
+      "recent": 0.7109936850488201
+    },
+    {
+      "posting": "cal-075",
+      "label": "weak",
+      "full": 0.6432138613379657,
+      "recent": 0.6430078831947326
+    },
+    {
+      "posting": "cal-074",
+      "label": "strong",
+      "full": 0.7568249376738007,
+      "recent": 0.7562824690929312
+    },
+    {
+      "posting": "cal-074",
+      "label": "plausible",
+      "full": 0.7061049075671059,
+      "recent": 0.7149094181383396
+    },
+    {
+      "posting": "cal-074",
+      "label": "weak",
+      "full": 0.4262038409378296,
+      "recent": 0.42136102524142227
+    },
+    {
+      "posting": "cal-076",
+      "label": "strong",
+      "full": 0.6811855379289499,
+      "recent": 0.6879362608289503
+    },
+    {
+      "posting": "cal-076",
+      "label": "plausible",
+      "full": 0.6178850186138252,
+      "recent": 0.6220743131495717
+    },
+    {
+      "posting": "cal-076",
+      "label": "weak",
+      "full": 0.4290609004176717,
+      "recent": 0.4284093624908464
+    },
+    {
+      "posting": "cal-079",
+      "label": "strong",
+      "full": 0.7638860215449608,
+      "recent": 0.7564510020639998
+    },
+    {
+      "posting": "cal-079",
+      "label": "plausible",
+      "full": 0.7263390092402229,
+      "recent": 0.7208445126194769
+    },
+    {
+      "posting": "cal-079",
+      "label": "weak",
+      "full": 0.5476305987500695,
+      "recent": 0.5445097607349513
+    },
+    {
+      "posting": "cal-080",
+      "label": "strong",
+      "full": 0.6997348678837626,
+      "recent": 0.6784732274859152
+    },
+    {
+      "posting": "cal-080",
+      "label": "plausible",
+      "full": 0.6856197924358756,
+      "recent": 0.6619945785726931
+    },
+    {
+      "posting": "cal-080",
+      "label": "weak",
+      "full": 0.43228250123086814,
+      "recent": 0.41706688154761484
+    },
+    {
+      "posting": "cal-078",
+      "label": "strong",
+      "full": 0.7727645485035143,
+      "recent": 0.7636727785696612
+    },
+    {
+      "posting": "cal-078",
+      "label": "plausible",
+      "full": 0.7301719439167452,
+      "recent": 0.7298283779344962
+    },
+    {
+      "posting": "cal-078",
+      "label": "weak",
+      "full": 0.5192112997512042,
+      "recent": 0.5115496695097291
+    },
+    {
+      "posting": "cal-081",
+      "label": "strong",
+      "full": 0.7679559076711644,
+      "recent": 0.7586707547444612
+    },
+    {
+      "posting": "cal-081",
+      "label": "plausible",
+      "full": 0.7212046145633434,
+      "recent": 0.714873162928032
+    },
+    {
+      "posting": "cal-081",
+      "label": "weak",
+      "full": 0.6312849909253028,
+      "recent": 0.5912415933593278
+    },
+    {
+      "posting": "cal-082",
+      "label": "strong",
+      "full": 0.7612202028285313,
+      "recent": 0.7545908223878167
+    },
+    {
+      "posting": "cal-082",
+      "label": "plausible",
+      "full": 0.7750528768973833,
+      "recent": 0.7707745332084053
+    },
+    {
+      "posting": "cal-082",
+      "label": "weak",
+      "full": 0.4557650500933742,
+      "recent": 0.439994409830815
+    },
+    {
+      "posting": "cal-083",
+      "label": "strong",
+      "full": 0.7082373647137938,
+      "recent": 0.6978111316517691
+    },
+    {
+      "posting": "cal-083",
+      "label": "plausible",
+      "full": 0.651924482403912,
+      "recent": 0.635768077536038
+    },
+    {
+      "posting": "cal-083",
+      "label": "weak",
+      "full": 0.6778288612236436,
+      "recent": 0.6696242129291768
+    },
+    {
+      "posting": "cal-084",
+      "label": "strong",
+      "full": 0.8023181309725644,
+      "recent": 0.7984841075731317
+    },
+    {
+      "posting": "cal-084",
+      "label": "plausible",
+      "full": 0.7173661169915592,
+      "recent": 0.7194672981822996
+    },
+    {
+      "posting": "cal-084",
+      "label": "weak",
+      "full": 0.4285526548974602,
+      "recent": 0.405372966787977
+    },
+    {
+      "posting": "cal-085",
+      "label": "strong",
+      "full": 0.7247596993740569,
+      "recent": 0.7211857888577039
+    },
+    {
+      "posting": "cal-085",
+      "label": "plausible",
+      "full": 0.6065199955187621,
+      "recent": 0.6000539832451721
+    },
+    {
+      "posting": "cal-085",
+      "label": "weak",
+      "full": 0.5217855300281364,
+      "recent": 0.5112576048369221
+    },
+    {
+      "posting": "cal-086",
+      "label": "strong",
+      "full": 0.7857608184976257,
+      "recent": 0.7689479016189265
+    },
+    {
+      "posting": "cal-086",
+      "label": "plausible",
+      "full": 0.702774510933278,
+      "recent": 0.671705299275194
+    },
+    {
+      "posting": "cal-086",
+      "label": "weak",
+      "full": 0.46237897356409013,
+      "recent": 0.44810546200225493
+    },
+    {
+      "posting": "cal-088",
+      "label": "strong",
+      "full": 0.7173908722708129,
+      "recent": 0.6936716658842871
+    },
+    {
+      "posting": "cal-088",
+      "label": "plausible",
+      "full": 0.7039641747289764,
+      "recent": 0.6929559365545824
+    },
+    {
+      "posting": "cal-088",
+      "label": "weak",
+      "full": 0.4668861224012907,
+      "recent": 0.45817251963629607
+    },
+    {
+      "posting": "cal-087",
+      "label": "strong",
+      "full": 0.8629412850014982,
+      "recent": 0.8639189925733078
+    },
+    {
+      "posting": "cal-087",
+      "label": "plausible",
+      "full": 0.7872612279777965,
+      "recent": 0.7765576063153395
+    },
+    {
+      "posting": "cal-087",
+      "label": "weak",
+      "full": 0.5239840371982457,
+      "recent": 0.5321049490751995
+    },
+    {
+      "posting": "cal-089",
+      "label": "strong",
+      "full": 0.8668999342274304,
+      "recent": 0.8746441016393789
+    },
+    {
+      "posting": "cal-089",
+      "label": "plausible",
+      "full": 0.7524789705004944,
+      "recent": 0.7487901084631191
+    },
+    {
+      "posting": "cal-089",
+      "label": "weak",
+      "full": 0.5720348681167394,
+      "recent": 0.5440880124603551
+    },
+    {
+      "posting": "cal-090",
+      "label": "strong",
+      "full": 0.7644755109122484,
+      "recent": 0.7535882966496935
+    },
+    {
+      "posting": "cal-090",
+      "label": "plausible",
+      "full": 0.6787269271386207,
+      "recent": 0.6707141197465105
+    },
+    {
+      "posting": "cal-090",
+      "label": "weak",
+      "full": 0.5237284380729236,
+      "recent": 0.50670921833025
+    },
+    {
+      "posting": "cal-092",
+      "label": "strong",
+      "full": 0.6549925557424935,
+      "recent": 0.6512278580645631
+    },
+    {
+      "posting": "cal-092",
+      "label": "plausible",
+      "full": 0.6339080837202044,
+      "recent": 0.6325063640796064
+    },
+    {
+      "posting": "cal-092",
+      "label": "weak",
+      "full": 0.46759914290162485,
+      "recent": 0.45825815222226157
+    },
+    {
+      "posting": "cal-093",
+      "label": "strong",
+      "full": 0.80656593217026,
+      "recent": 0.8048243580355289
+    },
+    {
+      "posting": "cal-093",
+      "label": "plausible",
+      "full": 0.7622402183320053,
+      "recent": 0.7647572636570806
+    },
+    {
+      "posting": "cal-093",
+      "label": "weak",
+      "full": 0.5579807582002402,
+      "recent": 0.5148365613312152
+    },
+    {
+      "posting": "cal-094",
+      "label": "strong",
+      "full": 0.7800942083939899,
+      "recent": 0.7763910375927174
+    },
+    {
+      "posting": "cal-094",
+      "label": "plausible",
+      "full": 0.698784871993806,
+      "recent": 0.6935930983147348
+    },
+    {
+      "posting": "cal-094",
+      "label": "weak",
+      "full": 0.6236431586225898,
+      "recent": 0.6224629383819744
+    },
+    {
+      "posting": "cal-095",
+      "label": "strong",
+      "full": 0.774424079196308,
+      "recent": 0.7565588571419157
+    },
+    {
+      "posting": "cal-095",
+      "label": "plausible",
+      "full": 0.7002529138105573,
+      "recent": 0.6914033985824692
+    },
+    {
+      "posting": "cal-095",
+      "label": "weak",
+      "full": 0.5614895937888152,
+      "recent": 0.5534761994504132
+    },
+    {
+      "posting": "cal-098",
+      "label": "strong",
+      "full": 0.7416684027595065,
+      "recent": 0.736965980552776
+    },
+    {
+      "posting": "cal-098",
+      "label": "plausible",
+      "full": 0.739163553970133,
+      "recent": 0.7412839793069437
+    },
+    {
+      "posting": "cal-098",
+      "label": "weak",
+      "full": 0.45319841945253864,
+      "recent": 0.44101940080295804
+    },
+    {
+      "posting": "cal-097",
+      "label": "strong",
+      "full": 0.738206551546966,
+      "recent": 0.5989406512668342
+    },
+    {
+      "posting": "cal-097",
+      "label": "plausible",
+      "full": 0.5722418823208479,
+      "recent": 0.5577367383119568
+    },
+    {
+      "posting": "cal-097",
+      "label": "weak",
+      "full": 0.5509902686768099,
+      "recent": 0.5242184927921311
+    },
+    {
+      "posting": "cal-100",
+      "label": "strong",
+      "full": 0.8240455203868128,
+      "recent": 0.8304454903719637
+    },
+    {
+      "posting": "cal-100",
+      "label": "plausible",
+      "full": 0.6490482181903093,
+      "recent": 0.6343577010335311
+    },
+    {
+      "posting": "cal-100",
+      "label": "weak",
+      "full": 0.4458658901279503,
+      "recent": 0.43165956170373476
+    },
+    {
+      "posting": "cal-102",
+      "label": "strong",
+      "full": 0.7902224585747617,
+      "recent": 0.7889614933740167
+    },
+    {
+      "posting": "cal-102",
+      "label": "plausible",
+      "full": 0.6691154970466985,
+      "recent": 0.6406240711590807
+    },
+    {
+      "posting": "cal-102",
+      "label": "weak",
+      "full": 0.4976914866522681,
+      "recent": 0.484717630325656
+    },
+    {
+      "posting": "cal-101",
+      "label": "strong",
+      "full": 0.7978326467848004,
+      "recent": 0.7867954144064001
+    },
+    {
+      "posting": "cal-101",
+      "label": "plausible",
+      "full": 0.7134926803270706,
+      "recent": 0.6040709801412605
+    },
+    {
+      "posting": "cal-101",
+      "label": "weak",
+      "full": 0.571184202902189,
+      "recent": 0.5766549464670933
+    },
+    {
+      "posting": "cal-104",
+      "label": "strong",
+      "full": 0.7524579926968202,
+      "recent": 0.756025921916688
+    },
+    {
+      "posting": "cal-104",
+      "label": "plausible",
+      "full": 0.713381716919512,
+      "recent": 0.7087702218324838
+    },
+    {
+      "posting": "cal-104",
+      "label": "weak",
+      "full": 0.5907081825340914,
+      "recent": 0.5626265149890496
+    },
+    {
+      "posting": "cal-105",
+      "label": "strong",
+      "full": 0.7591939302140089,
+      "recent": 0.7354567352107034
+    },
+    {
+      "posting": "cal-105",
+      "label": "plausible",
+      "full": 0.7163309001103411,
+      "recent": 0.6924974721110342
+    },
+    {
+      "posting": "cal-105",
+      "label": "weak",
+      "full": 0.6108063156225034,
+      "recent": 0.5761064112314356
+    },
+    {
+      "posting": "cal-110",
+      "label": "strong",
+      "full": 0.8012363958850811,
+      "recent": 0.7900825602616037
+    },
+    {
+      "posting": "cal-110",
+      "label": "plausible",
+      "full": 0.6942969362339924,
+      "recent": 0.6824826062665523
+    },
+    {
+      "posting": "cal-110",
+      "label": "weak",
+      "full": 0.5543255243747964,
+      "recent": 0.5284869934036105
+    },
+    {
+      "posting": "cal-111",
+      "label": "strong",
+      "full": 0.7587901133674312,
+      "recent": 0.7523495492481715
+    },
+    {
+      "posting": "cal-111",
+      "label": "plausible",
+      "full": 0.6316757904867895,
+      "recent": 0.6228113674663047
+    },
+    {
+      "posting": "cal-111",
+      "label": "weak",
+      "full": 0.5135831573450056,
+      "recent": 0.49651626423535833
+    },
+    {
+      "posting": "cal-113",
+      "label": "strong",
+      "full": 0.7751795686764933,
+      "recent": 0.7633847474737242
+    },
+    {
+      "posting": "cal-113",
+      "label": "plausible",
+      "full": 0.750781796088276,
+      "recent": 0.7555906485834016
+    },
+    {
+      "posting": "cal-113",
+      "label": "weak",
+      "full": 0.6366098561957816,
+      "recent": 0.6368356692117619
+    },
+    {
+      "posting": "cal-116",
+      "label": "strong",
+      "full": 0.7435297382281449,
+      "recent": 0.7437750172146094
+    },
+    {
+      "posting": "cal-116",
+      "label": "plausible",
+      "full": 0.7235872701466465,
+      "recent": 0.7235432813423559
+    },
+    {
+      "posting": "cal-116",
+      "label": "weak",
+      "full": 0.4452039447561932,
+      "recent": 0.41811875955568284
+    },
+    {
+      "posting": "cal-117",
+      "label": "strong",
+      "full": 0.7632907197526697,
+      "recent": 0.7440248867382755
+    },
+    {
+      "posting": "cal-117",
+      "label": "plausible",
+      "full": 0.6797329243455347,
+      "recent": 0.6679671151147963
+    },
+    {
+      "posting": "cal-117",
+      "label": "weak",
+      "full": 0.5803146515803858,
+      "recent": 0.5827130302021968
+    },
+    {
+      "posting": "cal-119",
+      "label": "strong",
+      "full": 0.7887327781492186,
+      "recent": 0.7808305108214797
+    },
+    {
+      "posting": "cal-119",
+      "label": "plausible",
+      "full": 0.7702156596933277,
+      "recent": 0.7630594940041663
+    },
+    {
+      "posting": "cal-119",
+      "label": "weak",
+      "full": 0.4707094644173442,
+      "recent": 0.46420483726677864
+    },
+    {
+      "posting": "cal-120",
+      "label": "strong",
+      "full": 0.7129163529088971,
+      "recent": 0.705325741135687
+    },
+    {
+      "posting": "cal-120",
+      "label": "plausible",
+      "full": 0.5907585370024164,
+      "recent": 0.5765478114580141
+    },
+    {
+      "posting": "cal-120",
+      "label": "weak",
+      "full": 0.5806005274556036,
+      "recent": 0.5544770029567911
+    },
+    {
+      "posting": "cal-122",
+      "label": "strong",
+      "full": 0.7626259877205681,
+      "recent": 0.7512033522756371
+    },
+    {
+      "posting": "cal-122",
+      "label": "plausible",
+      "full": 0.7864923404315147,
+      "recent": 0.7796645630873974
+    },
+    {
+      "posting": "cal-122",
+      "label": "weak",
+      "full": 0.548137751350501,
+      "recent": 0.5513478033757674
+    },
+    {
+      "posting": "cal-124",
+      "label": "strong",
+      "full": 0.7374581456757722,
+      "recent": 0.7300956229075015
+    },
+    {
+      "posting": "cal-124",
+      "label": "plausible",
+      "full": 0.7361369207881446,
+      "recent": 0.7154332001441409
+    },
+    {
+      "posting": "cal-124",
+      "label": "weak",
+      "full": 0.5556882834094222,
+      "recent": 0.545031697793915
+    },
+    {
+      "posting": "cal-123",
+      "label": "strong",
+      "full": 0.6824694001084661,
+      "recent": 0.6822198671269573
+    },
+    {
+      "posting": "cal-123",
+      "label": "plausible",
+      "full": 0.6231388200329302,
+      "recent": 0.6094734145662727
+    },
+    {
+      "posting": "cal-123",
+      "label": "weak",
+      "full": 0.5946343485396854,
+      "recent": 0.5956108278736628
+    },
+    {
+      "posting": "cal-126",
+      "label": "strong",
+      "full": 0.7380664706416611,
+      "recent": 0.6331000506681318
+    },
+    {
+      "posting": "cal-126",
+      "label": "plausible",
+      "full": 0.6999066899693608,
+      "recent": 0.6676730549181022
+    },
+    {
+      "posting": "cal-126",
+      "label": "weak",
+      "full": 0.47141834510301767,
+      "recent": 0.4553122233027265
+    },
+    {
+      "posting": "cal-127",
+      "label": "strong",
+      "full": 0.7480534266699623,
+      "recent": 0.737505993421834
+    },
+    {
+      "posting": "cal-127",
+      "label": "plausible",
+      "full": 0.7011092735510777,
+      "recent": 0.6875883882569672
+    },
+    {
+      "posting": "cal-127",
+      "label": "weak",
+      "full": 0.6293461390952705,
+      "recent": 0.6237862007109174
+    },
+    {
+      "posting": "cal-125",
+      "label": "strong",
+      "full": 0.7580204400639642,
+      "recent": 0.7414587347983328
+    },
+    {
+      "posting": "cal-125",
+      "label": "plausible",
+      "full": 0.7263931859420959,
+      "recent": 0.7226470511038384
+    },
+    {
+      "posting": "cal-125",
+      "label": "weak",
+      "full": 0.6061422621063425,
+      "recent": 0.6018169971271318
+    },
+    {
+      "posting": "cal-128",
+      "label": "strong",
+      "full": 0.7721423381772354,
+      "recent": 0.7678791768341838
+    },
+    {
+      "posting": "cal-128",
+      "label": "plausible",
+      "full": 0.6695976645371495,
+      "recent": 0.6576783429555879
+    },
+    {
+      "posting": "cal-128",
+      "label": "weak",
+      "full": 0.523243558830168,
+      "recent": 0.49023026825583216
+    },
+    {
+      "posting": "cal-129",
+      "label": "strong",
+      "full": 0.8001128888379688,
+      "recent": 0.7931360653404063
+    },
+    {
+      "posting": "cal-129",
+      "label": "plausible",
+      "full": 0.6678570885370482,
+      "recent": 0.6616668286959999
+    },
+    {
+      "posting": "cal-129",
+      "label": "weak",
+      "full": 0.5425099891510105,
+      "recent": 0.45840335141825117
+    },
+    {
+      "posting": "cal-130",
+      "label": "strong",
+      "full": 0.7021063550054516,
+      "recent": 0.5920110785857989
+    },
+    {
+      "posting": "cal-130",
+      "label": "plausible",
+      "full": 0.6272647959533318,
+      "recent": 0.6257137802712051
+    },
+    {
+      "posting": "cal-130",
+      "label": "weak",
+      "full": 0.35912459059516527,
+      "recent": 0.3306220426481437
+    },
+    {
+      "posting": "cal-132",
+      "label": "strong",
+      "full": 0.7298415021559912,
+      "recent": 0.7181458507911276
+    },
+    {
+      "posting": "cal-132",
+      "label": "plausible",
+      "full": 0.7016529633171948,
+      "recent": 0.688364427959281
+    },
+    {
+      "posting": "cal-132",
+      "label": "weak",
+      "full": 0.4171986748273656,
+      "recent": 0.4122605812522472
+    },
+    {
+      "posting": "cal-133",
+      "label": "strong",
+      "full": 0.7817655396970802,
+      "recent": 0.7801658819542803
+    },
+    {
+      "posting": "cal-133",
+      "label": "plausible",
+      "full": 0.7224483673253378,
+      "recent": 0.7148896702668416
+    },
+    {
+      "posting": "cal-133",
+      "label": "weak",
+      "full": 0.6254042332245777,
+      "recent": 0.6085712113397365
+    },
+    {
+      "posting": "cal-134",
+      "label": "strong",
+      "full": 0.8678132173163671,
+      "recent": 0.8722332396155236
+    },
+    {
+      "posting": "cal-134",
+      "label": "plausible",
+      "full": 0.7847287795495459,
+      "recent": 0.7681990827353206
+    },
+    {
+      "posting": "cal-134",
+      "label": "weak",
+      "full": 0.35966393436445615,
+      "recent": 0.34409983461039445
+    },
+    {
+      "posting": "cal-135",
+      "label": "strong",
+      "full": 0.7671752342757682,
+      "recent": 0.7434123105605014
+    },
+    {
+      "posting": "cal-135",
+      "label": "plausible",
+      "full": 0.7046201146857302,
+      "recent": 0.7041480131000764
+    },
+    {
+      "posting": "cal-135",
+      "label": "weak",
+      "full": 0.44707560439402916,
+      "recent": 0.454660510802027
+    },
+    {
+      "posting": "cal-136",
+      "label": "strong",
+      "full": 0.8638129746645092,
+      "recent": 0.8528949772176282
+    },
+    {
+      "posting": "cal-136",
+      "label": "plausible",
+      "full": 0.8027187703304846,
+      "recent": 0.7354432398547428
+    },
+    {
+      "posting": "cal-136",
+      "label": "weak",
+      "full": 0.36225811587188333,
+      "recent": 0.35667431778651765
+    },
+    {
+      "posting": "cal-137",
+      "label": "strong",
+      "full": 0.734029877873269,
+      "recent": 0.7187936048550703
+    },
+    {
+      "posting": "cal-137",
+      "label": "plausible",
+      "full": 0.6740525235405778,
+      "recent": 0.6411667379140821
+    },
+    {
+      "posting": "cal-137",
+      "label": "weak",
+      "full": 0.611737554126768,
+      "recent": 0.598322667165144
+    },
+    {
+      "posting": "cal-138",
+      "label": "strong",
+      "full": 0.7952099546193321,
+      "recent": 0.7674401537066323
+    },
+    {
+      "posting": "cal-138",
+      "label": "plausible",
+      "full": 0.7088629337861364,
+      "recent": 0.6872305368304727
+    },
+    {
+      "posting": "cal-138",
+      "label": "weak",
+      "full": 0.5023676704942123,
+      "recent": 0.4943646530443159
+    },
+    {
+      "posting": "cal-140",
+      "label": "strong",
+      "full": 0.741983491856196,
+      "recent": 0.712967949769013
+    },
+    {
+      "posting": "cal-140",
+      "label": "plausible",
+      "full": 0.6442998586598159,
+      "recent": 0.603406276999909
+    },
+    {
+      "posting": "cal-140",
+      "label": "weak",
+      "full": 0.5032047226040501,
+      "recent": 0.4468567111043436
+    },
+    {
+      "posting": "cal-139",
+      "label": "strong",
+      "full": 0.7357460085404406,
+      "recent": 0.7346247311593418
+    },
+    {
+      "posting": "cal-139",
+      "label": "plausible",
+      "full": 0.7083079024307781,
+      "recent": 0.6899066769005661
+    },
+    {
+      "posting": "cal-139",
+      "label": "weak",
+      "full": 0.6728785588135866,
+      "recent": 0.6545804182897355
+    },
+    {
+      "posting": "cal-141",
+      "label": "strong",
+      "full": 0.7626541578346722,
+      "recent": 0.7461315596136023
+    },
+    {
+      "posting": "cal-141",
+      "label": "plausible",
+      "full": 0.7112808357018321,
+      "recent": 0.7037445662401269
+    },
+    {
+      "posting": "cal-141",
+      "label": "weak",
+      "full": 0.5578620963351978,
+      "recent": 0.5510635554116602
+    }
+  ],
+  "full": {
+    "accuracy": 0.9644444444444444,
+    "pairs": 450,
+    "strongAhead": {
+      "n": 278,
+      "correct": 271
+    }
+  },
+  "recent": {
+    "accuracy": 0.94,
+    "pairs": 450,
+    "strongAhead": {
+      "n": 278,
+      "correct": 263
+    }
+  }
+}
