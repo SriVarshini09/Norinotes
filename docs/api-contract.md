@@ -13,11 +13,16 @@ Session cookie: `SESSION_COOKIE_NAME` (default `norinote_session`), httpOnly, se
 - DELETE `/api/auth/account` with body `{ confirm }`
 
 ## Onboarding and profile
-- GET `/api/onboarding`; PUT `/api/onboarding` with body `{ step, data }`, steps: resume, contact, authorization,
-  screening, attestations (`{ attestations }`, as on `PUT /api/profile`), preferences. Finishing creates a first lane from the preferences. The authorization step needs
-  `workAuth.status`; without it the PUT returns 400 "Choose your work status". The status (citizen, permanent_resident,
-  visa, other) is what the matching gates and form answers read for citizenship and permanent residence; being
-  authorised to work says neither.
+- GET `/api/onboarding`; PUT `/api/onboarding` with body `{ step, data, skip? }`, steps: resume, contact, authorization,
+  screening, attestations (`{ attestations }`, as on `PUT /api/profile`), preferences. Both return `{ step, profile,
+  skipped }`, where `skipped` lists the personal-fact steps skipped so far and still unanswered. `skip: true` on one of
+  authorization, screening, attestations, preferences advances the wizard without answering anything: no data is read,
+  the step is marked in `onboarding.skipped` (a marker that nothing was answered there, never a default), and a later
+  ordinary save of the step clears the mark. Resume and contact can't be skipped (400). Finishing creates a first lane from the preferences
+  (none when it was skipped: matching then starts from a temporary lane of the person's most recent role). The
+  authorization step needs `workAuth.status` when it is saved; without it the PUT returns 400 "Choose your work status".
+  The status (citizen, permanent_resident, visa, other) is what the matching gates and form answers read for citizenship
+  and permanent residence; being authorised to work says neither.
 - GET `/api/me`, PUT `/api/profile`. `autoApplyDailyCap` (0 to 100) is the daily limit: applications approved per day
   in the person's own time zone, by any channel. 0 means "not set", so the default 20 applies; turning the limit off is
   not offered (docs/api-contract.md, Nori page). `attestations` holds the person's answer per kind of form attestation (`privacy`,

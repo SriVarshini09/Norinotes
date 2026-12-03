@@ -152,6 +152,16 @@ the status does not change).
 
 `resume → contact → authorization → screening → preferences → done`. It only moves forward.
 
+- **Skip ("fill in later"):** the four personal-fact steps (authorization, screening, attestations,
+  preferences) may be skipped instead of saved: `PUT /api/onboarding` with `skip: true` sends no data and
+  advances the progress. The step is recorded in `preferences.onboarding.skipped` — a marker that nothing
+  was answered there, never a default. Answering the step at last (an ordinary `PUT`) clears the mark; a
+  skip of a step the profile already answers only moves the progress on, so the marker never covers stored
+  answers. Resume and contact can't be skipped. What the funnel owes it instead: a personal fact a form
+  needs is asked at the point of use — the application parks as `needs_user` with the question pending, and
+  the answer lands in the application and the answer bank (see Applications above). A skipped preferences
+  step means no lane and no lane filter: matching runs a temporary lane from the person's most recent role.
+
 ## Known issues, not fixed
 
 Scored as how often (1–10) × how bad (1–10). Below 5: written down, code left alone.

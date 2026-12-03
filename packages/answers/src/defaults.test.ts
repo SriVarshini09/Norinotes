@@ -33,6 +33,16 @@ describe("profile defaults", () => {
     expect(defaultAnswer(q("1", "Do you require sponsorship?", "boolean"), noAuth, ctx)).toBeNull();
   });
 
+  it("asks a work authorisation question a skipped profile never answered", () => {
+    // The onboarding steps may be skipped ("fill in later"): unanswered stays unanswered, so the question is
+    // left for the person at the form it belongs to (needs_user), never defaulted.
+    const skipped = factsFrom({});
+    expect(defaultAnswer(q("1", "Are you legally authorized to work in the United States?", "boolean"), skipped, ctx)).toBeNull();
+    expect(defaultAnswer(q("1", "Will you now or in the future require sponsorship?", "boolean"), skipped, ctx)).toBeNull();
+    expect(defaultAnswer(q("1", "Are you a US citizen?", "boolean"), skipped, ctx)).toBeNull();
+    expect(defaultAnswer(q("1", "Please provide your desired salary", "text"), skipped, ctx)).toBeNull();
+  });
+
   it("reads a flat work authorisation as the home country's", () => {
     const flat = factsFrom({ ...profile, workAuth: { authorized: true, needsSponsorship: true, country: "US" } });
     expect(defaultAnswer(q("1", "Will you require sponsorship?", "boolean"), flat, ctx)).toBe("Yes");

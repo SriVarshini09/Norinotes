@@ -11,6 +11,8 @@ import { parseProfileContact, parseProfilePreferences, parseSalaryExpectation, n
  */
 
 export const ONBOARDING_STEPS = ["resume", "contact", "authorization", "screening", "attestations", "preferences"] as const;
+/** The steps a person may skip ("fill in later"): everything after the essentials (resume, contact). */
+export const SKIPPABLE_STEPS = ONBOARDING_STEPS.slice(2) as OnboardingStepId[];
 export type OnboardingStepId = (typeof ONBOARDING_STEPS)[number];
 export type OnboardingStep = OnboardingStepId | "done";
 
@@ -69,10 +71,11 @@ export const STEP_KEYS: Record<OnboardingStepId, (keyof ProfilePatch)[]> = {
 
 // ---- stored -> web ----------------------------------------------------------------------------------------------------
 
-export function readOnboarding(row: Pick<ProfileRow, "preferences">): { step: OnboardingStep; completedAt: string | null } {
+export function readOnboarding(row: Pick<ProfileRow, "preferences">): { step: OnboardingStep; completedAt: string | null; skipped: OnboardingStepId[] } {
   const o = rec(rec(row.preferences).onboarding);
   const step = o.step === "done" || ONBOARDING_STEPS.includes(o.step as OnboardingStepId) ? (o.step as OnboardingStep) : "resume";
-  return { step, completedAt: typeof o.completedAt === "string" ? o.completedAt : null };
+  const skipped = Array.isArray(o.skipped) ? [...new Set(o.skipped)].filter((s): s is OnboardingStepId => ONBOARDING_STEPS.slice(2).includes(s as OnboardingStepId)) : [];
+  return { step, completedAt: typeof o.completedAt === "string" ? o.completedAt : null, skipped };
 }
 
 function workAuthOut(raw: unknown) {
@@ -219,4 +222,43 @@ export function withOnboarding(prefs: unknown, step: OnboardingStep, now: Date):
   const previous = readOnboarding({ preferences: rec(prefs) });
   const completedAt = step === "done" ? (previous.completedAt ?? now.toISOString()) : previous.completedAt;
   return { ...rec(prefs), onboarding: { step, ...(completedAt ? { completedAt } : {}) } };
+}
+
+/**
+ * Marks an onboarding step skipped ("fill in later"), or clears the mark when the step was answered at last. A skipped
+ * step is a visible marker that nothing was answered there, never a default. Only the personal-fact steps may be skipped.
+ */
+export function withSkipped(prefs: unknown, step: OnboardingStepId, skip: boolean, now: Date, next: OnboardingStep): Rec {
+  const previous = readOnboarding({ preferences: rec(prefs) });
+  const list = skip ? [...new Set([...previous.skipped, step])] : previous.skipped.filter((s) => s !== step);
+  const out = withOnboarding(prefs, next, now);
+  const o = rec(out.onboarding);
+  if (list.length) o.skipped = list;
+  return out;
+}
+
+/**
+ * Whether the stored profile already answers anything the step would have saved. A skip of an answered step only moves
+ * the progress on: the "skipped, unanswered" marker must never cover stored answers.
+ */
+export function onboardingStepAnswered(row: Pick<ProfileRow, "workAuth" | "preferences" | "salaryExpectation" | "startDate" | "eeo">, step: OnboardingStepId): boolean {
+  const prefs = rec(row.preferences);
+  switch (step) {
+    case "authorization": {
+      const us = rec(rec(row.workAuth)["US"]);
+      if (us.authorized === true || us.authorized === false || us.status != null || us.clearance === true || us.clearance === false) return true;
+      return prefs.willingToRelocate === true || prefs.willingToRelocate === false || typeof prefs.remotePreference === "string";
+    }
+    case "screening":
+      return Object.keys(rec(row.salaryExpectation)).length > 0 || (typeof row.startDate === "string" && row.startDate.trim() !== "")
+        || Object.keys(rec(row.eeo)).length > 0 || prefs.over18 === true || prefs.over18 === false
+        || (typeof prefs.heardAbout === "string" && prefs.heardAbout.trim() !== "")
+        || typeof prefs.noticePeriodWeeks === "number" || typeof prefs.securityClearance === "string";
+    case "attestations":
+      return Object.keys(rec(prefs.attestations)).length > 0;
+    case "preferences":
+      return ["titles", "locations", "salaryMin", "stages", "excludeCompanies", "remote"].some((k) => rec(prefs)[k] !== undefined);
+    default:
+      return true;
+  }
 }

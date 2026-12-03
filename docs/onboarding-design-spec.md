@@ -17,7 +17,7 @@ Status: decided, except the items under [Still open](#14-still-open).
 |---|---|
 | Where | `apps/landing`, route group `(onboarding)`, one route per step, so Nori walks in from sign-up and the browser's Back works |
 | Shell | The auth shell (scene 5/12 from 1024 px, a band below), with a 560 px form column and a progress header |
-| Steps | The API's six (`ONBOARDING_STEPS`), each saved with `PUT /api/onboarding` when you press **Continue** |
+| Steps | The API's six (`ONBOARDING_STEPS`), each saved with `PUT /api/onboarding` when you press **Continue**. Onboarding demands only the essentials: resume and contact. The four personal-fact steps (work, questions, agreements, preferences) carry a **Fill in later** skip button: `PUT /api/onboarding` with `skip: true`, which saves nothing and marks the step `skipped` — unanswered, never defaulted. A skipped fact is asked where it belongs, at the form that needs it (the application parks as `needs_user`), and answering the step later clears the mark |
 | Resume | Upload (PDF, DOCX, up to 10 MB) or paste; then the career graph is revealed card by card |
 | Self-identification | In the questions step, folded away, "I don't wish to answer" by default |
 | Scene | The workshop (take `workshop-1`): one column crop and one band crop for every step |
@@ -129,6 +129,8 @@ from the resume's `profilePatch`, then from the account email. **Continue** send
 | Preferences | `preferences { titles, locations, remote, salaryMin, excludeCompanies }` | At least one title | Remote: Only remote, Remote is fine, No remote (`only`, `ok`, `no`). **Finish** saves and goes to done |
 
 - Checks run on **Continue**, as on the auth forms: errors under their fields, focus to the first.
+- **Fill in later** (the last button in the footer, on work, questions, agreements and preferences): skips the step
+  without saving anything — the API marks it `skipped` — and lands on the next step. Never busied with the save.
 - A failed save shows the API's message in the error box above the footer and keeps every value.
 - **Back** goes to the previous step without saving the current one, and keeps its unsaved values in memory for the
   visit, so returning shows them.
@@ -170,6 +172,10 @@ settles, the resume step's first.
 - Reads `GET /api/lanes` (the lane the API made: its titles and locations), `GET /api/inbox/address` (shown only when
   `configured` is true, as "Your Nori inbox: alex.r@inbox.norinote.com", with a short line on what it's for), and the
   graph count from the resume step (or `GET /api/graph`).
+- The lane row goes honest when preferences were skipped: the lane never arrives, so once the lanes read comes back it
+  reads "Not set. Nori starts from the roles in your resume." and its circle stays dashed.
+- Every step skipped on the way here is listed under "Fill in later", each with a link to its step and the note
+  "not answered yet. Nori asks when an application needs it." — unanswered stays unanswered, never defaulted.
 - The shortlist row checks `GET /api/shortlist` every 5 s for up to a minute. When jobs arrive: "3 jobs fit you already"
   and Nori `celebrate`s again. After a minute: "Nori is still looking. They'll be on your dashboard." No spinner; the
   row's circle is dashed.
