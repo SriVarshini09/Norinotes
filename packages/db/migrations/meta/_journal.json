@@ -155,6 +155,13 @@
       "when": 1795888105540,
       "tag": "0021_brown_omega_red",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796331074100,
+      "tag": "0022_jazzy_loa",
+      "breakpoints": true
     }
   ]
 }

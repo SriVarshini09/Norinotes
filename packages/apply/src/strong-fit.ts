@@ -69,7 +69,7 @@ export async function prepareStrongFitsAhead(db: Db, userId: string, fits: reado
       : null;
     if (reason) { out.skipped.push({ jobId: f.jobId, reason }); continue; }
     seen.add(job!.companyId);
-    const res = await createApplication(db, userId, f.jobId, { now: opts.now });
+    const res = await createApplication(db, userId, f.jobId, { now: opts.now, by: "system" });
     if (!res.created) { out.skipped.push({ jobId: f.jobId, reason: res.reason }); continue; }
     room--;
     await logEvent(db, res.application.id, STRONG_FIT_STEP, `Strong fit (${Math.round(f.fit * 100)}%): Nori prepares it right away`, { data: { fit: f.fit } });

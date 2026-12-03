@@ -67,6 +67,18 @@ export {
 } from "./outcomes.js";
 export type { BoardSize, FitBand, OutcomeHistoryRow, OutcomeKind, OutcomeRow, OutcomeState, OutcomeStats, OutcomeSummary, Resolution, SyncResult } from "./outcomes.js";
 export {
+  OUTCOME_EVENT_KINDS, OUTCOME_EVENT_SOURCES, applicationJobId, listApplicationEvents, listOutcomeLedger,
+  personActionForShortlistChange, pipelineEventsForTransition, recordOutcomeEvent, shortlistStatuses,
+} from "./outcome-events.js";
+export type { LedgerEntry, OutcomeEventKind, OutcomeEventRow, OutcomeEventSource, RecordEvent } from "./outcome-events.js";
+export { conversionSegments, emphasisOfApplications, EMPHASIS_GROUPS, pooledConversionCounts, type PooledCounts, type SegmentRow } from "./segments.js";
+export { COLD_START_RANGE, COLD_START_RATE, POOLED_MIN, PRIOR_STRENGTH, betaCdf, betaQuantile, posteriorFor, CONFIDENT_WIDTH } from "./posterior.js";
+export type { Gate, Posterior, Prior, PooledBucket } from "./posterior.js";
+export type { ConversionReport, EmphasisGroup } from "./segments.js";
+export {
+  fixtureMailSource, noMailSource, syncMailSignals, type MailSignal, type MailSource, type MailSyncResult,
+} from "./mail-source.js";
+export {
   OUTCOME_DIMENSIONS, OUTCOME_LEARNING, applyOutcomeLearning, jobFeatures, learnFromOutcomes, loadOutcomeLearning, outcomeNudge, refreshOutcomeLearning,
 } from "./outcome-learning.js";
 export type { JobFeatures, OutcomeDimension, OutcomeLearning, OutcomeNudge } from "./outcome-learning.js";

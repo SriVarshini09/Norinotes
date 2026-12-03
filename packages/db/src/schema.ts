@@ -549,10 +549,36 @@ export const outcomes = pgTable("outcomes", {
   uniqueIndex("outcomes_application_kind_active_uq").on(t.applicationId, t.kind).where(sql`${t.deletedAt} IS NULL`),
 ]);
 
+/**
+ * The person-visible event ledger behind the outcome engine (see docs/outcomes.md, "The event ledger"). One row per
+ * person action (Apply/Skip on a maybe queue row, a dismissal) and per pipeline event (submitted, the employer's own
+ * confirmation read as sent, the form handed to the person at a captcha or sign-in, cancelled). Append-only; mail-derived
+ * signals are not mirrored here — they live in `outcomes`, which carries their one-per-kind and correction semantics.
+ * "No reply yet" is never a stored event: it is derived on read, like in `outcomes`.
+ */
+export const outcomeEvents = pgTable("outcome_events", {
+  id: id(),
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  jobId: uuid("job_id").notNull().references(() => jobs.id, { onDelete: "cascade" }),
+  /** The application when the event has one (a person's Apply creates it; a Skip has none). */
+  applicationId: uuid("application_id").references(() => applications.id, { onDelete: "cascade" }),
+  kind: text("kind").$type<"maybe_applied" | "maybe_skipped" | "dismissed" | "submitted" | "sent" | "captcha_needs_you" | "cancelled">().notNull(),
+  at: ts("at").notNull().defaultNow(),
+  /** `person`: the person's own action. `pipeline`: the apply pipeline's own state changes. */
+  source: text("source").$type<"person" | "pipeline">().notNull(),
+  /** kind-specific detail: the shortlist row's previous status, the captcha kind, who acted. Never personal data. */
+  data: jsonb("data").$type<Record<string, unknown>>().notNull().default({}),
+  createdAt: createdAt(),
+}, (t) => [
+  index("outcome_events_user_at_idx").on(t.userId, t.at),
+  index("outcome_events_application_idx").on(t.applicationId),
+  index("outcome_events_job_idx").on(t.jobId),
+]);
+
 export const schema = {
   companies, jobs, jobSpecs, jobEmbeddings, users, sessions, authTokens, profiles, lanes, careerPoints,
   careerPointEmbeddings, shortlist, applications, resumes, answerBank, formRecipes, runEvents, inboxAddresses, inboxMessages,
-  channels, channelMessages, llmUsage, outcomes, applyLocks,
+  channels, channelMessages, llmUsage, outcomes, outcomeEvents, applyLocks,
 };
 
 /**

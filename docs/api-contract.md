@@ -240,6 +240,17 @@ Session cookie: `SESSION_COOKIE_NAME` (default `norinote_session`), httpOnly, se
   Rates are over settled applications. `learning` is the nudge Nori learned (`{ active, resolved, positive, needed,
   computedAt, nudges: [{ dimension, value, positive, resolved, delta }] }`), or null when it cannot be computed. No
   model call.
+- GET `/api/outcomes/events` (optional `limit`, 1 to 200, default 50): the person-visible ledger, newest first. Each
+  entry is `{ id, at, kind, source, applicationId, jobId, jobTitle, companyName, data }` with `source` `"person"` |
+  `"pipeline"` | `"mail"`. Kinds: `maybe_applied`, `maybe_skipped`, `dismissed`, `submitted`, `sent`,
+  `captcha_needs_you`, `cancelled` (person and pipeline), and `reply`, `interview`, `rejection`, `offer` (mail, from the
+  same rows the summary reads). "No reply yet" appears never - it is derived, not stored.
+- GET `/api/outcomes/conversion` (optional `days`: 7, 30, 90 or 365, or 0 for all time; default 90): conversion segments
+  over the person's submitted applications, with posteriors (see docs/outcomes.md).
+  Returns `{ windowDays, overall, bySource, byRoleFamily, byEmphasis, minSample, noResponseDays }` where every segment
+  is a stats row (the same shape as the summary's) and `byEmphasis` rows also carry `group` (`kept`, `measured`, `off`).
+  When a segment's posterior is available its rows gain `posterior: { k, interviews, prior, interval, mean, gate }`
+  (below `minSample` the row stays counts-only and `posterior.prior` says where the number comes from).
 
 ## Nori page ("Apply for me")
 - GET/PUT `/api/nori/settings`: `{ settings: { spacingMinutes (1-60, default 4), minFit, aggressiveness, skipCompanies,

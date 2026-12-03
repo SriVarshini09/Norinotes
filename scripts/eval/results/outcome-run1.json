@@ -1,0 +1,623 @@
+{
+  "generatedAt": "2026-12-03T21:14:32.988Z",
+  "deterministicAt": "2026-12-03T00:00:00.000Z",
+  "seed": 20261203,
+  "cost": "$0.00 (no provider calls)",
+  "world": {
+    "users": 3,
+    "applications": 510,
+    "settled": 486,
+    "pending": 24,
+    "plantedSignals": 332
+  },
+  "planted": {
+    "sources": {
+      "greenhouse": 0.12,
+      "ashby": 0.08,
+      "lever": 0.04
+    },
+    "families": {
+      "Software Engineer": 1,
+      "Registered Nurse": 0.7,
+      "Product Manager": 0.5
+    },
+    "emphasis": {
+      "kept": 1.8,
+      "measured": 1,
+      "off": 1
+    },
+    "rejectionShare": 0.45,
+    "replyShare": 0.2,
+    "settledDaysAgo": 45,
+    "freshCount": 8,
+    "appsPerUser": 162
+  },
+  "smoke": {
+    "maybeApplied": 6,
+    "submitted": 6,
+    "sent": 6
+  },
+  "mail": {
+    "recorded": 332,
+    "secondSyncRecorded": 0,
+    "planted": 332
+  },
+  "pooled": {
+    "overall": {
+      "k": 492,
+      "interviews": 43
+    },
+    "bySource": {
+      "greenhouse": {
+        "k": 168,
+        "interviews": 23
+      },
+      "ashby": {
+        "k": 162,
+        "interviews": 11
+      },
+      "lever": {
+        "k": 162,
+        "interviews": 9
+      }
+    },
+    "byEmphasis": {
+      "kept": {
+        "k": 145,
+        "interviews": 21
+      },
+      "measured": {
+        "k": 154,
+        "interviews": 9
+      },
+      "off": {
+        "k": 193,
+        "interviews": 13
+      }
+    }
+  },
+  "segments": {
+    "windowDays": null,
+    "overall": {
+      "key": "all",
+      "applications": 172,
+      "settled": 164,
+      "pending": 8,
+      "responses": 109,
+      "interviews": 13,
+      "rejections": 64,
+      "offers": 0,
+      "noResponse": 55,
+      "responseRate": 0.665,
+      "interviewRate": 0.079,
+      "smallSample": false,
+      "posterior": {
+        "k": 164,
+        "interviews": 13,
+        "prior": "pooled",
+        "mean": 0.079457277265745,
+        "interval": [
+          0.048303078377739644,
+          0.1163035550280011
+        ],
+        "gate": "measured"
+      }
+    },
+    "bySource": [
+      {
+        "key": "greenhouse",
+        "applications": 59,
+        "settled": 56,
+        "pending": 3,
+        "responses": 38,
+        "interviews": 6,
+        "rejections": 20,
+        "offers": 0,
+        "noResponse": 18,
+        "responseRate": 0.679,
+        "interviewRate": 0.107,
+        "smallSample": false,
+        "posterior": {
+          "k": 56,
+          "interviews": 6,
+          "prior": "pooled",
+          "mean": 0.10901317829457365,
+          "interval": [
+            0.05154416469777562,
+            0.18133804509166546
+          ],
+          "gate": "provisional"
+        }
+      },
+      {
+        "key": "ashby",
+        "applications": 57,
+        "settled": 54,
+        "pending": 3,
+        "responses": 35,
+        "interviews": 4,
+        "rejections": 23,
+        "offers": 0,
+        "noResponse": 19,
+        "responseRate": 0.648,
+        "interviewRate": 0.074,
+        "smallSample": false,
+        "posterior": {
+          "k": 54,
+          "interviews": 4,
+          "prior": "pooled",
+          "mean": 0.07364104694640632,
+          "interval": [
+            0.027185017361443888,
+            0.1367739425948234
+          ],
+          "gate": "provisional"
+        }
+      },
+      {
+        "key": "lever",
+        "applications": 56,
+        "settled": 54,
+        "pending": 2,
+        "responses": 36,
+        "interviews": 3,
+        "rejections": 21,
+        "offers": 0,
+        "noResponse": 18,
+        "responseRate": 0.667,
+        "interviewRate": 0.056,
+        "smallSample": false,
+        "posterior": {
+          "k": 54,
+          "interviews": 3,
+          "prior": "pooled",
+          "mean": 0.05556875778977981,
+          "interval": [
+            0.016575731890600458,
+            0.11185356435091404
+          ],
+          "gate": "measured"
+        }
+      }
+    ],
+    "byRoleFamily": [
+      {
+        "key": "software_engineering",
+        "applications": 64,
+        "settled": 56,
+        "pending": 8,
+        "responses": 34,
+        "interviews": 6,
+        "rejections": 18,
+        "offers": 0,
+        "noResponse": 22,
+        "responseRate": 0.607,
+        "interviewRate": 0.107,
+        "smallSample": false,
+        "posterior": {
+          "k": 56,
+          "interviews": 6,
+          "prior": "pooled",
+          "mean": 0.10513720930232558,
+          "interval": [
+            0.0488066355468664,
+            0.17646563117093178
+          ],
+          "gate": "provisional"
+        }
+      },
+      {
+        "key": "healthcare",
+        "applications": 54,
+        "settled": 54,
+        "pending": 0,
+        "responses": 36,
+        "interviews": 3,
+        "rejections": 22,
+        "offers": 0,
+        "noResponse": 18,
+        "responseRate": 0.667,
+        "interviewRate": 0.056,
+        "smallSample": false,
+        "posterior": {
+          "k": 54,
+          "interviews": 3,
+          "prior": "pooled",
+          "mean": 0.05847694225176568,
+          "interval": [
+            0.018194527107885272,
+            0.11595695980784954
+          ],
+          "gate": "measured"
+        }
+      },
+      {
+        "key": "product",
+        "applications": 54,
+        "settled": 54,
+        "pending": 0,
+        "responses": 39,
+        "interviews": 4,
+        "rejections": 24,
+        "offers": 0,
+        "noResponse": 15,
+        "responseRate": 0.722,
+        "interviewRate": 0.074,
+        "smallSample": false,
+        "posterior": {
+          "k": 54,
+          "interviews": 4,
+          "prior": "pooled",
+          "mean": 0.07488741171582883,
+          "interval": [
+            0.027959638400393498,
+            0.13844765572996803
+          ],
+          "gate": "provisional"
+        }
+      }
+    ],
+    "byEmphasis": [
+      {
+        "key": "kept",
+        "group": "kept",
+        "applications": 51,
+        "settled": 51,
+        "pending": 0,
+        "responses": 34,
+        "interviews": 8,
+        "rejections": 17,
+        "offers": 0,
+        "noResponse": 17,
+        "responseRate": 0.667,
+        "interviewRate": 0.157,
+        "smallSample": false,
+        "posterior": {
+          "k": 51,
+          "interviews": 8,
+          "prior": "pooled",
+          "mean": 0.1558286760219646,
+          "interval": [
+            0.0837856817293017,
+            0.24218344014051213
+          ],
+          "gate": "provisional"
+        }
+      },
+      {
+        "key": "measured",
+        "group": "measured",
+        "applications": 54,
+        "settled": 54,
+        "pending": 0,
+        "responses": 38,
+        "interviews": 3,
+        "rejections": 25,
+        "offers": 0,
+        "noResponse": 16,
+        "responseRate": 0.704,
+        "interviewRate": 0.056,
+        "smallSample": false,
+        "posterior": {
+          "k": 54,
+          "interviews": 3,
+          "prior": "pooled",
+          "mean": 0.055763422086425145,
+          "interval": [
+            0.016682876249444083,
+            0.11212952217318434
+          ],
+          "gate": "measured"
+        }
+      },
+      {
+        "key": "off",
+        "group": "off",
+        "applications": 67,
+        "settled": 59,
+        "pending": 8,
+        "responses": 37,
+        "interviews": 2,
+        "rejections": 22,
+        "offers": 0,
+        "noResponse": 22,
+        "responseRate": 0.627,
+        "interviewRate": 0.034,
+        "smallSample": false,
+        "posterior": {
+          "k": 59,
+          "interviews": 2,
+          "prior": "pooled",
+          "mean": 0.03601772621061961,
+          "interval": [
+            0.0076046485896237165,
+            0.0808717077741265
+          ],
+          "gate": "measured"
+        }
+      }
+    ],
+    "weekOverall": {
+      "key": "all",
+      "applications": 10,
+      "settled": 2,
+      "pending": 8,
+      "responses": 2,
+      "interviews": 0,
+      "rejections": 0,
+      "offers": 0,
+      "noResponse": 0,
+      "responseRate": null,
+      "interviewRate": null,
+      "smallSample": true,
+      "posterior": {
+        "k": 2,
+        "interviews": 0,
+        "prior": "pooled",
+        "mean": 0.05813709677419354,
+        "interval": [
+          0.000025120408064154227,
+          0.24751075988013244
+        ],
+        "gate": "provisional"
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "mail: the sync recorded every planted signal exactly once",
+      "pass": true,
+      "got": 332,
+      "want": 332
+    },
+    {
+      "name": "mail: syncing the same fixture twice records nothing",
+      "pass": true,
+      "got": 0,
+      "want": 0
+    },
+    {
+      "name": "no reply yet: no outcomes row exists for a planted-silent application",
+      "pass": true,
+      "got": 0,
+      "want": 0
+    },
+    {
+      "name": "no reply yet: the same application reads as derived no_response, not stored",
+      "pass": true,
+      "got": "no_response",
+      "want": "no_response"
+    },
+    {
+      "name": "ledger: exactly the smoke trail's person actions (2 maybes applied)",
+      "pass": true,
+      "got": 2,
+      "want": 2
+    },
+    {
+      "name": "ledger: exactly the smoke trail's submitted events",
+      "pass": true,
+      "got": 2,
+      "want": 2
+    },
+    {
+      "name": "ledger: sent events only where the send is trusted (the person's word counts)",
+      "pass": true,
+      "got": 2,
+      "want": 2
+    },
+    {
+      "name": "ledger: mail outcomes appear in the merged timeline as mail (interview present, none lost)",
+      "pass": true,
+      "got": {
+        "mailKinds": [
+          "interview",
+          "interview",
+          "interview",
+          "interview"
+        ],
+        "total": 109
+      },
+      "want": {
+        "expected": 109
+      }
+    },
+    {
+      "name": "segments: greenhouse recovered its planted interview rate (+-0.035)",
+      "pass": true,
+      "got": {
+        "observed": 0.107,
+        "planted": 0.1148
+      },
+      "want": 0.11484444444444446
+    },
+    {
+      "name": "segments: ashby recovered its planted interview rate (+-0.035)",
+      "pass": true,
+      "got": {
+        "observed": 0.074,
+        "planted": 0.0743
+      },
+      "want": 0.07431111111111115
+    },
+    {
+      "name": "segments: lever recovered its planted interview rate (+-0.035)",
+      "pass": true,
+      "got": {
+        "observed": 0.056,
+        "planted": 0.0361
+      },
+      "want": 0.036088888888888906
+    },
+    {
+      "name": "segments: the planted source gap survives (greenhouse well above lever)",
+      "pass": true,
+      "got": {
+        "greenhouse": 0.107,
+        "lever": 0.056
+      },
+      "want": "gap > 0.05"
+    },
+    {
+      "name": "segments: settled denominator = cohort settled + the smoke applications their reply settled, pending = the fresh cohort",
+      "pass": true,
+      "got": {
+        "settled": 164,
+        "pending": 8
+      },
+      "want": {
+        "settled": 164,
+        "pending": 8
+      }
+    },
+    {
+      "name": "segments: settled applications all show as interviewed/replied/no_response counts",
+      "pass": true,
+      "got": {
+        "key": "all",
+        "applications": 172,
+        "settled": 164,
+        "pending": 8,
+        "responses": 109,
+        "interviews": 13,
+        "rejections": 64,
+        "offers": 0,
+        "noResponse": 55,
+        "responseRate": 0.665,
+        "interviewRate": 0.079,
+        "rejectionRate": 0.39,
+        "medianDaysToFirstReply": 11,
+        "smallSample": false,
+        "posterior": {
+          "k": 164,
+          "interviews": 13,
+          "prior": "pooled",
+          "mean": 0.079457277265745,
+          "interval": [
+            0.048303078377739644,
+            0.1163035550280011
+          ],
+          "gate": "measured"
+        }
+      },
+      "want": "settled == responses + noResponse"
+    },
+    {
+      "name": "emphasis: the reader agrees with the planted tailoring reports (0 mismatches)",
+      "pass": true,
+      "got": 0,
+      "want": 0
+    },
+    {
+      "name": "segments: kept emphasis recovered its planted lift (+-0.04)",
+      "pass": true,
+      "got": {
+        "observed": 0.157,
+        "planted": 0.1173
+      },
+      "want": 0.157
+    },
+    {
+      "name": "segments: kept beats off by roughly the planted multiplier ratio",
+      "pass": true,
+      "got": {
+        "kept": 0.157,
+        "off": 0.034
+      },
+      "want": "ratio > 1.4"
+    },
+    {
+      "name": "segments: all three role families appear with counts",
+      "pass": true,
+      "got": [
+        "software_engineering",
+        "healthcare",
+        "product"
+      ],
+      "want": 3
+    },
+    {
+      "name": "window: days=7 sees only the fresh cohort and the fresh smoke applications",
+      "pass": true,
+      "got": 10,
+      "want": 10
+    },
+    {
+      "name": "window: the fresh cohort settles nothing (counts only)",
+      "pass": true,
+      "got": {
+        "smallSample": true,
+        "responseRate": null
+      },
+      "want": "counts only"
+    },
+    {
+      "name": "window: an off-list size is refused",
+      "pass": true,
+      "got": "days: one of 7, 30, 90, 365 or",
+      "want": "days: one of..."
+    },
+    {
+      "name": "posterior: mean follows the documented formula with the pooled prior it selected",
+      "pass": true,
+      "got": {
+        "mean": 0.10901317829457365,
+        "expected": 0.10901317829457365,
+        "prior": "pooled"
+      },
+      "want": 0.10901317829457365
+    },
+    {
+      "name": "posterior: the pooled prior is used (pool k = 168 >= 5)",
+      "pass": true,
+      "got": {
+        "prior": "pooled",
+        "poolK": 168
+      },
+      "want": 5
+    },
+    {
+      "name": "posterior: the interval holds ~90% of the posterior's mass",
+      "pass": true,
+      "got": 0.9,
+      "want": 0.9
+    },
+    {
+      "name": "posterior: every segment's gate follows its own interval and k (9 rows)",
+      "pass": true,
+      "got": [],
+      "want": "none"
+    },
+    {
+      "name": "posterior: the whole-person bucket (k ~ 164) clears the confidence gate; the fresh window's settled two stay provisional",
+      "pass": true,
+      "got": {
+        "overall": "measured",
+        "week": "provisional"
+      },
+      "want": "overall measured, week provisional"
+    },
+    {
+      "name": "posterior: k=0 is exactly the cold-start prior, gate prior",
+      "pass": true,
+      "got": {
+        "mean": 0.0635,
+        "gate": "prior"
+      },
+      "want": 0.0635
+    },
+    {
+      "name": "posterior: a bucket this person never acted in reads the pooled prior, labelled as one",
+      "pass": true,
+      "got": {
+        "gate": "prior",
+        "mean": 0.05574698795180723
+      },
+      "want": 0.05574698795180723
+    }
+  ],
+  "passed": true,
+  "determinism": {
+    "rerunMatches": true
+  }
+}

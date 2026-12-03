@@ -1,6 +1,7 @@
 import type { ApplicationStatus } from "@norinote/shared";
 import { and, applications, companies, eq, gte, inArray, isNull, jobs, ne, or, profiles, runEvents, shortlist, sql, users } from "@norinote/db";
 import type { Db } from "@norinote/db";
+import { pipelineEventsForTransition, recordOutcomeEvent, shortlistStatuses } from "@norinote/match";
 import { capDayStart, effectiveDailyCap, readTimeZone } from "./day.js";
 import { checkTransition, submitMayHaveHappened, transitionPatch, type AppSnapshot, type TransitionOptions } from "./state.js";
 import { canonicalJobUrl } from "./schema.js";
@@ -79,6 +80,11 @@ export async function transitionApplication(db: Db, applicationId: string, to: A
     level: to === "failed" ? "error" : to === "needs_user" ? "warn" : "info",
     data: { from: row.status, to, ...(opts.data ?? {}) },
   });
+  // The outcome ledger (docs/outcomes.md): the person-visible pipeline events of this move. Fired after the write, so an
+  // event never describes a transition that did not happen.
+  for (const ev of pipelineEventsForTransition({ from: row.status, to, by: opts.by, error: opts.error ?? null, receipt: opts.receipt ?? updated.receipt, data: opts.data ?? null })) {
+    await recordOutcomeEvent(db, { userId: updated.userId, jobId: updated.jobId, applicationId: updated.id, kind: ev.kind, at: now, source: "pipeline", data: ev.data });
+  }
   return { ok: true, noop: false, application: updated };
 }
 
@@ -112,7 +118,7 @@ export type CreateApplicationResult =
  * Queue an application for a job. One per user and job. Also refuses a second posting of the same company and normalised
  * title within 30 days (the same role listed on two boards, or reposted), so the employer never hears from us twice.
  */
-export async function createApplication(db: Db, userId: string, jobId: string, opts: { now?: Date } = {}): Promise<CreateApplicationResult> {
+export async function createApplication(db: Db, userId: string, jobId: string, opts: { now?: Date; by?: "person" | "system" } = {}): Promise<CreateApplicationResult> {
   const now = opts.now ?? new Date();
   const [existing] = await db.select().from(applications).where(and(eq(applications.userId, userId), eq(applications.jobId, jobId))).limit(1);
   if (existing) return { created: false, reason: "already_exists", application: existing };
@@ -148,7 +154,12 @@ export async function createApplication(db: Db, userId: string, jobId: string, o
   await logEvent(db, row.id, "created", `Queued ${job.title} at ${job.companyName}`);
   // Whoever started it (Apply, a batch, Telegram), the job leaves the person's recommended list - a maybe row included:
   // the person decided, and an application the decision never auto-sends is what a maybe can become.
+  const actedOn = await shortlistStatuses(db, userId, jobId);
   await db.update(shortlist).set({ status: "applied" }).where(and(eq(shortlist.userId, userId), eq(shortlist.jobId, jobId), inArray(shortlist.status, ["new", "maybe"])));
+  // The outcome ledger (docs/outcomes.md): an Apply on a maybe row is a person action. Autopilot (by: "system") never
+  // sees a maybe, so the event would never fire from a system path anyway - the guard keeps the ledger honest about who acted.
+  const maybeRow = (opts.by ?? "person") === "person" ? actedOn.find((r) => r.status === "maybe") : undefined;
+  if (maybeRow) await recordOutcomeEvent(db, { userId, jobId, applicationId: row.id, kind: "maybe_applied", at: now, source: "person", data: { shortlistId: maybeRow.id } });
   return { created: true, application: row };
 }
 

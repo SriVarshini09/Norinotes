@@ -260,7 +260,7 @@ export type OutcomeHistoryRow = {
   outcomes: Array<{ kind: OutcomeKind; at: Date }>;
 };
 
-const CHUNK = 1000;
+export const CHUNK = 1000;
 
 /** Submitted applications with their job, fit band, tailoring version and active outcomes. One user, or all (product report). */
 export async function loadOutcomeHistory(db: Db, opts: { userId?: string; since?: Date } = {}): Promise<OutcomeHistoryRow[]> {

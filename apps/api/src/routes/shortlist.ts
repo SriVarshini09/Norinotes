@@ -3,7 +3,8 @@ import { and, applications, careerPoints, companies, desc, eq, freshJobSql, inAr
 import { z } from "zod";
 import { SkipReason, companyKey, isSkippedCompany, readSkipCompanies } from "@norinote/shared";
 import {
-  MATCHER_SKIP_REASONS, WIDENED_BY, clearSkipEffect, loadSkipEffects, shortlistReading, widenedByOf, withoutWidenedReasons, type WidenedBy,
+  MATCHER_SKIP_REASONS, WIDENED_BY, clearSkipEffect, loadSkipEffects, personActionForShortlistChange, recordOutcomeEvent,
+  shortlistReading, shortlistStatuses, widenedByOf, withoutWidenedReasons, type WidenedBy,
 } from "@norinote/match";
 import { JOBS } from "@norinote/queue";
 import { requireUser } from "../auth/session.js";
@@ -146,8 +147,15 @@ const Dismiss = z.object({ reason: SkipReason.nullable().optional() });
 export async function dismissShortlistJob(ctx: Ctx, userId: string, jobId: string, reason: SkipReason | null = null): Promise<{ reason: SkipReason | null; addedToSkipList: boolean }> {
   const { db } = ctx;
   const now = ctx.now();
+  const before = await shortlistStatuses(db, userId, jobId);
   const done = await db.update(shortlist).set({ status: "dismissed", dismissedAt: now, skipReason: reason })
     .where(and(eq(shortlist.userId, userId), eq(shortlist.jobId, jobId), inArray(shortlist.status, ["new", "maybe"]))).returning({ id: shortlist.id });
+  if (done.length > 0) {
+    // The outcome ledger (docs/outcomes.md): the person's own dismissal. The sibling postings dismissed alongside it are
+    // the system's move, not a person action, and record nothing.
+    const kind = personActionForShortlistChange(before[0]?.status ?? "new", "dismissed");
+    if (kind) await recordOutcomeEvent(db, { userId, jobId, kind, at: now, source: "person", data: { shortlistId: before[0]!.id, ...(reason ? { reason } : {}) } });
+  }
   if (done.length > 0) {
     // Dismissing a role dismisses its postings in other cities too, so the same role does not come straight back.
     const [job] = await db.select({ title: jobs.title, companyId: jobs.companyId }).from(jobs).where(eq(jobs.id, jobId)).limit(1);

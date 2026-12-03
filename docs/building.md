@@ -20,7 +20,7 @@ Zod schemas and types: `Job`, `JobSpec`, `CareerPoint`, `Lane`, `ShortlistItem`,
 
 - Tables in camelCase (`jobs`, `jobSpecs`, `jobEmbeddings`, `companies`, `careerPoints`, `careerPointEmbeddings`,
   `shortlist`, `applications`, `resumes`, `answerBank`, `runEvents`, `inboxAddresses`, `inboxMessages`, `channels`,
-  `llmUsage`, `outcomes`, `users`, `sessions`, `authTokens`, `profiles`, `lanes`).
+  `llmUsage`, `outcomes`, `outcomeEvents`, `users`, `sessions`, `authTokens`, `profiles`, `lanes`).
 - `Db`, `getDb()`, `closeDb()`, `connect({ url?, pgliteDir? })`, `migrate(handle)`, `queryRows(db, sql)`, and
   re-exports of drizzle helpers (`eq`, `and`, `sql`, `cosineDistance`, ...).
 - Tests: `import { createTestDb } from "@norinote/db/testing"` gives `{ db, close }`, a fresh in-memory PGlite with
