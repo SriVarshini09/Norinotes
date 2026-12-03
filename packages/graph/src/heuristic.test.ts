@@ -83,6 +83,11 @@ describe("header parsing from the benchmark failures", () => {
     expect(r).toMatchObject({ title: "Product Analytics Intern", org: "Fernwood Software", startDate: "2023", endDate: null });
   });
 
+  it("splits \"Title, Employer — Location (date)\" without leaving a stray bracket", () => {
+    const [r] = roles("EXPERIENCE\nSoftware Engineer Intern, Lumen Health — Remote (Summer 2020)\n- Wrote React screens.\n");
+    expect(r).toMatchObject({ title: "Software Engineer Intern", org: "Lumen Health", startDate: "2020" });
+  });
+
   it("strips a product tag from the title and keeps the employer", () => {
     const [r] = roles("EXPERIENCE\nCloud Infrastructure Engineer, Google Cloud | Google | Feb 2022 - Present\n- Built alerting rules.\n");
     expect(r).toMatchObject({ title: "Cloud Infrastructure Engineer", org: "Google" });

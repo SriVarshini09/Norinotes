@@ -46,7 +46,7 @@ const DEGREE_RE = /\b(?:bachelor|master|doctor|ph\.?d|b\.?s\.?c?|b\.?a\.?|b\.?e\
 const SCHOOL_RE = /\b(?:university|college|institute|school|academy|polytechnic)\b/i;
 
 const clean = (s: string) => s.replace(/\s+/g, " ").trim();
-const stripEdges = (s: string) => s.replace(/^[\s,;:|•·–—-]+|[\s,;:|•·–—-]+$/g, "");
+const stripEdges = (s: string) => s.replace(/^[\s,;:|•·–—)-]+|[\s,;:|•·–—(-]+$/g, "");
 
 /** "DataEngineer" from a poor text layer: split camelCase runs, glued small words and dot joins. Used sparingly. */
 function deglue(s: string): string {
@@ -90,11 +90,11 @@ function parseHeader(rawLines: string[]): Header {
     const at = /^(.+?)\s+(?:at|@)\s+(.+)$/i.exec(p);
     return at && TITLE_RE.test(at[1]!) ? [at[1]!, at[2]!] : [p];
   });
+  parts = parts.map(deglue).filter((p) => !EMPLOYMENT_PART.test(p) && !isLocationPart(p));
   if (parts.length === 1) {
     const c = parts[0]!.split(/\s*,\s*/);
     if (c.length >= 2 && TITLE_RE.test(c[0]!) && !TITLE_RE.test(c[1]!)) parts = [c[0]!, c.slice(1).join(", ")];
   }
-  parts = parts.map(deglue).filter((p) => !EMPLOYMENT_PART.test(p) && !isLocationPart(p));
   // The title is the part with the most title words; company hints ("Inc", "Labs") count against it.
   let ti = 0, best = -Infinity;
   const words = new RegExp(TITLE_RE.source, "gi");
