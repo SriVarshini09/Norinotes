@@ -6,7 +6,7 @@ import { and, applications, applyBatches, asc, companies, desc, eq, inArray, inb
 import { applicationInFlight, runLastSeen, RUN_FRESH_MS, approveAndSubmit, approveBeforePrepared, clearSubmitClick, createApplication, dailyCapReached, LiveInput, liveFrameKey, logEvent, markSent, MAX_FINISH_BATCH, retryApplication, saveAnswers, submitMayHaveHappened, transitionApplication, unansweredQuestions, type ApplicationRow, type ApproveResult } from "@norinote/apply";
 import { saveAnswer } from "@norinote/answers";
 import { JOBS } from "@norinote/queue";
-import { requireUser } from "../auth/session.js";
+import { requireConfirmedEmail, requireUser } from "../auth/session.js";
 import { HttpError, intParam, notFound, parseBody, uuidParam } from "../http.js";
 import { applicationFlow } from "../application-flow.js";
 import { brandfetchLogo, companyLogoDomain, toApplication, toJob, toResume, toRunEvent } from "../serialize.js";
@@ -207,6 +207,7 @@ export function applicationRoutes(ctx: Ctx): Hono<AppEnv> {
     const { jobId, send } = await parseBody(c, Create);
     const userId = c.get("user").id;
     if (send) {
+      requireConfirmedEmail(c.get("user"));
       const cap = await dailyCapReached(db, userId, ctx.now());
       if (cap) throw new HttpError(429, `Today's limit of ${cap.cap} applications is used up`, "Raise the daily limit in Nori's settings, or try again tomorrow.");
     }
@@ -218,6 +219,7 @@ export function applicationRoutes(ctx: Ctx): Hono<AppEnv> {
   r.get("/:id", auth, async (c) => c.json(await detail(await ownedApplication(db, c.get("user").id, uuidParam(c)))));
 
   r.post("/:id/approve", auth, async (c) => {
+    requireConfirmedEmail(c.get("user"));
     const app = await ownedApplication(db, c.get("user").id, uuidParam(c));
     const body = await parseBody(c, Approve);
     const res = await approveApplication(ctx, app, body.answers);

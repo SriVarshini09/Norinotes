@@ -87,7 +87,9 @@ async function remember(db: Db, userId: string, kind: string, before: Record<str
   return row!.id;
 }
 
-type Deps = { now: Date; atsTypes: readonly string[] | null; enqueuePrepare: (applicationId: string) => Promise<unknown>; enqueueMatch: () => Promise<unknown> };
+const CONFIRM_FIRST = "Confirm your email first: Nori sends applications once you open the link we emailed you";
+
+type Deps = { now: Date; emailConfirmed: boolean; atsTypes: readonly string[] | null; enqueuePrepare: (applicationId: string) => Promise<unknown>; enqueueMatch: () => Promise<unknown> };
 
 /** Carries out one action; returns what it did (with its undo id), or null when there was nothing to do. */
 async function act(db: Db, userId: string, a: z.infer<typeof Intent>["actions"][number], deps: Deps): Promise<ChatAction | null> {
@@ -144,6 +146,7 @@ async function act(db: Db, userId: string, a: z.infer<typeof Intent>["actions"][
       return { kind: a.kind, summary: a.kind === "skip_company" ? `Skipping ${value} from now on` : `No longer skipping ${value}`, undoId };
     }
     case "apply_now": {
+      if (!deps.emailConfirmed) return { kind: a.kind, summary: CONFIRM_FIRST, undoId: null };
       const n = Math.min(Math.max(Number.parseInt(value, 10) || 10, 1), 50);
       const ids = await recommendedJobIds(db, userId, { now: deps.now, limit: n, atsTypes: deps.atsTypes });
       if (!ids.length) return { kind: a.kind, summary: "No Recommended jobs to send right now", undoId: null };
@@ -164,6 +167,7 @@ async function act(db: Db, userId: string, a: z.infer<typeof Intent>["actions"][
     }
     case "schedule_on":
     case "schedule_off": {
+      if (a.kind === "schedule_on" && !deps.emailConfirmed) return { kind: a.kind, summary: CONFIRM_FIRST, undoId: null };
       const before = await getSchedule(db, userId);
       const time = a.kind === "schedule_on" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value) ? value : before.time;
       const next: Partial<NoriSchedule> = a.kind === "schedule_on" ? { enabled: true, paused: false, time } : { paused: true };
