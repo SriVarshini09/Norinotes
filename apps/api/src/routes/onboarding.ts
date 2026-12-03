@@ -8,12 +8,12 @@ import { JOBS } from "@norinote/queue";
 import { ensureProfile, requireUser } from "../auth/session.js";
 import { HttpError, parseBody, parseWith } from "../http.js";
 import {
-  advance, buildUpdate, ONBOARDING_STEPS, ProfilePatch, readOnboarding, STEP_KEYS, toProfile, withOnboarding, type OnboardingStepId,
+  advance, buildUpdate, ONBOARDING_STEPS, onboardingStepAnswered, ProfilePatch, readOnboarding, SKIPPABLE_STEPS, STEP_KEYS, toProfile, withSkipped, type OnboardingStepId,
 } from "../profile-model.js";
 import { ingestResume, type IngestResult } from "../resume-ingest.js";
 import { enqueueSoft, limitUser, type AppEnv, type Ctx } from "../types.js";
 
-const Body = z.object({ step: z.enum(ONBOARDING_STEPS), data: z.record(z.string(), z.unknown()).default({}) });
+const Body = z.object({ step: z.enum(ONBOARDING_STEPS), data: z.record(z.string(), z.unknown()).default({}), skip: z.boolean().default(false) });
 const ResumeData = z.object({ text: z.string().min(20, "Paste the full resume text").max(200_000).optional() });
 
 export function onboardingRoutes(ctx: Ctx): Hono<AppEnv> {
@@ -24,12 +24,14 @@ export function onboardingRoutes(ctx: Ctx): Hono<AppEnv> {
   r.get("/", auth, async (c) => {
     const user = c.get("user");
     const row = await ensureProfile(db, user.id);
-    return c.json({ step: readOnboarding(row).step, profile: toProfile(row, user.email) });
+    const read = readOnboarding(row);
+    return c.json({ step: read.step, profile: toProfile(row, user.email), skipped: read.skipped });
   });
 
   r.put("/", auth, async (c) => {
     const user = c.get("user");
-    const { step, data } = await parseBody(c, Body);
+    const { step, data, skip } = await parseBody(c, Body);
+    if (skip && !(SKIPPABLE_STEPS as string[]).includes(step)) throw new HttpError(400, "Resume and contact can't be skipped");
     const current = await ensureProfile(db, user.id);
 
     let resume: IngestResult | null = null;
@@ -41,25 +43,27 @@ export function onboardingRoutes(ctx: Ctx): Hono<AppEnv> {
       }
     }
 
-    // Unknown keys are dropped by the schema; keys that belong to another step are dropped here.
-    const patch = parseWith(ProfilePatch, data);
+    // Unknown keys are dropped by the schema; keys that belong to another step are dropped here. A skipped step sends no
+    // data: nothing is answered there, and the step is marked so the facts stay honest (never defaulted).
+    const patch = skip ? {} : parseWith(ProfilePatch, data);
     const allowed = new Set<string>(STEP_KEYS[step as OnboardingStepId]);
     const scoped = Object.fromEntries(Object.entries(patch).filter(([k]) => allowed.has(k))) as typeof patch;
     // Forms ask for it as a legal fact, so the person states it; it is never filled in for them.
-    if (step === "authorization" && !scoped.workAuth?.status) throw new HttpError(400, "Choose your work status");
+    if (step === "authorization" && !skip && !scoped.workAuth?.status) throw new HttpError(400, "Choose your work status");
 
     const fresh = await ensureProfile(db, user.id);
     const update = buildUpdate(fresh, scoped);
     const before = readOnboarding(current).step;
     const next = advance(readOnboarding(fresh).step, step);
+    const markSkipped = skip && !onboardingStepAnswered(fresh, step as OnboardingStepId);
     const [row] = await db.update(profiles)
-      .set({ ...update, preferences: withOnboarding(update.preferences ?? fresh.preferences, next, ctx.now()), updatedAt: ctx.now() })
+      .set({ ...update, preferences: withSkipped(update.preferences ?? fresh.preferences, step as OnboardingStepId, markSkipped, ctx.now(), next), updatedAt: ctx.now() })
       .where(eq(profiles.userId, user.id)).returning();
     const saved = row ?? fresh;
 
     if (next === "done" && before !== "done") await finishOnboarding(ctx, user.id, saved);
     else if (scoped.workAuth || scoped.securityClearance !== undefined) await enqueueSoft(ctx, JOBS.matchUser, { userId: user.id, reason: "profile" });
-    return c.json({ step: next, profile: toProfile(saved, user.email), note: resume?.note ?? null, resume });
+    return c.json({ step: next, profile: toProfile(saved, user.email), skipped: readOnboarding(saved).skipped, note: resume?.note ?? null, resume });
   });
 
   return r;

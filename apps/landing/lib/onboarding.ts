@@ -28,6 +28,8 @@ type State = {
   status: "idle" | "loading" | "ready" | "signed-out" | "failed";
   error: string | null;
   progress: Progress;
+  /** The personal-fact steps skipped so far, still unanswered. */
+  skipped: StepId[];
   profile: Profile | null;
   /** The resume read in this visit: its contact details and note. */
   ingest: Ingest | null;
@@ -36,7 +38,7 @@ type State = {
   drafts: Record<string, unknown>;
 };
 
-const INITIAL: State = { status: "idle", error: null, progress: "resume", profile: null, ingest: null, nodes: null, drafts: {} };
+const INITIAL: State = { status: "idle", error: null, progress: "resume", skipped: [], profile: null, ingest: null, nodes: null, drafts: {} };
 let state: State = INITIAL;
 const subs = new Set<() => void>();
 const set = (patch: Partial<State>) => {
@@ -55,15 +57,15 @@ export async function loadOnboarding({ fresh = false } = {}) {
   if (!fresh && (state.status === "loading" || state.status === "ready")) return;
   set(fresh ? { ...INITIAL, status: "loading" } : { status: "loading", error: null });
   const r = await api.onboarding();
-  if (r.ok) set({ status: "ready", progress: r.data.step, profile: r.data.profile });
+  if (r.ok) set({ status: "ready", progress: r.data.step, skipped: r.data.skipped, profile: r.data.profile });
   else set(r.status === 401 ? { status: "signed-out" } : { status: "failed", error: r.error });
 }
 
-/** Saves one step; on success the progress and profile are updated for every step. */
-export async function saveStep(step: StepId, data: Record<string, unknown>) {
-  const r = await api.saveStep(step, data);
+/** Saves one step; `skip` advances without answering (the API marks the step as skipped, unanswered). */
+export async function saveStep(step: StepId, data: Record<string, unknown>, skip = false) {
+  const r = await api.saveStep(step, data, skip);
   if (r.ok) {
-    set({ progress: r.data.step, profile: r.data.profile });
+    set({ progress: r.data.step, skipped: r.data.skipped, profile: r.data.profile });
     focusNextHeading = true;
   }
   return r;

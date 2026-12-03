@@ -108,6 +108,53 @@ describe("onboarding steps", () => {
     expect(await api.db.select().from(lanes).where(eq(lanes.userId, user.id))).toHaveLength(1);
   });
 
+  it("lets a fresh account skip the personal steps, never defaults a fact, and answer late", async () => {
+    const { cookie, user } = await api.signup("minimal@example.com");
+    await api.call("PUT", "/api/onboarding", { cookie, body: { step: "resume", data: {} } });
+    const contact = await api.call("PUT", "/api/onboarding", { cookie, body: { step: "contact", data: { fullName: "Ada King", email: "ada@example.com", city: "Oakland", state: "CA", country: "US", location: "Oakland, CA" } } });
+    expect(contact.json.step).toBe("authorization");
+
+    // The essentials can't be skipped: account, contact and resume are what onboarding demands.
+    expect((await api.call("PUT", "/api/onboarding", { cookie, body: { step: "resume", skip: true, data: {} } })).status).toBe(400);
+    expect((await api.call("PUT", "/api/onboarding", { cookie, body: { step: "contact", skip: true, data: {} } })).status).toBe(400);
+    expect((await api.call("GET", "/api/onboarding", { cookie })).json.step).toBe("authorization");
+
+    for (const step of ["authorization", "screening", "attestations"]) {
+      const r = await api.call("PUT", "/api/onboarding", { cookie, body: { step, skip: true, data: {} } });
+      expect(r.status).toBe(200);
+      expect(r.json.step).not.toBe(step);
+    }
+    const before = api.queuedOf("match.user").length;
+    const done = await api.call("PUT", "/api/onboarding", { cookie, body: { step: "preferences", skip: true, data: {} } });
+    expect(done.json.step).toBe("done");
+    expect(done.json.skipped).toEqual(["authorization", "screening", "attestations", "preferences"]);
+    expect(done.json.profile.onboarding.skipped).toEqual(["authorization", "screening", "attestations", "preferences"]);
+
+    // Nothing was answered, so nothing is stored: a skipped step is marked unanswered, never defaulted.
+    expect(done.json.profile.workAuth).toEqual({});
+    expect(done.json.profile.salaryExpectation).toBeNull();
+    expect(done.json.profile.over18).toBeNull();
+    expect(done.json.profile.eeo).toEqual({});
+    expect(done.json.profile.attestations).toEqual({ privacy: null, demographic_data: null, retention: null, accuracy: null, background_check: null, ai_policy: null, recording: null, arbitration: null, contact: null, terms: null });
+    expect(done.json.profile.preferences).toEqual({});
+
+    // Finishing still sets the account up: the inbox address and a first match run, without any lane from preferences.
+    const [addr] = await api.db.select().from(inboxAddresses).where(eq(inboxAddresses.userId, user.id));
+    expect(addr?.address).toMatch(/^nori-[a-z0-9]+@inbox\.norinote\.local$/);
+    expect(api.queuedOf("match.user").length).toBeGreaterThan(before);
+    expect(await api.db.select().from(lanes).where(eq(lanes.userId, user.id))).toHaveLength(0);
+
+    // Answering late clears the skip marker and never moves the wizard backwards.
+    const late = await api.call("PUT", "/api/onboarding", { cookie, body: { step: "authorization", data: { workAuth: { authorizedUS: true, status: "citizen", needsSponsorship: false } } } });
+    expect(late.json.step).toBe("done");
+    expect(late.json.skipped).toEqual(["screening", "attestations", "preferences"]);
+    expect(late.json.profile.workAuth).toMatchObject({ authorizedUS: true, status: "citizen" });
+
+    // A skip of a step with answers can't mark it unanswered.
+    expect((await api.call("PUT", "/api/onboarding", { cookie, body: { step: "authorization", skip: true, data: {} } })).status).toBe(200);
+    expect((await api.call("GET", "/api/onboarding", { cookie })).json.skipped).toEqual(["screening", "attestations", "preferences"]);
+  });
+
   it("validates the step and the data", async () => {
     const { cookie } = await api.signup("badstep@example.com");
     expect((await api.call("PUT", "/api/onboarding", { cookie, body: { step: "nope", data: {} } })).status).toBe(400);
