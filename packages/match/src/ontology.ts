@@ -40,7 +40,7 @@ export type OntologyBridge = {
 };
 
 /** Words that name a kind of software, not a product: never a partial O*NET technology key on their own. */
-const GENERIC_TECH_WORDS = new Set(["server", "servers", "software", "studio", "suite", "suite", "platform", "cloud", "database", "databases", "manager", "management", "language", "edition", "engine", "tools", "tool", "system", "systems", "framework", "library", "service", "services", "applications", "application", "free", "open", "source", "basic", "professional"]);
+const GENERIC_TECH_WORDS = new Set(["server", "servers", "software", "studio", "suite", "suite", "platform", "cloud", "database", "databases", "manager", "management", "language", "edition", "engine", "tools", "tool", "system", "systems", "framework", "library", "service", "services", "applications", "application", "free", "open", "source", "basic", "professional", "developer"]);
 
 let bridgeCache: OntologyBridge | null = null;
 

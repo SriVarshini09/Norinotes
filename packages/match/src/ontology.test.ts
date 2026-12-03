@@ -24,6 +24,15 @@ describe("requirement -> canonical skill: alias table first, ontology second", (
     expect(findSkillsInText("Experience with OpenShift", DEFAULT_SKILL_MAP)).toEqual(findSkillsInText("Experience with OpenShift", DEFAULT_SKILL_MAP));
   });
 
+  it("an ordinary role word in a title never resolves to an ontology-only product name", () => {
+    // "Oracle SQL Developer" (an O*NET Hot Technology) may not turn the bare word "developer" - as in the job title
+    // "React Developer" - into a required skill nobody's career graph carries: the heuristic spec would read every
+    // developer title as missing that tool, and widened pool rows fell below the widening floor over it.
+    expect(findSkillsInText("React Developer", DEFAULT_SKILL_MAP)).toEqual(["react"]);
+    expect(findSkillsInText("Senior Java Developer, Payments", DEFAULT_SKILL_MAP)).toEqual(["java"]);
+    expect(canonicalSkill("Oracle SQL Developer")).toMatch(/^onet:/);
+  });
+
   it("truly unknown skills keep their own key, as before", () => {
     expect(canonicalSkill("flurble wibbly wobbly")).toBe("flurble wibbly wobbly");
     expect(findSkillsInText("flurble wibbly wobbly", DEFAULT_SKILL_MAP)).toEqual([]);
