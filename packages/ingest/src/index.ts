@@ -22,7 +22,7 @@ export {
 export { BlockedByHostError } from "./connectors/workday.js";
 
 export {
-  FETCH_TIMEOUT_MS, USER_AGENT, MAX_ATTEMPTS, MAX_RETRY_AFTER_MS,
+  FETCH_TIMEOUT_MS, USER_AGENT, WORKABLE_USER_AGENT, MAX_ATTEMPTS, MAX_RETRY_AFTER_MS, HOST_BACKOFF_MS, HOST_BACKOFF_MAX_MS,
   RateLimitedError, HostBackoff, feedHost, parseRetryAfter, backoffMs, fetchWithRetry, getJson, getJsonConditional,
 } from "./http.js";
 

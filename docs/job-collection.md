@@ -12,6 +12,10 @@ there is no per-user web search.
 - Polite by default: our User-Agent, robots.txt obeyed on every request, per-host concurrency limits, Retry-After
   respected, conditional requests (ETag) where supported. No residential proxies, no captcha or Cloudflare challenge solving, no logged-in endpoints, no
   LinkedIn/Indeed/Glassdoor scraping.
+- Workable throttles by user agent: it 429ed the shared one for about 40 minutes mid-run while a browser UA kept
+  working, and production ingest reads the same widget API. Its requests — board reads, and fills once its form driver
+  lands — carry their own honest string, `WORKABLE_USER_AGENT` = `NorinoteBot/1.0 (+https://norinote.xyz/bot)`, so a
+  throttle on Workable cannot take down reads of every other board (and the reverse).
 
 ## Live and parked job systems
 
@@ -83,7 +87,7 @@ posting date, so a few fresh Lever jobs leave the 7-day window early.
 | Workday | `POST https://{tenant}.{wdN}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs` body `{"appliedFacets":{},"limit":20,"offset":0,"searchText":""}`; detail `GET /wday/cxs/{tenant}/{site}{externalPath}` | `limit` max 20; `total` capped at 2,000 and only reliable on page 1; offsets can wrap. Split large tenants by facets in `appliedFacets` (jobFamilyGroup, locations, timeType, workerSubType; recursion depth up to 4). About 10 concurrent requests per host at most. A wrong wdN returns 422; some tenants answer 401/403 to servers: skip them. |
 | Oracle | `GET https://{host}.fa.{region}.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.workLocation,requisitionList.secondaryLocations&finder=findReqs;siteNumber={site},limit=200,offset={n},sortBy=POSTING_DATES_DESC`; detail `recruitingCEJobRequisitionDetails?finder=ById;Id="{id}",siteNumber={site}` | Without `expand` the requisition list is empty. `TotalJobsCount` in `items[0]`. Field names vary by version. |
 | SmartRecruiters | `GET https://api.smartrecruiters.com/v1/companies/{id}/postings?limit=100&offset=n` | 10 requests/second documented. |
-| Workable | `GET https://apply.workable.com/api/v1/widget/accounts/{slug}?details=true` | Strict: 429 above 2 to 4 concurrent. |
+| Workable | `GET https://apply.workable.com/api/v1/widget/accounts/{slug}?details=true` | Strict: 429 above 2 to 4 concurrent. Sends its own User-Agent (`WORKABLE_USER_AGENT`). |
 | Recruitee | `GET https://{slug}.recruitee.com/api/offers/` | One response with descriptions. |
 | Teamtailor | `GET https://{slug}.teamtailor.com/jobs.rss` | Documented public RSS. |
 | Personio | `GET https://{slug}.jobs.personio.de/xml` (also `.com`) | XML. |
@@ -125,8 +129,10 @@ Early applicants get far more interviews, so the boards where people's jobs appe
   6 h — a careers site is a whole listing crawl with a detail page per job —, Workable
   3 h, SmartRecruiters 2 h, the rest 30 minutes), whatever its demand. Per-host limits (`HOST_BOARDS_PER_RUN`,
   `POLLS_PER_HOST`, Workable 2), robots.txt and Crawl-delay (http.ts), Retry-After and the host back-off apply to every
-  read. Greenhouse, Lever, Ashby, Breezy, Pinpoint, Teamtailor and Personio are read with If-None-Match, so an hourly
-  read of an unchanged board is a 304 with no body.
+  read. A host that keeps refusing us is backed off: its boards are skipped for the rest of the poll cycle, and a
+  Retry-After it named is honoured as a cooldown across cycles (up to an hour; ten minutes when it names none), so a
+  long refusal is not probed again the moment a cycle turns. Greenhouse, Lever, Ashby, Breezy, Pinpoint, Teamtailor and
+  Personio are read with If-None-Match, so an hourly read of an unchanged board is a 304 with no body.
 - A user waiting on a company (signup, a lane change) still boosts it for 24 hours (`boost_until`), which puts it first
   in the queue.
 - Each `ingest.poll-board` log line carries `demand`, `matching7d` and `nextPollMinutes`.

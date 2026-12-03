@@ -17,9 +17,13 @@ import { ensureCompany, upsertJobs } from "./store.js";
 import type { HttpOptions } from "./types.js";
 import { prettifyToken } from "./util.js";
 
-/** The host's feed is being rate limited and was backed off for this cycle; the board stays due and is tried next time. */
+/** The host's feed is being rate limited and was backed off; the board stays due and is tried when the host may be asked again. */
 export class HostBackedOffError extends Error {
-  constructor(readonly host: string) {
+  constructor(
+    readonly host: string,
+    /** Milliseconds left of the host's Retry-After cooldown; null when the host is off for the cycle only. */
+    readonly retryAfterMs: number | null = null,
+  ) {
     super(`${host} is refusing requests; skipping its boards for now`);
     this.name = "HostBackedOffError";
   }
@@ -133,7 +137,7 @@ export async function pollBoard(db: Db, board: { atsType: AtsType; token: string
   if (isBlockedBoard(atsType, token) || row?.blocked) return emptyResult("blocked");
 
   const host = feedHost(atsType, token);
-  if (opts.backoff?.isBackedOff(host)) throw new HostBackedOffError(host);
+  if (opts.backoff?.isBackedOff(host)) throw new HostBackedOffError(host, opts.backoff.cooldownMs(host));
 
   // A stored validator is only trusted while the board is healthy; a board coming back from a bad spell is read in full.
   const etag = row && (row.status === "active" || row.status === "candidate") ? row.etag : null;
@@ -141,7 +145,7 @@ export async function pollBoard(db: Db, board: { atsType: AtsType; token: string
   try {
     listed = toListResult(await getConnector(atsType).listJobs(token, { ...opts.http, fetch: opts.fetch }, { etag }));
   } catch (err) {
-    if (err instanceof RateLimitedError) opts.backoff?.rateLimited(host);
+    if (err instanceof RateLimitedError) opts.backoff?.rateLimited(host, err.retryAfterMs);
     else if (err instanceof BlockedByHostError || err instanceof RobotsDisallowedError) {
       if (row) await recordBlocked(db, row, now, err instanceof BlockedByHostError ? `blocked by host (${err.status})` : err.reason);
       // The host answered (with a refusal): this is the board's problem, not a reason to back the whole host off.

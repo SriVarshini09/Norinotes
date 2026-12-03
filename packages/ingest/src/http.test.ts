@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { json, routeFetch, withRobots } from "./__fixtures__/helpers.js";
 import {
-  backoffMs, feedHost, fetchWithRetry, getJson, HostBackoff, MAX_ATTEMPTS, MAX_RETRY_AFTER_MS, parseRetryAfter, RateLimitedError, USER_AGENT,
+  backoffMs, feedHost, fetchWithRetry, getJson, HostBackoff, HOST_BACKOFF_MAX_MS, HOST_BACKOFF_MS, MAX_ATTEMPTS, MAX_RETRY_AFTER_MS,
+  parseRetryAfter, RateLimitedError, USER_AGENT, WORKABLE_USER_AGENT,
 } from "./http.js";
 import { RobotsDisallowedError, RobotsUnavailableError } from "./robots.js";
 
@@ -38,6 +39,17 @@ describe("polite requests", () => {
     expect(USER_AGENT).toBe("NorinoteJobAgent/1.0 (+https://norinote.xyz)");
   });
 
+  it("sends a per-request user agent override, for robots.txt too", async () => {
+    const f = routeFetch({
+      "https://w.test/robots.txt": () => new Response("User-agent: *\nAllow: /\n", { headers: { "content-type": "text/plain" } }),
+      "https://w.test/": () => json({ ok: true }),
+    });
+    await getJson("https://w.test/widget", { fetch: f, userAgent: WORKABLE_USER_AGENT });
+    const agents = f.mock.calls.map((c) => ((c[1] as RequestInit).headers as Record<string, string>)["user-agent"]);
+    expect(agents).toEqual([WORKABLE_USER_AGENT, WORKABLE_USER_AGENT]);
+    expect(WORKABLE_USER_AGENT).toBe("NorinoteBot/1.0 (+https://norinote.xyz/bot)");
+  });
+
   it("retries a 429 honouring Retry-After, then succeeds", async () => {
     const sleeps: number[] = [];
     let n = 0;
@@ -62,8 +74,18 @@ describe("polite requests", () => {
     expect(err).toBeInstanceOf(RateLimitedError);
     expect((err as RateLimitedError).attempts).toBe(MAX_ATTEMPTS);
     expect((err as RateLimitedError).host).toBe("x.test");
+    expect((err as RateLimitedError).retryAfterMs).toBeNull();
     expect(f).toHaveBeenCalledTimes(3);
     expect(sleeps).toEqual([1125, 2250]);
+  });
+
+  it("carries the last refusal's Retry-After on the error, capped at the host back-off ceiling", async () => {
+    const long = routeFetch({ "https://x.test/": () => refuse(429, { "retry-after": "86400" }) });
+    const err = await getJson("https://x.test/a", { fetch: withRobots(long), sleep: async () => {} }).catch((e: unknown) => e);
+    expect((err as RateLimitedError).retryAfterMs).toBe(HOST_BACKOFF_MAX_MS);
+    const short = routeFetch({ "https://x.test/": () => refuse(429, { "retry-after": "1200" }) });
+    const err2 = await getJson("https://x.test/a", { fetch: withRobots(short), sleep: async () => {} }).catch((e: unknown) => e);
+    expect((err2 as RateLimitedError).retryAfterMs).toBe(1_200_000);
   });
 
   it("does not retry other errors; 404 is null", async () => {
@@ -137,6 +159,52 @@ describe("HostBackoff", () => {
     expect(b.isBackedOff("b")).toBe(false);
     expect(b.rateLimited("a")).toBe(false);
     expect(b.backedOffHosts).toEqual(["a"]);
+  });
+
+  it("honours a named Retry-After at once and lets it run out by the clock", () => {
+    let clock = 0;
+    const b = new HostBackoff(2, { now: () => clock });
+    expect(b.rateLimited("a", 5_000)).toBe(false);
+    expect(b.isBackedOff("a")).toBe(true);
+    expect(b.cooldownMs("a")).toBe(5_000);
+    clock += 5_000;
+    expect(b.isBackedOff("a")).toBe(false);
+    expect(b.cooldownMs("a")).toBeNull();
+  });
+
+  it("caps a named Retry-After at an hour and defaults to ten minutes without one", () => {
+    const clock = 0;
+    const b = new HostBackoff(2, { now: () => clock });
+    b.rateLimited("a", 3 * 3_600_000);
+    expect(b.cooldownMs("a")).toBe(HOST_BACKOFF_MAX_MS);
+    const c = new HostBackoff(2, { now: () => clock });
+    c.rateLimited("a");
+    c.rateLimited("a");
+    expect(c.isBackedOff("a")).toBe(true);
+    expect(c.cooldownMs("a")).toBe(HOST_BACKOFF_MS);
+  });
+
+  it("a new cycle clears the strikes but keeps a cooldown that is still running", () => {
+    let clock = 0;
+    const b = new HostBackoff(2, { now: () => clock });
+    b.rateLimited("a");
+    b.rateLimited("a");
+    b.rateLimited("b", 60_000);
+    clock += 1;
+    b.newCycle();
+    expect(b.isBackedOff("a")).toBe(true); // the ten-minute default is still running
+    expect(b.isBackedOff("b")).toBe(true); // its Retry-After has a minute to go
+    clock += 60_000;
+    expect(b.isBackedOff("b")).toBe(false);
+    clock += 9 * 60_000;
+    expect(b.isBackedOff("a")).toBe(false);
+  });
+
+  it("a board that answers ends the host's cooldown", () => {
+    const b = new HostBackoff(2);
+    b.rateLimited("a", 60_000);
+    b.ok("a");
+    expect(b.isBackedOff("a")).toBe(false);
   });
 
   it("maps job systems to their feed host", () => {

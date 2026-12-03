@@ -183,7 +183,7 @@ export async function registerConsumers(deps: ConsumerDeps): Promise<Consumers> 
   const limiter = new KeyedLimiter();
   const demandFor = createDemandCounter(db, now);
   const batcher = new MatchBatcher(queue, config.matchBatchMs, now);
-  let backoff = new HostBackoff();
+  const backoff = new HostBackoff();
 
   async function enqueueBoards(due: DueBoard[]): Promise<number> {
     let queued = 0;
@@ -203,8 +203,9 @@ export async function registerConsumers(deps: ConsumerDeps): Promise<Consumers> 
   }
 
   async function enqueueDueBoards(): Promise<number> {
-    // A new cycle starts with a clean slate: hosts that refused us last time are tried again.
-    backoff = new HostBackoff();
+    // A new cycle resets the strike streaks: hosts that refused us last time are tried again. A Retry-After cooldown
+    // a host is still serving out stays, so a long refusal is not probed again the moment a cycle turns.
+    backoff.newCycle();
     const due = await nextBoards(db, { now: now(), limit: config.boardsPerRun, perHostLimit: config.hostBoardsPerRun, candidates: "exclude", atsTypes: config.engineAts });
     const queued = await enqueueBoards(due);
     log.info("scheduler", { due: due.length, queued });
@@ -305,9 +306,11 @@ export async function registerConsumers(deps: ConsumerDeps): Promise<Consumers> 
         pollBoard(db, { atsType: company.atsType, token: company.atsToken }, { now: now(), fetch: deps.fetch, backoff, demand: demand.lanes, matching7d: demand.matching7d }));
     } catch (err) {
       if (err instanceof HostBackedOffError) {
-        // The host is refusing us: try this board again later without using up a retry. One retry per board per window:
+        // The host is refusing us: try this board again when it may be asked (a Retry-After cooldown it is still
+        // serving out, else the usual short retry), without using up a retry. One retry per board per window:
         // without the key, every waiting poll of a busy host queued its own retry, and they multiplied forever.
-        await queue.enqueue(JOBS.ingestPollBoard, { companyId }, { delaySeconds: BACKED_OFF_RETRY_SECONDS, dedupeKey: `backoff:${companyId}`, dedupeSeconds: BACKED_OFF_RETRY_SECONDS });
+        const delay = Math.max(BACKED_OFF_RETRY_SECONDS, Math.ceil((err.retryAfterMs ?? 0) / 1000));
+        await queue.enqueue(JOBS.ingestPollBoard, { companyId }, { delaySeconds: delay, dedupeKey: `backoff:${companyId}`, dedupeSeconds: delay });
         return { backedOff: err.host };
       }
       throw err;

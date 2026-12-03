@@ -20,10 +20,12 @@ export type NormalizedJob = {
   postedAt: Date | null;
 };
 
-/** Test seams and knobs for outgoing requests. Production code passes nothing. */
+/** Test seams and knobs for outgoing requests. Production code passes nothing except a connector's own User-Agent. */
 export type HttpOptions = {
   /** Replaces the global fetch (tests). */
   fetch?: typeof fetch;
+  /** Overrides the shared User-Agent for these requests (a connector with its own honest identity, such as Workable). */
+  userAgent?: string;
   /** Replaces the retry sleep (tests). */
   sleep?: (ms: number) => Promise<void>;
   /** Replaces Math.random in the backoff jitter (tests). */

@@ -1,4 +1,5 @@
 import { htmlToText } from "../html.js";
+import { WORKABLE_USER_AGENT } from "../http.js";
 import type { Connector, HttpOptions, ListResult, NormalizedJob } from "../types.js";
 import { parseDate, prettifyToken, REMOTE_RE, safeUrl } from "../util.js";
 import { feedError, getFeed, joinParts, parseJsonBody, str, uniq } from "./feed-kit.js";
@@ -62,6 +63,8 @@ function mergeDuplicate(into: NormalizedJob, other: NormalizedJob): void {
 }
 
 async function readBoard(token: string, http?: HttpOptions): Promise<ListResult> {
+  // Workable throttles by user agent, so its reads carry their own honest string (see WORKABLE_USER_AGENT).
+  const opts = { ...http, userAgent: WORKABLE_USER_AGENT };
   const base = widgetUrl(token);
   const byId = new Map<string, NormalizedJob>();
   const seenTokens = new Set<string>();
@@ -74,7 +77,7 @@ async function readBoard(token: string, http?: HttpOptions): Promise<ListResult>
   for (let page = 0; page < MAX_PAGES; page++) {
     let data: WkPage;
     try {
-      const res = await getFeed(url, http);
+      const res = await getFeed(url, opts);
       if (res.status === 404) return page === 0 ? { jobs: [], complete: true, notFound: true } : result(false);
       if (res.status !== 200) throw feedError(url, res.status);
       data = parseJsonBody<WkPage>(url, res.body);
@@ -100,7 +103,9 @@ async function readBoard(token: string, http?: HttpOptions): Promise<ListResult>
 
 /**
  * Workable public widget API: `GET apply.workable.com/api/v1/widget/accounts/{slug}?details=true` lists every open job
- * with its description. Workable answers 429 above 2 to 4 concurrent requests, so the scheduler keeps it at 2 per host.
+ * with its description, under the connector's own User-Agent (WORKABLE_USER_AGENT — the shared one was 429ed here for
+ * about 40 minutes mid-run). Workable answers 429 above 2 to 4 concurrent requests, so the scheduler keeps it at 2 per
+ * host.
  * If a response ever carries a continuation token (`nextPage`, `next_page`, `paging.next` or `token`) the next page is
  * requested with `&token=`; a page that fails after the first makes the read incomplete.
  */
