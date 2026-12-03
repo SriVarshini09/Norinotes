@@ -129,12 +129,12 @@ function Devices() {
   }, []);
   const others = list?.filter((s) => !s.current) ?? [];
   return (
-    <section aria-labelledby="devices-h" className={`${CARD} min-h-[300px] gap-0`}>
+    <section aria-labelledby="devices-h" className={`${CARD} gap-0`}>
       <h2 id="devices-h" className={`${H2} mb-1`}>
         Where you&rsquo;re signed in
       </h2>
       {!list ? (
-        <div aria-hidden="true" className="h-[180px]" />
+        <div aria-hidden="true" className="h-[60px]" />
       ) : (
         <ul>
           {list.map((s) => (
