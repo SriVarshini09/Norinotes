@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./ontology": "./src/ontology/esco.ts"
   },
   "dependencies": {
     "@norinote/db": "*",
