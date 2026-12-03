@@ -20,7 +20,7 @@ import { jobEmbeddingText, type EvidencePoint, type StoredJobSpec } from "@norin
 import {
   FIT_FIXTURES, NOW, type FailureClass, type FitLabel, type FitPostingFixture,
 } from "../../packages/match/src/benchmark/fixtures.ts";
-import { fitEmbedTexts, fitReport, reportMarkdown, scoreFixturePair, specRequirements, type FitPairResult } from "../../packages/match/src/benchmark/harness.ts";
+import { fitEmbedTexts, fitReport, reportMarkdown, scoreFixturePair, type FitPairResult } from "../../packages/match/src/benchmark/harness.ts";
 import { instrumentProvider, Ledger } from "./lib/spend.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
