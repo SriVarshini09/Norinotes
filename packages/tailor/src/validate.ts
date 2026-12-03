@@ -1,7 +1,9 @@
 import { bannedIn, boilerplateIn, isStrongVerb, isWeakVerb, openerTense, openingWord, sameVerb, tackedOnPhrases } from "./phrases.js";
 import { releaseYearOf } from "./release-years.js";
-import { containsPhrase } from "@norinote/shared";
+import { containsPhrase, type CareerPoint } from "@norinote/shared";
+import { pointCorpus } from "./evidence.js";
 import { sharesFact } from "./facts.js";
+import type { ResumeContent } from "./types.js";
 import { COMMON_TECH_TERMS, TITLE_WORDS, containsTerm, countTerm, findTerms, mentionsSkill, numbersIn, sameSkill, tokensOf, uniq, wordCount } from "./text.js";
 
 /**
@@ -352,4 +354,107 @@ export function untruthfulTitle(summary: string, jobTitle: string, personTitles:
   const before = summary.slice(Math.max(0, m.index - 40), m.index).toLowerCase();
   if (/\b(for|seeking|toward|towards|targeting|pursuing|into|to the|to a)\s+(an?\s+|the\s+)?$/.test(before)) return null;
   return m[0];
+}
+
+// ---- the whole-resume provenance lint --------------------------------------------------------------------------------------------------
+//
+// The per-bullet gate protects a rewrite at the moment it is accepted; this lint proves the finished resume itself. Every
+// line's facts must trace to a career point the person actually has: numbers, tools and proper nouns come from the cited
+// point's own words, headers and dates come from its fields, and the skills section, certifications and summary draw only
+// on the person's history. A failure here is a bug (the deterministic path cannot produce one; the model path's gate
+// should have caught it), never something to paper over.
+
+export type ContentSection = "summary" | "experience" | "projects" | "education" | "skills" | "certifications";
+export type ContentCheck = { section: ContentSection; rule: string; detail: string };
+
+export function validateContent(
+  content: ResumeContent,
+  points: readonly CareerPoint[],
+  jobTitle?: string | null,
+): ContentCheck[] {
+  const issues: ContentCheck[] = [];
+  const byId = new Map(points.map((p) => [p.id, p]));
+  const corpus = supportOf(points.map(pointCorpus));
+  // No posting vocabulary here: on the whole resume, a term is legitimate only when the person's own facts carry it.
+  const vocab = buildVocab({
+    userSkills: points.flatMap((p) => [...p.skills, ...(p.kind === "skill" ? [p.title] : [])]),
+    specSkills: [],
+    orgs: points.flatMap((p) => (p.org ? [p.org] : [])),
+    titles: points.filter((p) => p.kind === "role").map((p) => p.title),
+  });
+
+  const knownNoun = (noun: string) =>
+    vocab.skills.some((s) => mentionsSkill(noun, s)) || vocab.orgs.some((o) => containsTerm(noun, o) || containsTerm(o, noun)) || vocab.titles.some((t) => containsTerm(noun, t) || containsTerm(t, noun));
+
+  const textChecks = (section: ContentSection, label: string, text: string, support: Support) => {
+    for (const n of newNumbers(text, support)) issues.push({ section, rule: "number", detail: `${label}: ${n} is not in the cited career point` });
+    for (const t of vocab.skills.filter((s) => mentionsSkill(text, s) && !mentionsSkill(support.text, s))) {
+      issues.push({ section, rule: "tool", detail: `${label}: ${t} is not in the cited career point` });
+    }
+    for (const noun of unsupportedProperNouns(text, support).filter((x) => !knownNoun(x))) {
+      issues.push({ section, rule: "proper_noun", detail: `${label}: ${noun} is not in the cited career point` });
+    }
+  };
+
+  for (const e of content.experience) {
+    const p = byId.get(e.careerPointId);
+    if (!p) {
+      issues.push({ section: "experience", rule: "trace", detail: `${e.title}: no career point behind it` });
+      continue;
+    }
+    const support = supportOf([pointCorpus(p)]);
+    if (p.org && e.company && !containsTerm(e.company, p.org) && !containsTerm(p.org, e.company)) {
+      issues.push({ section: "experience", rule: "employer", detail: `${e.title}: shows ${e.company}, the point says ${p.org}` });
+    }
+    if (p.startDate && e.start && !e.start.startsWith(p.startDate.slice(0, 4))) {
+      issues.push({ section: "experience", rule: "dates", detail: `${e.title}: starts ${e.start}, the point says ${p.startDate}` });
+    }
+    for (const b of e.bullets) textChecks("experience", b.text.slice(0, 40), b.text, support);
+  }
+
+  for (const pr of content.projects) {
+    const p = byId.get(pr.careerPointId);
+    if (!p) {
+      issues.push({ section: "projects", rule: "trace", detail: `${pr.name}: no career point behind it` });
+      continue;
+    }
+    const support = supportOf([pointCorpus(p)]);
+    for (const b of pr.bullets) textChecks("projects", pr.name, b.text, support);
+  }
+
+  for (const e of content.education) {
+    const p = byId.get(e.careerPointId);
+    if (!p) {
+      issues.push({ section: "education", rule: "trace", detail: `${e.school}: no career point behind it` });
+      continue;
+    }
+    if (p.kind !== "education") issues.push({ section: "education", rule: "trace", detail: `${e.school}: cites a ${p.kind} point` });
+    const support = supportOf([pointCorpus(p)]);
+    if (e.school && !containsTerm(support.text, e.school) && !containsTerm(e.school, p.org ?? p.title)) {
+      issues.push({ section: "education", rule: "detail", detail: `${e.school}: not the school the point names` });
+    }
+  }
+
+  for (const group of content.skills) {
+    for (const item of group.items) {
+      // A skill named in a point's own list counts, prose or not (orderSkills works the same way: the exact-word terms
+      // like "Go" never appear verbatim in prose, but they are the person's declared skills).
+      const held = points.some((p) => p.skills.some((s) => sameSkill(s, item)) || (p.kind === "skill" && sameSkill(p.title, item)) || mentionsSkill(pointCorpus(p), item));
+      if (!held) issues.push({ section: "skills", rule: "skill", detail: `${item} is not in any career point` });
+    }
+  }
+
+  for (const line of content.certifications ?? []) {
+    if (!points.some((p) => p.kind === "certification" && (containsTerm(p.title, line) || containsTerm(line, p.title))) && !mentionsSkill(corpus.text, line)) {
+      issues.push({ section: "certifications", rule: "trace", detail: `${line}: no certification point behind it` });
+    }
+  }
+
+  if (content.summary) textChecks("summary", "the summary", content.summary, corpus);
+  if (content.summary && jobTitle) {
+    const title = untruthfulTitle(content.summary, jobTitle, points.filter((p) => p.kind === "role").map((p) => p.title));
+    if (title) issues.push({ section: "summary", rule: "title", detail: `claims to be "${title}", a title the history does not show` });
+  }
+  if (!content.name) issues.push({ section: "summary", rule: "name", detail: "the resume has no name" });
+  return issues;
 }

@@ -1,5 +1,9 @@
 export { tailorResume, applyRewrites, factsSummary, MAX_REWRITES } from "./tailor.js";
 export type { TailorInput, TailorResult, RejectedRewrite } from "./tailor.js";
+export { fitLoop, emphasizeForGaps, renderEvidencePoints, MAX_EMPHASIS_BULLETS } from "./fitloop.js";
+export type { FitLoopInput, FitLoopResult, FitLoopRound, RenderScore, RenderScorer, RenderPoint } from "./fitloop.js";
+export { validateContent } from "./validate.js";
+export type { ContentCheck, ContentSection } from "./validate.js";
 export { renderResumePdf, fitToPages, dropOrder, withoutBullets, countPdfPages, playwrightRenderer } from "./pdf.js";
 export type { RenderOptions, RenderedResume, PdfRenderer, Measure, Measured, FitResult } from "./pdf.js";
 export { renderResumeHtml, escapeHtml, formatDate, dateRange, themeFor, buildSections, DEFAULT_TEMPLATE, ATS_STANDARD } from "./template.js";

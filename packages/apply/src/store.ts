@@ -1,5 +1,5 @@
 import type { ApplicationStatus } from "@norinote/shared";
-import { and, applications, companies, eq, gte, isNull, jobs, ne, or, profiles, runEvents, shortlist, sql, users } from "@norinote/db";
+import { and, applications, companies, eq, gte, inArray, isNull, jobs, ne, or, profiles, runEvents, shortlist, sql, users } from "@norinote/db";
 import type { Db } from "@norinote/db";
 import { capDayStart, effectiveDailyCap, readTimeZone } from "./day.js";
 import { checkTransition, submitMayHaveHappened, transitionPatch, type AppSnapshot, type TransitionOptions } from "./state.js";
@@ -146,8 +146,9 @@ export async function createApplication(db: Db, userId: string, jobId: string, o
     throw new Error("an application for this job was refused as a duplicate but no existing row was found");
   }
   await logEvent(db, row.id, "created", `Queued ${job.title} at ${job.companyName}`);
-  // Whoever started it (Apply, a batch, Telegram), the job leaves the person's recommended list.
-  await db.update(shortlist).set({ status: "applied" }).where(and(eq(shortlist.userId, userId), eq(shortlist.jobId, jobId), eq(shortlist.status, "new")));
+  // Whoever started it (Apply, a batch, Telegram), the job leaves the person's recommended list - a maybe row included:
+  // the person decided, and an application the decision never auto-sends is what a maybe can become.
+  await db.update(shortlist).set({ status: "applied" }).where(and(eq(shortlist.userId, userId), eq(shortlist.jobId, jobId), inArray(shortlist.status, ["new", "maybe"])));
   return { created: true, application: row };
 }
 

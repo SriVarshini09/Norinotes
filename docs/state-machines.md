@@ -123,12 +123,22 @@ starts as `promoted`.
 
 ## Shortlist (`shortlist.status`)
 
-`new → dismissed | applied`, never back. Creating any application marks the row `applied`, including one Nori creates to
+`new → dismissed | applied`, never back, with the `maybe` queue beside it (the wide funnel, PRE-69): a posting that fell
+under the lane floor is not dropped any more — it gets one second look (`packages/match/src/maybe.ts`) with measured
+softeners, and what clears the maybe floor is saved as `maybe` instead of vanishing.
+
+Where a `maybe` row goes: back to `new` when a later run scores the job above the lane floor again; to `dismissed` or
+`applied` by the person. It is the person's judgement only: Nori never sends from a maybe row (the apply decision reads
+`new` rows and the softened score never reaches it, so the gate does not loosen). Apply on a maybe creates the
+application and marks the row `applied` like any other; Skip dismisses it. A full rebuild re-checks older `new` **and**
+`maybe` rows against the person's current roles, gates, skip list and minimum fit, and removes those that fail (a maybe
+stands at its own bar: below the maybe floor, or behind a gate, it goes).
+
+Creating any application marks the row `applied`, including one Nori creates to
 prepare a new strong fit (0.8+) ahead for a person with the schedule or the Telegram strong-fit alert on (run event
 `strong_fit`; never a hard no of the apply decision). Skip on that alert cancels the application (`failed`, "Cancelled by you").
 A skip records `dismissed_at` and, when the person gives one, `skip_reason` (it can be added to a row already dismissed;
-the status does not change). A full rebuild re-checks older `new` rows against the person's current roles, gates, skip
-list and minimum fit, and removes those that fail.
+the status does not change).
 
 ## Telegram outbox (`channel_messages.status`)
 

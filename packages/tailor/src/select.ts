@@ -104,6 +104,9 @@ export type Selection = {
   sources: Map<string, string>;
   /** Container point (role or project) of each bullet, by bullet id. */
   containers: Map<string, CareerPoint>;
+  /** Supported bullets each container had but did not show (heaviest first), by the container's career point id: what
+   * the fit-tuned render loop may add when a must-have needs more evidence on the page. */
+  extras: Map<string, ResumeBullet[]>;
 };
 
 export type SelectInput = {
@@ -201,11 +204,12 @@ export function selectContent(input: SelectInput): Selection {
   };
 
   const covers = new Map<string, string[]>();
+  const extras = new Map<string, ResumeBullet[]>();
   // The same line can reach the resume twice (a role line and an achievement or project with the same words): show it once.
   // A fact (a number with the words around it) shown in one bullet is not shown again in another.
   const shown = new Set<string>();
   const shownTexts: string[] = [];
-  const take = (cands: Candidate[], n: number): ResumeBullet[] => {
+  const take = (cands: Candidate[], n: number, containerId?: string): ResumeBullet[] => {
     const chosen: Candidate[] = [];
     for (const c of cands) {
       if (chosen.length >= n) break;
@@ -216,6 +220,10 @@ export function selectContent(input: SelectInput): Selection {
       chosen.push(c);
     }
     for (const c of chosen) covers.set(c.bullet.id, c.covers);
+    if (containerId) {
+      const left = cands.filter((x) => x.bullet.weight > 0 && !chosen.includes(x)).map((x) => x.bullet);
+      if (left.length) extras.set(containerId, left);
+    }
     return chosen.map((c) => c.bullet);
   };
 
@@ -240,7 +248,7 @@ export function selectContent(input: SelectInput): Selection {
     return {
       careerPointId: r.id, title: r.title, company: r.org ?? r.title,
       ...(r.startDate ? { start: r.startDate } : {}), ...(r.endDate ? { end: r.endDate } : {}),
-      bullets: take(ordered, n),
+      bullets: take(ordered, n, r.id),
     };
   });
 
@@ -248,7 +256,7 @@ export function selectContent(input: SelectInput): Selection {
   const scoredProjects = projects.map((p) => { const cands = candidatesOf(p); return { p, cands, cov: coverage(p, cands) }; })
     .sort((a, b) => b.cov - a.cov || recency(a.p, b.p));
   const chosenProjects = (experience.length === 0 ? scoredProjects.slice(0, 3) : scoredProjects.filter((x) => x.cov > 0).slice(0, MAX_PROJECTS));
-  const projectSection = chosenProjects.map(({ p, cands }) => ({ careerPointId: p.id, name: p.title, bullets: take(cands, MAX_PROJECT_BULLETS) })).filter((p) => p.bullets.length > 0);
+  const projectSection = chosenProjects.map(({ p, cands }) => ({ careerPointId: p.id, name: p.title, bullets: take(cands, MAX_PROJECT_BULLETS, p.id) })).filter((p) => p.bullets.length > 0);
 
   const education = points.filter((p) => p.kind === "education").sort(recency).slice(0, 2).map((p) => ({
     careerPointId: p.id, school: p.org ?? p.title, ...(p.org ? { degree: p.title } : {}),
@@ -268,7 +276,7 @@ export function selectContent(input: SelectInput): Selection {
     .map((e) => ({ requirement: e.text, mustHave: e.mustHave, weight: round3(reqWeight(e) * (e.support[0]?.score ?? 1)), careerPointIds: e.support.map((s) => s.pointId) }))
     .sort((a, b) => b.weight - a.weight);
   const years = targetYears(roles, input.jobTitle ?? null, now);
-  return { content, covers, topRequirements: ranked, years, evidence, sources, containers: containersMap, focus };
+  return { content, covers, topRequirements: ranked, years, evidence, sources, containers: containersMap, extras, focus };
 }
 
 /**

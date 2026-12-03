@@ -65,6 +65,10 @@ export type TailoringReport = {
   summary: { source: "model" | "facts" | "none"; failures: { rule: string; detail: string }[] };
   rounds: { round: number; gaps: number; fixes: number; accepted: number; coverage: number | null; stop: string | null }[];
   stopReason: string;
+  /** The fit-tuned render loop (fitloop.ts), when a scorer was supplied: what each measured round read and why it stopped. */
+  renderLoop?: { rounds: { round: number; action: string; fit: number; calibrated: number; gaps: number }[]; stopReason: string; added: string[] } | null;
+  /** The whole-resume provenance lint (validate.ts validateContent): the proof that every line traces to a career point. */
+  provenance: { ok: boolean; issues: { section: string; rule: string; detail: string }[] };
   model: string | null;
   calls: { purpose: string; model: string; costMicros: number }[];
   costMicros: number;

@@ -113,6 +113,11 @@ Session cookie: `SESSION_COOKIE_NAME` (default `norinote_session`), httpOnly, se
   `fit` is the calibrated probability (0-1) that a candidate with this history is a strong fit for the role
   (packages/match/src/calibration.ts; the raw decomposition rides in `fitMap`/`reasons`). It is what the lane floor
   and the fit bands read.
+- GET `/api/shortlist/maybe` (optional `limit`, 1 to 200, default 20) returning the same entry shape for the `maybe`
+  queue: postings one step under the lane floor that the second look (`packages/match/src/maybe.ts`) put up for the
+  person's own judgement. `status` is `"maybe"` on every row. Nori sends nothing from here: Apply creates the
+  application (the row then reads `applied`), Skip dismisses it; a later run that scores the job back above the floor
+  moves it to Today on its own (`maybe → new`).
 - GET `/api/shortlist/meta` returning `{ total, widened, lanesMatched, poolUsed, reading }` for the list's banner. `reading` is
   `"basic"` when more than half of the listed roles were read without the AI (only a rule-based job spec, no job
   embedding, or no embedded career points, so they were ranked by skill overlap), else `"full"` (also for an empty list).

@@ -12,6 +12,7 @@ import { loadConfig, type WorkerConfig } from "./config.js";
 import { registerConsumers, type Consumers } from "./consumers.js";
 import { createLogger, type Logger } from "./log.js";
 import { createPreparer } from "./preparer.js";
+import { renderLoopDeps } from "./render-score.js";
 import { startTelegram } from "./telegram.js";
 
 export type WorkerOptions = {
@@ -71,7 +72,7 @@ export async function startWorker(opts: WorkerOptions = {}): Promise<Worker> {
   const gmail = config.composioApiKey ? createComposioGmail({ apiKey: config.composioApiKey }) : null;
   const apply: ApplyDeps = {
     pool,
-    preparer: opts.preparer ?? createPreparer(db, { artifactsDir: config.artifactsDir, pool }),
+    preparer: opts.preparer ?? createPreparer(db, { artifactsDir: config.artifactsDir, pool, renderLoop: renderLoopDeps(db, config, now) }),
     // A code reaches the waiting run from the person's connected Gmail (Composio, read only during the wait), their mail
     // filter, or typed in Norinote (POST /api/applications/:id/code). A link, or no code in time, parks the application.
     verification: (args) => awaitVerificationWithGmail({ ...args, db, gmail, log: (event, data) => log.info(event, data) }),

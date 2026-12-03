@@ -163,6 +163,8 @@ export type FitResult = {
   /** How much the spec can be trusted (1 full posting read by the model, down to 0.7 for no description): used for ranking. */
   confidence: number;
   components: FitComponents;
+  /** What the second look softened, set only when softeners were on (the production gate never softens). */
+  softened: { tenureLifted: number; seniorityLevel: boolean } | null;
 };
 
 export function similarityToRelevance(sim: number): number {
@@ -518,6 +520,23 @@ export type ScoreFitArgs = {
   placeFactor?: number | null;
   /** The user's resume text, searched by words for requirements the career points do not show (licences, certifications). */
   resumeText?: string | null;
+  /**
+   * Second-look softeners. Only the maybe pass sets them (see maybe.ts); the production gate never does, so the floor
+   * the decision reads is untouched. Every softener reads the job's own stated bar and the person's dated evidence,
+   * never a fact assumed from the profile side.
+   */
+  soften?: SofteningOptions;
+};
+
+export type SofteningOptions = {
+  /**
+   * A must-have that states a minimum tenure ("6+ years in infrastructure engineering") no longer caps the score when
+   * the person's own dated work in the job's function reaches within this many years of the stated bar and the
+   * requirement already earned trace evidence: the coverage then reads at a 0.5 partial, never higher.
+   */
+  tenureGraceYears?: number;
+  /** A job one level above the person's years in the function scores as in-band instead of taking the level penalty. */
+  seniorityLevelGrace?: boolean;
 };
 
 export type FitComponents = {
@@ -552,8 +571,24 @@ export function scoreFit(args: ScoreFitArgs): FitResult {
   // The resume text joins as a word-only evidence point: licences and certifications the career points may have missed.
   const resume = resumePoint(args.resumeText);
   const evidence = resume ? [...args.points, resume] : args.points;
+  // Years in the job's function, before the rows: the maybe pass's tenure softener reads it (the production gate never
+  // softens, so this value does not change what it produces).
+  const functionYears = relevantYears(args.points, args.jobTitle, args.now, args.experienceYears);
+  const tenureGrace = args.soften?.tenureGraceYears ?? 0;
+  let tenureLifted = 0;
   const rows = reqs.map((req) => {
     const s = scoreRequirement(req, evidence, args.vectors?.get(req.text), { now: args.now, skills });
+    let cov = coverageOf(s.score);
+    let note = noteFor(req, s);
+    // The softener: a must-have that states its own minimum tenure stops capping the score when the person's dated roles
+    // in this function reach within the grace of that bar and the requirement already earned trace evidence. The
+    // coverage lifts to an honest partial (0.5), never higher, so a pair that shows nothing still shows nothing.
+    if (tenureGrace > 0 && req.mustHave && req.years != null && s.best != null && cov < 0.5
+        && functionYears != null && functionYears >= req.years - tenureGrace) {
+      cov = 0.5;
+      tenureLifted++;
+      note = `${note} Second look: your dated ${round(functionYears, 1)} years in this kind of role cover the posting's own ${req.years}-year minimum.`;
+    }
     const entry: FitMapItem = {
       requirement: req.text,
       mustHave: req.mustHave,
@@ -561,9 +596,9 @@ export function scoreFit(args: ScoreFitArgs): FitResult {
       careerPointIds: s.best && s.best.point.id !== RESUME_POINT_ID ? [s.best.point.id] : [],
       weight: req.weight,
       evidence: s.best ? s.best.via : "none",
-      note: noteFor(req, s),
+      note,
     };
-    return { req, s, cov: coverageOf(s.score), entry };
+    return { req, s, cov, entry };
   });
 
   // Informational: the plain weighted mean of requirement strengths.
@@ -601,8 +636,14 @@ export function scoreFit(args: ScoreFitArgs): FitResult {
 
   const alignment = args.jobTitle ? titleAlignment(args.jobTitle, args.target) : null;
   if (alignment != null) fit *= Math.max(DIFFERENT_FAMILY_FLOOR, alignment);
-  const functionYears = relevantYears(args.points, args.jobTitle, args.now, args.experienceYears);
-  const level = seniorityFit(args.jobTitle, args.spec, functionYears);
+  // The softener on the level: a job one level above the person's years in this function reads as in-band on the second
+  // look. More than one level stays the hard gap it is (the gate closes at two, decision.ts).
+  let seniorityLevel = false;
+  let level = seniorityFit(args.jobTitle, args.spec, functionYears);
+  if (args.soften?.seniorityLevelGrace && level.direction === "above" && level.userLevel != null && level.band[0] - level.userLevel <= 1.25) {
+    level = { ...level, score: 1 };
+    seniorityLevel = true;
+  }
   fit *= level.score;
   const place = clamp(args.placeFactor ?? 1);
   fit *= place;
@@ -626,6 +667,7 @@ export function scoreFit(args: ScoreFitArgs): FitResult {
     fit: round(clamp(fit)), calibrated: calibrateFit(clamp(fit), args.spec.roleFamily), fitMap,
     reasons: reasonsFor(fitMap, args, simScore, alignment, level, functionYears, held ? hold : null),
     requirementScore: round(requirementScore), capped, confidence: quality.confidence, components,
+    softened: args.soften ? { tenureLifted, seniorityLevel } : null,
   };
 }
 

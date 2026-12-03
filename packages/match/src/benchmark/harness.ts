@@ -2,6 +2,7 @@ import type { FitLabel, FitPostingFixture, FitCandidateFixture, FailureClass, Pe
 import { NOW } from "./fixtures.js";
 import type { EvidencePoint, QualityLevel, SkillMap, StoredJobSpec } from "../index.js";
 import { DEFAULT_MIN_FIT, buildRequirements, matchTargetOf, placeFactor, scoreFit, type FitMapItem } from "../index.js";
+import type { ScoreFitArgs, SofteningOptions } from "../fit.js";
 
 /**
  * The fit-benchmark harness: pure measurement over the fixtures in fixtures.ts and (via the runner) over the calibration
@@ -65,14 +66,16 @@ export type ScorePairArgs = {
   embeddings?: ReadonlyMap<string, number[]>;
   similarity?: number | null;
   source?: string;
+  /** The maybe pass's softeners (maybe.ts), when the run scores a second look. */
+  soften?: SofteningOptions;
 };
 
-/** Score one labelled pair through the production scorer. */
-export function scoreFixturePair(
+/** The exact `scoreFit` args the production-shaped scoring of one pair uses (scoreFixturePair builds on this). */
+export function scoreFixtureArgs(
   posting: FitPostingFixture,
   candidate: FitScoreCandidate,
   opts: ScorePairArgs = {},
-): FitPairResult {
+): ScoreFitArgs {
   const now = opts.now ?? NOW;
   const points = candidate.points.map((p) => ({
     ...p,
@@ -88,7 +91,7 @@ export function scoreFixturePair(
       if (v) vectorMap.set(r, v);
     }
   }
-  const result = scoreFit({
+  return {
     spec,
     points,
     vectors: vectorMap,
@@ -102,7 +105,17 @@ export function scoreFixturePair(
     resumeText: candidate.resumeText ?? null,
     now,
     skills: opts.skills,
-  });
+    soften: opts.soften,
+  };
+}
+
+/** Score one labelled pair through the production scorer. */
+export function scoreFixturePair(
+  posting: FitPostingFixture,
+  candidate: FitScoreCandidate,
+  opts: ScorePairArgs = {},
+): FitPairResult {
+  const result = scoreFit(scoreFixtureArgs(posting, candidate, opts));
   const expected = new Set(candidate.expectedEvidence ?? []);
   const gaps = new Set(candidate.expectedGaps ?? []);
   return {

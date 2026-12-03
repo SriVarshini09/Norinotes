@@ -51,7 +51,7 @@ export async function startApplication(ctx: Ctx, userId: string, jobId: string):
   limitUser(ctx, "apply", userId, 100, 3_600_000, "You are creating applications very quickly. Try again in a few minutes.");
   const res = await createApplication(db, userId, jobId, { now: ctx.now() });
   if (res.created) {
-    await db.update(shortlist).set({ status: "applied" }).where(and(eq(shortlist.userId, userId), eq(shortlist.jobId, jobId), eq(shortlist.status, "new")));
+    await db.update(shortlist).set({ status: "applied" }).where(and(eq(shortlist.userId, userId), eq(shortlist.jobId, jobId), inArray(shortlist.status, ["new", "maybe"])));
     await enqueueSoft(ctx, JOBS.prepareApplication, { applicationId: res.application.id });
     return { application: res.application, created: true };
   }

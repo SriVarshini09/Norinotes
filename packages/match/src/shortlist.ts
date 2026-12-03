@@ -9,7 +9,8 @@ import { profileEmbedding } from "@norinote/graph";
 import { isSkippedCompany } from "@norinote/shared";
 import { matchTargetOf, widenedTooFar, type MatchTarget } from "./alignment.js";
 import { calibrateFit } from "./calibration.js";
-import { buildRequirements, relevantYears, requirementTexts, requirementWords, scoreFit, type FitMapItem, type QualityLevel } from "./fit.js";
+import { buildRequirements, relevantYears, requirementTexts, requirementWords, scoreFit, type FitMapItem, type FitResult, type QualityLevel } from "./fit.js";
+import { MAYBE_LIMIT, MAYBE_MIN_FIT, scoreMaybeFit } from "./maybe.js";
 import { withReason } from "./reasons.js";
 import { checkGates } from "./gates.js";
 import { heuristicSpec } from "./heuristic-spec.js";
@@ -103,6 +104,8 @@ export type MatchStats = {
   belowMinFit: number;
   /** Rows inserted or refreshed. Dismissed and applied rows are never touched. */
   saved: number;
+  /** Maybe rows written this run: postings the lane floor dropped but the maybe pass (maybe.ts) put in the review queue. */
+  maybes: number;
   items: ShortlistCandidate[];
   /** Shortlist candidates the lanes themselves produced (after gates and minimum fit), before any widening. */
   laneMatches: number;
@@ -143,10 +146,12 @@ export function openAndFreshSql(now: Date) {
   return and(isNull(jobs.closedAt), eq(companies.blocked, false), freshJobSql(now));
 }
 
-/** The user has not already dismissed, applied to, or started an application for this job. */
+/** The user has not already dismissed, applied to, or started an application for this job. A `maybe` row does not stop
+ * the job being re-scored: the second look runs every time, so a job that reads above the lane floor later is promoted
+ * out of the queue (`maybe -> new`). */
 function notActedOnSql(userId: SqlUser) {
   return and(
-    sql`NOT EXISTS (SELECT 1 FROM ${shortlist} WHERE ${shortlist.userId} = ${userId} AND ${shortlist.jobId} = ${jobs.id} AND ${shortlist.status} <> 'new')`,
+    sql`NOT EXISTS (SELECT 1 FROM ${shortlist} WHERE ${shortlist.userId} = ${userId} AND ${shortlist.jobId} = ${jobs.id} AND ${shortlist.status} <> 'new' AND ${shortlist.status} <> 'maybe')`,
     sql`NOT EXISTS (SELECT 1 FROM ${applications} WHERE ${applications.userId} = ${userId} AND ${applications.jobId} = ${jobs.id})`,
   );
 }
@@ -291,7 +296,36 @@ export async function saveShortlistRows(db: Db, userId: string, rows: readonly S
   return saved.length;
 }
 
+/**
+ * The maybe pass's rows (maybe.ts): new rows go in as `maybe`; a row that is already a maybe gets its fit and reasons
+ * refreshed. Rows on Today, and rows the person dismissed or applied to, stay exactly as they are - a softened score
+ * never touches the main list, and a dismissed maybe stays dismissed.
+ */
+export async function saveMaybeRows(db: Db, userId: string, rows: readonly MaybeRow[]): Promise<number> {
+  if (rows.length === 0) return 0;
+  const picked = [...rows].sort((a, b) => b.fit - a.fit).slice(0, MAYBE_LIMIT);
+  const saved = await db.insert(shortlist)
+    .values(picked.map((r) => ({ userId, jobId: r.jobId, fit: r.fit, fitMap: r.fitMap, reasons: r.reasons, status: "maybe" as const })))
+    .onConflictDoUpdate({
+      target: [shortlist.userId, shortlist.jobId],
+      set: { fit: sql`excluded.fit`, fitMap: sql`excluded.fit_map`, reasons: sql`excluded.reasons` },
+      setWhere: eq(shortlist.status, "maybe"),
+    })
+    .returning({ jobId: shortlist.jobId });
+  return saved.length;
+}
+
+/** A job this run scored back above the lane floor leaves its maybe row for Today (`maybe -> new`, the machine's own move). */
+async function promoteMaybeRows(db: Db, userId: string, jobIds: readonly string[]): Promise<void> {
+  if (jobIds.length === 0) return;
+  await db.update(shortlist).set({ status: "new" })
+    .where(and(eq(shortlist.userId, userId), eq(shortlist.status, "maybe"), inArray(shortlist.jobId, [...jobIds])));
+}
+
 type ScoredItem = ShortlistCandidate & { title: string; companyName: string | null; quality?: QualityLevel; recency?: Date | null };
+
+/** Maybe rows save as `maybe`, best first, at most `MAYBE_LIMIT` of them: a queue the person can actually read. */
+type MaybeRow = { jobId: string; fit: number; fitMap: FitMapItem[]; reasons: string[] };
 
 type ScoreOptions = {
   /** The profile the gates run against when the lanes in force differ from `profile.lanes` (temporary and widened lanes). */
@@ -310,6 +344,8 @@ type ScoreResult = {
   scored: ScoredItem[]; withoutSpec: number; gated: Array<{ jobId: string; reasons: string[] }>; belowMinFit: number; scoredCount: number;
   /** Candidates that were scored but fell below the bar: widening must not bring them back. */
   belowMinFitIds: string[];
+  /** The floor's dropouts that the maybe pass re-admitted for the person's review (empty on widened runs). */
+  maybes: ScoredItem[];
 };
 
 /** Gates, then the detailed fit, for each candidate. Nothing is saved. Sorted well-specified first, then by `rankScore`. */
@@ -324,7 +360,9 @@ async function scoreCandidates(db: Db, profile: MatchProfile, candidates: Candid
       ?? (so.heuristic ? { spec: heuristicSpec({ title: c.title, descriptionText: c.description ?? "", location: c.location, remote: c.remote }, skills), heuristic: true } : undefined);
     if (spec) specs.set(c.jobId, spec);
   }
-  const out: ScoreResult = { scored: [], withoutSpec: 0, gated: [], belowMinFit: 0, scoredCount: 0, belowMinFitIds: [] };
+  const out: ScoreResult = { scored: [], withoutSpec: 0, gated: [], belowMinFit: 0, scoredCount: 0, belowMinFitIds: [], maybes: [] };
+  /** Dropouts the maybe pass re-examines after the scoring loop (plain lane scoring only). */
+  const maybePool: CandidateJob[] = [];
   const withSpec = candidates.filter((c) => specs.has(c.jobId));
   out.withoutSpec = candidates.length - withSpec.length;
   // Gates first: requirement texts are embedded only for jobs that can reach the shortlist.
@@ -372,7 +410,14 @@ async function scoreCandidates(db: Db, profile: MatchProfile, candidates: Candid
     // The lane floor reads the calibrated probability, not the raw score: 0.6 means "more likely than not a strong
     // candidate" (see calibration.ts and docs/eval/calibration-run1.md).
     const probability = calibrateFit(result.fit, spec.roleFamily);
-    if (probability < minFit) { out.belowMinFit++; out.belowMinFitIds.push(c.jobId); continue; }
+    if (probability < minFit) {
+      out.belowMinFit++;
+      out.belowMinFitIds.push(c.jobId);
+      // Widened runs skip the maybe pass: the widening floor is already a maybe-level bar, and a lane job widening
+      // dropped stays dropped. The plain lane scoring drop gets the second look.
+      if (!so.widened) maybePool.push(c);
+      continue;
+    }
     out.scored.push({
       jobId: c.jobId, fit: result.fit, fitMap: result.fitMap, reasons: result.reasons, similarity, title: c.title, companyName: c.companyName,
       confidence: result.confidence, quality: result.components.quality, recency: c.recency ?? null,
@@ -389,6 +434,31 @@ async function scoreCandidates(db: Db, profile: MatchProfile, candidates: Candid
   }, opts.now);
   // Ghost jobs (ghost.ts): reposted three or more times in 60 days rank a little lower and say so.
   await applyGhostPenalty(db, out.scored);
+
+  // The maybe pass (maybe.ts): the lane floor's dropouts get one second look with the measured softeners. A softened
+  // score only ever produces a `maybe` row for the person to review - it never reaches the decision, so the apply gate
+  // does not loosen. Widening above already said no for good.
+  const maybes: ScoredItem[] = [];
+  if (!so.widened) {
+    for (const c of maybePool) {
+      const { spec, heuristic } = specs.get(c.jobId)!;
+      const similarity = c.rankLexically && lp ? lexicalSimilarity(lexicalOverlap({ title: c.title, spec }, lp, skills)) : c.similarity;
+      const result = scoreMaybeFit({
+        spec, points: profile.points, vectors, similarity, experienceYears: profile.experienceYears,
+        laneName: matchingLanes(gateProfile.lanes, c)[0]?.name ?? null, now: opts.now, skills,
+        jobTitle: c.title, target, quality: { heuristic, descriptionChars: c.descriptionChars ?? (c.description != null ? c.description.length : null) },
+        placeFactor: placeFactor(c.location, c.remote), resumeText: profile.resumeText,
+      });
+      const probability = calibrateFit(result.fit, spec.roleFamily);
+      if (probability < MAYBE_MIN_FIT) continue;
+      maybes.push({
+        jobId: c.jobId, fit: probability, fitMap: result.fitMap, reasons: maybeReasons(result), similarity,
+        title: c.title, companyName: c.companyName, confidence: result.confidence, quality: result.components.quality,
+        recency: c.recency ?? null, rankScore: rankScore(result.fit, result.confidence, c.recency, opts.now),
+      });
+    }
+  }
+  out.maybes = maybes.sort(byRank).slice(0, MAYBE_LIMIT);
   // The nudges and penalties above move the raw fit; the stored fit is the calibrated probability of the result.
   for (const item of out.scored) {
     item.fit = calibrateFit(item.fit, specs.get(item.jobId)!.spec.roleFamily);
@@ -436,7 +506,7 @@ async function fuseDenseWithBm25(
 function newStats(candidates: CandidateJob[]): MatchStats {
   return {
     considered: candidates.length, candidateIds: candidates.map((c) => c.jobId), withoutSpec: 0, lexical: candidates.filter((c) => c.lexical).length, scored: 0,
-    gated: [], belowMinFit: 0, saved: 0, items: [], laneMatches: 0, widened: [], poolUsed: false, temporaryLane: false,
+    gated: [], belowMinFit: 0, saved: 0, maybes: 0, items: [], laneMatches: 0, widened: [], poolUsed: false, temporaryLane: false,
   };
 }
 
@@ -457,7 +527,10 @@ async function fitAndSave(db: Db, profile: MatchProfile, candidates: CandidateJo
 
   if (opts.explain) await explainTop(db, profile, top, opts.explain.top ?? 3);
 
+  // A job back above the lane floor leaves the maybe queue first, so the save below refreshes it where it is.
+  await promoteMaybeRows(db, profile.userId, top.map((i) => i.jobId));
   stats.saved = await saveShortlistRows(db, profile.userId, top);
+  stats.maybes = await saveMaybeRows(db, profile.userId, r.maybes);
   stats.items = top.map(({ jobId, fit, fitMap, reasons, similarity, confidence, rankScore }) => ({ jobId, fit, fitMap, reasons, similarity, confidence, rankScore }));
   return stats;
 }
@@ -568,6 +641,7 @@ export async function buildShortlist(db: Db, userId: string, opts: BuildShortlis
     base.gated.push(...more.gated);
     base.belowMinFitIds.push(...more.belowMinFitIds);
     base.belowMinFit += more.belowMinFit;
+    base.maybes.push(...more.maybes);
     base.withoutSpec += more.withoutSpec;
     base.scoredCount += more.scoredCount;
   }
@@ -595,9 +669,13 @@ export async function buildShortlist(db: Db, userId: string, opts: BuildShortlis
   if (opts.explain) await explainTop(db, profile, all, opts.explain.top ?? 3);
   for (const w of widenedItems) w.reasons = [...w.reasons, widenedReason(w.widenedBy)];
 
+  // A job back above the lane floor leaves the maybe queue first, so the save below refreshes it where it stands.
+  await promoteMaybeRows(db, userId, items.map((i) => i.jobId));
   stats.saved = await saveShortlistRows(db, userId, all);
+  stats.maybes = await saveMaybeRows(db, userId, base.maybes);
+  const kept = [...all, ...base.maybes].map((i) => i.jobId);
   await removeStaleWidened(db, userId, all.map((i) => i.jobId));
-  await removeStaleRows(db, profile, laneFilter, engine, all.map((i) => i.jobId), opts.now);
+  await removeStaleRows(db, profile, laneFilter, engine, kept, opts.now);
   stats.widened = widenedItems.map((w) => ({ jobId: w.jobId, by: w.widenedBy }));
   stats.poolUsed = widenedItems.some((w) => w.widenedBy === "role_pool");
   stats.items = all.map((i) => ({
@@ -733,14 +811,14 @@ async function removeStaleWidened(db: Db, userId: string, keepJobIds: readonly s
 async function removeStaleRows(db: Db, profile: MatchProfile, laneFilter: SQL, engine: SQL | undefined, keepJobIds: readonly string[], now: Date): Promise<void> {
   const rows = await db
     .select({
-      jobId: shortlist.jobId, fit: shortlist.fit, reasons: shortlist.reasons, title: jobs.title, location: jobs.location, remote: jobs.remote, companyName: companies.name,
+      jobId: shortlist.jobId, fit: shortlist.fit, status: shortlist.status, title: jobs.title, location: jobs.location, remote: jobs.remote, companyName: companies.name,
       fitsLanes: sql<boolean>`${laneFilter}`,
     })
     .from(shortlist)
     .innerJoin(jobs, eq(jobs.id, shortlist.jobId))
     .innerJoin(companies, eq(companies.id, jobs.companyId))
     .where(and(
-      eq(shortlist.userId, profile.userId), eq(shortlist.status, "new"), openAndFreshSql(now), engine,
+      eq(shortlist.userId, profile.userId), inArray(shortlist.status, ["new", "maybe"]), openAndFreshSql(now), engine,
       keepJobIds.length > 0 ? notInArray(shortlist.jobId, [...keepJobIds]) : undefined,
     ));
   if (rows.length === 0) return;
@@ -749,14 +827,16 @@ async function removeStaleRows(db: Db, profile: MatchProfile, laneFilter: SQL, e
   for (const r of rows) {
     const job = { title: r.title, location: r.location, remote: r.remote };
     const spec = specs.get(r.jobId)?.spec;
-    // The same lane minimum the scoring used: of the lanes whose title fits the job, else of all lanes.
+    // The same lane minimum the scoring used: of the lanes whose title fits the job, else of all lanes. A maybe row
+    // stands at its own bar: below the maybe floor, or behind a gate or skip list, it goes.
     const fitLanes = matchingLanes(profile.lanes, job);
     const minFit = Math.min(...(fitLanes.length > 0 ? fitLanes : profile.lanes).map((l) => l.minFit), 1);
     const skipped = profile.skipCompanies ? isSkippedCompany(profile.skipCompanies, r.companyName) : false;
-    if (!r.fitsLanes || !fitsLanesExactly(profile.lanes, job, !!engine) || skipped || r.fit < minFit || (spec && !checkGates(spec, profile, job, { now }).ok)) stale.push(r.jobId);
+    const floor = r.status === "maybe" ? Math.min(minFit, MAYBE_MIN_FIT) : minFit;
+    if (!r.fitsLanes || !fitsLanesExactly(profile.lanes, job, !!engine) || skipped || r.fit < floor || (spec && !checkGates(spec, profile, job, { now }).ok)) stale.push(r.jobId);
   }
   if (stale.length === 0) return;
-  await db.delete(shortlist).where(and(eq(shortlist.userId, profile.userId), eq(shortlist.status, "new"), inArray(shortlist.jobId, stale)));
+  await db.delete(shortlist).where(and(eq(shortlist.userId, profile.userId), inArray(shortlist.status, ["new", "maybe"]), inArray(shortlist.jobId, stale)));
 }
 
 /** How many of the newest spec-without-embedding jobs are scored for lexical ranking. */
@@ -895,6 +975,12 @@ export async function matchNewJobs(db: Db, jobIds: readonly string[], opts: Matc
   return result;
 }
 
+/** Reasons on a maybe row: the fixed why-it-is-here line, then the scorer's own sentences (the softener's honest reading
+ * is carried in the fit map's notes on its lift). */
+function maybeReasons(result: FitResult): string[] {
+  return ["Close to your floor: worth a second look", ...result.reasons].slice(0, 3);
+}
+
 function emptyStats(considered: number): MatchStats {
-  return { considered, candidateIds: [], withoutSpec: 0, lexical: 0, scored: 0, gated: [], belowMinFit: 0, saved: 0, items: [], laneMatches: 0, widened: [], poolUsed: false, temporaryLane: false };
+  return { considered, candidateIds: [], withoutSpec: 0, lexical: 0, scored: 0, gated: [], belowMinFit: 0, saved: 0, maybes: 0, items: [], laneMatches: 0, widened: [], poolUsed: false, temporaryLane: false };
 }

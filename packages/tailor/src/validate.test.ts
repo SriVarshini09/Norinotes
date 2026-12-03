@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildVocab, gateBullet, newNumbers, supportOf, untruthfulTitle, validateBullet, validateSummary, yearClaims, yearsVerdict, type GateContext } from "./validate.js";
+import type { ResumeContent } from "./types.js";
+import { buildVocab, gateBullet, newNumbers, supportOf, untruthfulTitle, validateBullet, validateContent, validateSummary, yearClaims, yearsVerdict, type GateContext } from "./validate.js";
 
 const original = "Built REST APIs in TypeScript serving 2M requests per day";
 const roleText = `Backend Engineer\nAcme\n${original}\nMigrated the billing service to PostgreSQL, cutting query time by 40%\nTypeScript, PostgreSQL, REST`;
@@ -258,5 +259,45 @@ describe("verb openers", () => {
     const rules = (t: string) => gateBullet(t, { source: supportOf([original]), original, vocab: v }).failures.map((f) => f.rule);
     expect(rules("TypeScript delivered the merchant dashboard in React used by 120,000 merchants as tech lead, guiding a team of 5")).toEqual(["tense"]);
     expect(rules("Led the merchant dashboard in React and TypeScript as tech lead for 120,000 merchants, guiding a team of 5 engineers")).toEqual([]);
+  });
+});
+
+describe("validateContent (the whole-resume provenance lint)", () => {
+  const point = (id: string, kind: "role" | "education", title: string, org: string | null, text: string, skills: string[], extra: Record<string, unknown> = {}) =>
+    ({ id, kind, title, org, startDate: "2021-01", endDate: "2023-06", text, skills, scope: {}, metrics: {}, sourceQuote: null, ...extra });
+  const content = (over: Record<string, unknown> = {}): ResumeContent => ({
+    name: "Ada",
+    contact: {},
+    experience: [{ careerPointId: "r1", title: "Backend Engineer", company: "Fjord", start: "2021-01", end: "2023-06", bullets: [{ id: "b1", text: "Migrated the deploy fleet to Kubernetes.", careerPointIds: ["r1"], weight: 1 }] }],
+    education: [],
+    projects: [],
+    skills: [{ group: "Core", items: ["Kubernetes", "Go"] }],
+    ...over,
+  } as ResumeContent);
+  const points = [
+    point("r1", "role", "Backend Engineer", "Fjord", "Migrated the deploy fleet to Kubernetes.\nWrote Go services for the ingest path.", ["kubernetes", "go"]),
+  ];
+
+  it("accepts a resume whose every line traces to the person's own points", () => {
+    expect(validateContent(content(), points, "Backend Engineer")).toEqual([]);
+  });
+
+  it("flags a number, a tool, a proper noun or a skill no career point carries", () => {
+    const withFakeMetric = content({ experience: [{ careerPointId: "r1", title: "Backend Engineer", company: "Fjord", bullets: [{ id: "b1", text: "Migrated the deploy fleet to Kubernetes and cut latency 42 percent.", careerPointIds: ["r1"], weight: 1 }] }] });
+    expect(validateContent(withFakeMetric, points)).toEqual([expect.objectContaining({ rule: "number", section: "experience" })]);
+
+    const withFakeTool = content({ experience: [{ careerPointId: "r1", title: "Backend Engineer", company: "Fjord", bullets: [{ id: "b1", text: "Migrated the deploy fleet to Kubernetes with Terraform.", careerPointIds: ["r1"], weight: 1 }] }] });
+    expect(validateContent(withFakeTool, points)).toEqual([expect.objectContaining({ rule: "tool", section: "experience" })]);
+
+    const withFakeSkill = content({ skills: [{ group: "Core", items: ["Kubernetes", "Go", "Snowflake"] }] });
+    expect(validateContent(withFakeSkill, points)).toEqual([expect.objectContaining({ rule: "skill", section: "skills" })]);
+
+    const withFakeEmployer = content({ experience: [{ careerPointId: "r1", title: "Backend Engineer", company: "Driftwood", bullets: [{ id: "b1", text: "Migrated the deploy fleet to Kubernetes.", careerPointIds: ["r1"], weight: 1 }] }] });
+    expect(validateContent(withFakeEmployer, points)).toEqual([expect.objectContaining({ rule: "employer", section: "experience" })]);
+  });
+
+  it("flags a bullet or an education entry with no career point behind it", () => {
+    const orphan = content({ experience: [{ careerPointId: "ghost", title: "Backend Engineer", company: "Fjord", bullets: [{ id: "b1", text: "Migrated the deploy fleet to Kubernetes.", careerPointIds: ["ghost"], weight: 1 }] }] });
+    expect(validateContent(orphan, points)).toEqual([expect.objectContaining({ rule: "trace", section: "experience" })]);
   });
 });

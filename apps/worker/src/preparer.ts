@@ -1,7 +1,8 @@
 import { applications, companies, eq, jobs, type Db } from "@norinote/db";
 import { applyYourselfReason, logEvent, prepareForm, saveAnswers, questionId, type BrowserPool, type PrepareFormDeps, type PrepareResult, type Preparer } from "@norinote/apply";
 import { answerQuestions } from "@norinote/answers";
-import { tailorResume } from "@norinote/tailor";
+import { tailorResume, type RenderScorer } from "@norinote/tailor";
+import type { RenderLoopDeps } from "./render-score.js";
 import type { PendingQuestion } from "@norinote/shared";
 
 /**
@@ -27,7 +28,21 @@ export type PreparerDeps = {
   pool?: BrowserPool;
   /** Reads the form and plans its answers (apply package); tests replace it. */
   form?: (db: Db, applicationId: string, deps: PrepareFormDeps) => ReturnType<typeof prepareForm>;
+  /** The fit-tuned render loop's settings and scorer factory (render-score.ts, wired from the worker config). */
+  renderLoop?: RenderLoopDeps;
 };
+
+/** The tailor arguments the render loop adds, or empty when the loop is off (no settings, or no scorer for this pair). */
+async function loopTailorArgs(renderLoop: RenderLoopDeps | undefined, userId: string, jobId: string): Promise<Partial<Parameters<typeof tailorResume>[1]>> {
+  if (!renderLoop) return {};
+  const scorer: RenderScorer | null = renderLoop.scorerFor ? await renderLoop.scorerFor(userId, jobId) : null;
+  if (!scorer) return {};
+  return {
+    scorer,
+    renderLoop: { target: renderLoop.target, ...(renderLoop.maxRounds != null ? { maxRounds: renderLoop.maxRounds } : {}) },
+    ...(renderLoop.maxModelCalls != null ? { maxModelCalls: renderLoop.maxModelCalls } : {}),
+  };
+}
 
 /**
  * The real Preparer: tailors the resume for the job (tailor package: one-page PDF, `applications.resume_id`), then answers
@@ -57,7 +72,11 @@ export function createPreparer(db: Db, deps: PreparerDeps = {}): Preparer {
       // Preparing again after the person answered questions: the tailored resume is already there.
       if (!app.resumeId) {
         try {
-          await tailor(db, { userId: app.userId, jobId: app.jobId, applicationId, ...(deps.artifactsDir ? { artifactsDir: deps.artifactsDir } : {}) });
+          await tailor(db, {
+            userId: app.userId, jobId: app.jobId, applicationId,
+            ...(deps.artifactsDir ? { artifactsDir: deps.artifactsDir } : {}),
+            ...await loopTailorArgs(deps.renderLoop, app.userId, app.jobId),
+          });
         } catch (err) {
           const message = err instanceof Error ? err.message : String(err);
           if (/no career points/i.test(message)) return { outcome: "needs_user", reason: "Upload your resume first: there is nothing to build an application from yet." };
@@ -89,11 +108,18 @@ export function createPreparer(db: Db, deps: PreparerDeps = {}): Preparer {
  * themselves or a resume they deleted: the same tailoring the Preparer does, without reading the form or answering
  * anything.
  */
-export async function tailorForApplication(db: Db, applicationId: string, deps: { artifactsDir?: string; tailor?: typeof tailorResume } = {}): Promise<{ ok: boolean; resumeId: string | null; reason?: string }> {
+export async function tailorForApplication(
+  db: Db, applicationId: string,
+  deps: { artifactsDir?: string; tailor?: typeof tailorResume; renderLoop?: RenderLoopDeps } = {},
+): Promise<{ ok: boolean; resumeId: string | null; reason?: string }> {
   const [app] = await db.select({ userId: applications.userId, jobId: applications.jobId }).from(applications).where(eq(applications.id, applicationId)).limit(1);
   if (!app) return { ok: false, resumeId: null, reason: "application not found" };
   try {
-    const res = await (deps.tailor ?? tailorResume)(db, { userId: app.userId, jobId: app.jobId, applicationId, ...(deps.artifactsDir ? { artifactsDir: deps.artifactsDir } : {}) });
+    const res = await (deps.tailor ?? tailorResume)(db, {
+      userId: app.userId, jobId: app.jobId, applicationId,
+      ...(deps.artifactsDir ? { artifactsDir: deps.artifactsDir } : {}),
+      ...await loopTailorArgs(deps.renderLoop, app.userId, app.jobId),
+    });
     await logEvent(db, applicationId, "resume", "Tailored the resume for this job", { data: { resumeId: res.resumeId, pages: res.pages } });
     return { ok: true, resumeId: res.resumeId };
   } catch (err) {

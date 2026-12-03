@@ -58,6 +58,13 @@ export type WorkerConfig = {
   catchUpEveryMs: number;
   /** Where screenshots and resumes go. Unset = the packages' own defaults. */
   artifactsDir: string | undefined;
+  /** Fit-tuned render loop: measured rounds (deterministic emphasis is free). Default 2 (measure + one emphasis). */
+  renderLoopRounds: number;
+  /** The calibrated fit the render loop tailors toward (the person's lane minimum is the floor it must not weaken; the loop
+   * only shapes the resume, so this is an aim, never a gate). Default 0.6. */
+  renderLoopTarget: number;
+  /** Model calls tailoring may spend per application, rewrite pass included. 0 = deterministic-only tailoring. Default 4. */
+  renderLoopMaxModelCalls: number;
 };
 
 const int = (v: string | undefined, fallback: number, min = 0): number => {
@@ -95,5 +102,8 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     discoveryEveryMs: int(env.DISCOVERY_EVERY_MINUTES, 0) * 60_000,
     discoveryBatch: int(env.DISCOVERY_BATCH, 30, 1),
     artifactsDir: env.ARTIFACTS_DIR?.trim() || undefined,
+    renderLoopRounds: int(env.RENDER_LOOP_ROUNDS, 2, 1),
+    renderLoopTarget: Math.min(1, Math.max(0, Number(env.RENDER_LOOP_TARGET ?? "") || 0.6)),
+    renderLoopMaxModelCalls: int(env.RENDER_LOOP_MAX_MODEL_CALLS, 4, 0),
   };
 }

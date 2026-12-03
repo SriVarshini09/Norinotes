@@ -350,6 +350,7 @@ export const api = {
   lanes: () => call<Lane[]>("/lanes"),
   inboxAddress: () => call<{ address: string | null; configured: boolean; settings: InboxSettings }>("/inbox/address"),
   shortlist: () => call<ShortlistEntry[]>("/shortlist"),
+  shortlistMaybe: () => call<ShortlistEntry[]>("/shortlist/maybe"),
   // The dashboard (4a spec sections 7 and 8).
   me: () => call<{ user: User; profile: Profile }>("/me"),
   logout: () => call<{ ok: true }>("/auth/logout", { json: {} }),

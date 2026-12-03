@@ -12,6 +12,7 @@ import { artifactsRoot, fileStoreFromEnv, storageKey, type FileStore } from "@no
 import { aliasGroupOf } from "./aliases.js";
 import { atsChecks } from "./ats.js";
 import { buildEvidence, buildRequirements, coverageScore, pointCorpus, type EvidenceIndex, type SimilarityFn } from "./evidence.js";
+import { fitLoop, type RenderScorer } from "./fitloop.js";
 import { renderResumePdf, type PdfRenderer } from "./pdf.js";
 import { MAX_REWRITES, optimise, type OptimiseResult, type RejectedRewrite } from "./rewrite.js";
 import { baselineContent, selectContent, type Selection } from "./select.js";
@@ -19,7 +20,7 @@ import { joinList, numbersIn, wordCount } from "./text.js";
 import { cleanStrength, roleFamily, roleHead, roleNoun, summarySkills } from "./summary.js";
 import { openerTense } from "./phrases.js";
 import type { AtsReport, FontId, PageSize, ResumeBullet, ResumeChange, ResumeContact, ResumeContent, ResumeTemplate, TailoringReport } from "./types.js";
-import { buildVocab, supportOf, validateBullet, type Support, type Vocab } from "./validate.js";
+import { buildVocab, supportOf, validateBullet, validateContent, type ContentCheck, type Support, type Vocab } from "./validate.js";
 
 export { MAX_REWRITES };
 export type { RejectedRewrite };
@@ -43,6 +44,15 @@ export type TailorInput = {
   now?: Date;
   /** Use embedding similarity as the fallback evidence for descriptive requirements. Default true. */
   embeddings?: boolean;
+  /**
+   * The production scorer for the fit-tuned render loop (fitloop.ts), wired by the caller (the worker) from
+   * @norinote/match. Without it, tailoring runs the plain selection as before.
+   */
+  scorer?: RenderScorer;
+  /** The loop's target (calibrated, usually the person's lane minimum) and round budget. One emphasis round by default. */
+  renderLoop?: { target: number; maxRounds?: number };
+  /** Model calls tailoring may spend. 0 = the deterministic resume only (no rewrite, no summary). Default: no cap change. */
+  maxModelCalls?: number;
 };
 
 export type TailorResult = {
@@ -189,7 +199,12 @@ async function loadSimilarity(db: Db, userId: string, texts: string[]): Promise<
 }
 
 /** The report stored with the resume. */
-function buildReport(evidence: EvidenceIndex, before: ResumeContent, selected: ResumeContent, after: ResumeContent, opt: OptimiseResult, summarySource: TailoringReport["summary"]["source"]): TailoringReport {
+function buildReport(
+  evidence: EvidenceIndex, before: ResumeContent, selected: ResumeContent, after: ResumeContent, opt: OptimiseResult,
+  summarySource: TailoringReport["summary"]["source"],
+  renderLoop: TailoringReport["renderLoop"] = null,
+  provenanceIssues: ContentCheck[] = [],
+): TailoringReport {
   const display = (k: string, e: EvidenceIndex["entries"][number]) => e.terms.find((t) => t.key === k)?.jobString ?? k;
   return {
     version: 1,
@@ -206,6 +221,8 @@ function buildReport(evidence: EvidenceIndex, before: ResumeContent, selected: R
     summary: { source: summarySource, failures: opt.summary.failures },
     rounds: opt.rounds,
     stopReason: opt.stopReason,
+    renderLoop,
+    provenance: { ok: provenanceIssues.length === 0, issues: provenanceIssues },
     model: opt.model,
     calls: opt.calls,
     costMicros: opt.calls.reduce((n, c) => n + c.costMicros, 0),
@@ -254,9 +271,31 @@ export async function tailorResume(db: Db, input: TailorInput): Promise<TailorRe
 
   // 2. Selection.
   const selection = selectContent({ points, fitMap, spec, contact, now, evidence, jobTitle: jobRow.title });
-  const content = selection.content;
-  const selected = clone(content);
+  const selected = clone(selection.content);
   const changes: ResumeChange[] = [];
+
+  // 2b. The fit-tuned render loop: measure what the employer reads, and when that reads under the target, put the
+  // supported evidence the page hides onto it (verbatim career-point lines only, see fitloop.ts) and measure again.
+  // What the loop decides stays inside the resume; the production fit of the profile is what the floor reads, so the
+  // gate does not loosen - the score a maybe row or a strong fit earned is the same either way.
+  let content = selection.content;
+  let renderLoop: TailoringReport["renderLoop"] = null;
+  if (input.scorer && input.renderLoop) {
+    const loop = await fitLoop({
+      points, spec, fitMap, contact, jobTitle: jobRow.title, now, evidence,
+      target: input.renderLoop.target, maxRounds: input.renderLoop.maxRounds, scorer: input.scorer,
+    });
+    content = loop.content;
+    renderLoop = { rounds: loop.rounds, stopReason: loop.stopReason, added: loop.added };
+    for (const ins of loop.inserted) {
+      const owner = [...content.experience, ...content.projects].find((x) => x.bullets.some((b) => b.id === ins.bulletId && b.text === ins.text));
+      changes.push({
+        kind: "bullet", before: null, after: ins.text,
+        reason: "Emphasis: the posting asks for this and your history shows it",
+        careerPointIds: owner ? [owner.careerPointId] : [ins.containerId], bulletId: ins.bulletId,
+      });
+    }
+  }
 
   const corpus = supportOf(points.map(pointCorpus));
   const vocab = buildVocab({
@@ -266,8 +305,10 @@ export async function tailorResume(db: Db, input: TailorInput): Promise<TailorRe
     titles: points.filter((p) => p.kind === "role").map((p) => p.title),
   });
 
-  // 3. Model steps and the gate.
-  const opt = await optimise({ selection, points, job: { title: jobRow.title, company: jobRow.company }, vocab, corpus, userId, db, now }, content);
+  // 3. Model steps and the gate. A zero model budget skips them entirely: the deterministic resume stands as written.
+  const opt: OptimiseResult = input.maxModelCalls === 0
+    ? { changes: [], rejected: [], bullets: [], rounds: [], stopReason: "deterministic-only", summary: { text: null, failures: [] }, calls: [], model: null, error: null, aiUnavailable: false }
+    : await optimise({ selection, points, job: { title: jobRow.title, company: jobRow.company }, vocab, corpus, userId, db, now }, content);
   changes.push(...opt.changes);
 
   // Summary: the model's if it passed the gate, else facts only.
@@ -293,7 +334,8 @@ export async function tailorResume(db: Db, input: TailorInput): Promise<TailorRe
     changes.push({ kind: "trim", before: b.text, after: null, reason: "Dropped to keep the resume on one page (it covered the least of the posting)", careerPointIds: b.careerPointIds, bulletId: b.id });
   }
   const finalContent = rendered.content;
-  const report = buildReport(evidence, baselineContent(points, contact), selected, finalContent, opt, summarySource);
+  const provenanceIssues = validateContent(finalContent, points, jobRow.title);
+  const report = buildReport(evidence, baselineContent(points, contact), selected, finalContent, opt, summarySource, renderLoop, provenanceIssues);
   const ats: AtsReport = { ...atsChecks(finalContent, rendered.html, spec, rendered.pages), tailoring: report };
 
   const resumeId = randomUUID();

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const SHORTLIST_STATUSES = ["new", "dismissed", "applied"] as const;
+export const SHORTLIST_STATUSES = ["new", "maybe", "dismissed", "applied"] as const;
 export const ShortlistStatus = z.enum(SHORTLIST_STATUSES);
 export type ShortlistStatus = z.infer<typeof ShortlistStatus>;
 
