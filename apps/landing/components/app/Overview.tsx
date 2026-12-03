@@ -55,7 +55,11 @@ function Recommended() {
   const router = useRouter();
   const { open, panel, setNeedsYou } = usePanel();
   // A few more than four, so jobs already applied to can step aside for fresh ones.
-  const list = usePolling("overview-recommended", () => api.jobs({ view: "best", limit: 12 }), 300_000);
+  const best = usePolling("overview-recommended", () => api.jobs({ view: "best", limit: 12 }), 300_000);
+  // Nothing ranked yet (a new account, or before the first match run): the newest jobs in the person's roles stand in.
+  const newest = usePolling(best.data && !best.data.length ? "overview-newest" : null, () => api.jobs({ view: "new", lanes: true, limit: 12 }), 300_000);
+  const standIn = !!best.data && !best.data.length;
+  const list = standIn ? newest : best;
   const apps = usePolling("applications", api.applications, (rows) => (rows?.some((r) => MOVING.includes(r.application.status)) ? 4000 : 30_000));
   const [busy, setBusy] = useState<string | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
@@ -105,6 +109,7 @@ function Recommended() {
           </svg>
         </Link>
       </div>
+      {standIn && !!newest.data?.length && <p className="-mt-2 text-ink-2">Nori hasn&rsquo;t ranked any jobs for you yet, so these are the newest in your roles.</p>}
       {failure && <FormError>{failure}</FormError>}
       {offline ? (
         <div className="flex flex-col items-start gap-2 rounded-card border-[1.5px] border-line bg-surface p-6">
