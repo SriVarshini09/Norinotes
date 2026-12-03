@@ -244,6 +244,8 @@ function ApplicationView({ id }: { id: string }) {
 export function ApplicationBody({ detail, refresh, onPage = false }: { detail: ApplicationDetail; refresh: () => Promise<void>; onPage?: boolean }) {
   const id = detail.application.id;
   const status = detail.application.status;
+  const { unverified } = usePanel();
+  const [resent, setResent] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -311,6 +313,22 @@ export function ApplicationBody({ detail, refresh, onPage = false }: { detail: A
         </span>
         {a.approvedAt && <span className="font-mono text-[1.125rem] text-ink laptop:text-[1.25rem]">{clock(took)}</span>}
       </div>
+      {unverified && !a.approvedAt && !cancelled && (
+        <div className={`${box} flex flex-col items-start gap-1.5 border-[1.5px] border-warning text-ink`}>
+          <p className="font-semibold">Confirm your email to send this</p>
+          <p className="text-ink-2">Nori gets it ready now, and you can send it once you open the link we emailed you.</p>
+          <button
+            type="button"
+            className="min-h-10 font-semibold underline underline-offset-[3px]"
+            onClick={async () => {
+              const r = await api.resendVerification();
+              setResent(r.ok ? "Sent. Check your inbox." : r.error);
+            }}
+          >
+            {resent ?? "Send the link again"}
+          </button>
+        </div>
+      )}
       <WatchNori key={`live:${a.id}`} application={a} events={detail.events} company={detail.job.companyName} refresh={() => void refresh()} wide={onPage}>
         {lines.length > 0 && (
           <ol aria-label="What Nori has done, newest first" className="flex flex-col gap-2.5">
@@ -358,7 +376,7 @@ export function ApplicationBody({ detail, refresh, onPage = false }: { detail: A
               ))}
             </div>
           )}
-          <button type="button" onClick={() => void act(() => api.approve(a.id))} disabled={busy} aria-disabled={busy || undefined} className={buttonClass("primary", "min-h-11 self-start")}>
+          <button type="button" onClick={() => void act(() => api.approve(a.id))} disabled={busy || unverified} aria-disabled={busy || unverified || undefined} className={buttonClass("primary", `min-h-11 self-start ${unverified ? "opacity-50" : ""}`)}>
             {busy ? "Sending…" : "Send it"}
           </button>
         </>
