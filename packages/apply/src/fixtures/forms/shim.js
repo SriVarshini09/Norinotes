@@ -8,9 +8,12 @@
  *   - submit: stubbed. The form is never sent anywhere; a click replaces it with a thank-you message and POSTs to /__submit
  *     on the local fixture server only.
  */
-/* global window, document, fetch, HTMLInputElement */
+/* global window, document, fetch, HTMLInputElement, getComputedStyle */
 (function () {
   var COUNTRIES = ["United States +1", "Canada +1", "United Kingdom +44", "India +91", "Germany +49", "France +33", "Australia +61", "Ireland +353"];
+  // Rippling's dialing-code menu virtualizes: a saved page carries only the options that were on screen when it was
+  // captured, so the shim serves the full list whenever the captured first option is a dial code.
+  var DIAL_CODES = ["+1 US - United States", "+1 CA - Canada", "+44 GB - United Kingdom", "+91 IN - India", "+49 DE - Germany", "+33 FR - France", "+61 AU - Australia", "+353 IE - Ireland", "+81 JP - Japan", "+55 BR - Brazil", "+52 MX - Mexico", "+34 ES - Spain", "+39 IT - Italy", "+31 NL - Netherlands", "+7 RU - Russia", "+86 CN - China", "+82 KR - South Korea", "+972 IL - Israel", "+971 AE - United Arab Emirates", "+65 SG - Singapore", "+247 AC - Ascension Island", "+376 AD - Andorra", "+971 AE - United Arab Emirates"];
   var OPTIONS = window.__fixtureOptions || {};
   var menu = null;
 
@@ -21,6 +24,7 @@
       (entry && /location/i.test(entry.getAttribute("data-field-path") || ""));
   }
   function optionsFor(input) {
+    if (OPTIONS[input.id] && /^\s*\+\d/.test(String(OPTIONS[input.id][0] || ""))) return DIAL_CODES;
     if (OPTIONS[input.id]) return OPTIONS[input.id];
     if (input.name && OPTIONS[input.name]) return OPTIONS[input.name];
     if (input.id === "country" || /country/i.test(input.getAttribute("aria-label") || "")) return COUNTRIES;
@@ -40,7 +44,9 @@
     menu = document.createElement("div");
     menu.setAttribute("role", "listbox");
     menu.className = "select__menu shim-menu";
-    menu.style.cssText = "position:relative;background:#fff;border:1px solid #888;z-index:9999;max-height:240px;overflow:auto";
+    // Fixed at the field: containers with overflow clipping would hide a relative menu.
+    var r = input.getBoundingClientRect();
+    menu.style.cssText = "position:fixed;background:#fff;border:1px solid #888;z-index:9999;max-height:240px;overflow:auto;left:" + Math.round(r.left) + "px;top:" + Math.round(r.bottom) + "px;min-width:" + Math.round(r.width) + "px";
     opts.forEach(function (o) {
       var d = document.createElement("div");
       d.setAttribute("role", "option");
@@ -73,7 +79,7 @@
   }
   document.addEventListener("click", function (e) {
     var t = e.target;
-    if (t && t.matches && t.matches("input[role=combobox]")) { show(t); return; }
+    if (t && t.matches && t.matches("input[role=combobox], [role=combobox]")) { show(t); return; }
     if (menu && !menu.contains(t)) close();
     var btn = t && t.closest ? t.closest("[data-field-path] button") : null;
     if (btn && /^(yes|no)$/i.test(clean(btn.textContent))) {
@@ -86,7 +92,7 @@
       return;
     }
     var submit = t && t.closest ? t.closest("button, input[type=submit]") : null;
-    if (submit && /submit/i.test(clean(submit.textContent || submit.value))) {
+    if (submit && (/submit/i.test(clean(submit.textContent || submit.value)) || /^(apply|apply now)$/i.test(clean(submit.textContent || submit.value)))) {
       e.preventDefault();
       fetch("/__submit", { method: "POST", body: "{}" }).then(function () {
         var form = document.querySelector("[data-norinote-form]") || document.querySelector("form");
@@ -111,5 +117,33 @@
     chip.textContent = t.files[0].name;
     block.appendChild(chip);
   }, true);
+  // The real sites re-enable their Apply/Submit button once the form is complete; the saved pages carry it disabled.
+  function formComplete() {
+    var form = document.querySelector("[data-norinote-form]") || document.querySelector("form");
+    if (!form) return false;
+    var bad = Array.prototype.slice.call(form.querySelectorAll("input:not([type=hidden]), textarea")).filter(function (i) {
+      if (!i.required && i.getAttribute("aria-required") !== "true") return false;
+      var s = getComputedStyle(i);
+      if (s.display === "none" || s.visibility === "hidden" || !i.getClientRects().length) return false;
+      if (i.value && clean(i.value).length) return true;
+      var block = i.closest("div, li, fieldset") || i.parentElement;
+      return !!block.querySelector(".select__single-value, .select__multi-value");
+    });
+    return bad.length === 0;
+  }
+  function refreshSubmit() {
+    var form = document.querySelector("[data-norinote-form]") || document.querySelector("form");
+    if (!form) return;
+    var btns = Array.prototype.slice.call(form.querySelectorAll("button, input[type=submit]")).filter(function (b) {
+      return /^(apply|apply now|submit)/i.test(clean(b.textContent || b.value));
+    });
+    var on = formComplete();
+    btns.forEach(function (b) {
+      if (on) { b.removeAttribute("aria-disabled"); b.removeAttribute("data-disabled"); b.disabled = false; }
+    });
+  }
+  document.addEventListener("input", function () { refreshSubmit(); }, true);
+  document.addEventListener("change", function () { refreshSubmit(); }, true);
+  document.addEventListener("click", function () { refreshSubmit(); }, true);
   document.addEventListener("submit", function (e) { e.preventDefault(); }, true);
 })();

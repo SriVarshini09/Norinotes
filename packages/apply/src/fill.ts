@@ -493,7 +493,9 @@ async function location(page: Page, f: DiscoveredField, value: string): Promise<
     // "San Francisco" became "Francisco Morazán, Honduras"). No match means the typed text stands, or the field fails.
     let i = pickLocation(texts, value);
     if (i < 0) i = pickOption(texts, value);
-    if (i < 0) { lastError = `no suggestion matching "${value}" among ${texts.length}`; continue; }
+    // No suggestion names the value: picking one blind would put the wrong place in the field (a state for a city), so
+    // try the next query, and the typed value after the loop, instead.
+    if (i < 0) { lastError = `no suggestion matching "${value}" among ${texts.length}`; await input.fill("").catch(() => {}); continue; }
     const picked = texts[i]!;
     await suggestions.nth(i).click({ timeout: 3000 }).catch(() => {});
     if (await isReactSelect(input)) {

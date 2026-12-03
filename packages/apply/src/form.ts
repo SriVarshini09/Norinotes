@@ -248,6 +248,9 @@ export async function comboboxOptionTexts(page: Page, selector: string): Promise
   const input = page.locator(selector).first();
   try {
     await input.click({ timeout: 3000 }).catch(() => input.focus());
+    // A search-as-you-type menu filters by the value it already holds (a prefilled dialing-code picker): clear it so the
+    // whole list shows.
+    await input.fill("").catch(() => {});
     let opts = await comboOptionLocator(page, input);
     await opts.first().waitFor({ state: "visible", timeout: 1500 }).catch(async () => {
       await input.press("ArrowDown").catch(() => {});

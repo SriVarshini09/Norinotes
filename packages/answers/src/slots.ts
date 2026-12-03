@@ -125,7 +125,9 @@ const LABEL_RULES: [RegExp, Slot, ((f: SlotField) => boolean)?][] = [
   [/street address|address( line)? ?1|^address$|^mailing address/, "address"],
   [/\b(zip|postal)( code)?\b/, "zip"],
   [/^city\b/, "city"],
-  [/^(state|province)\b|state ?\/ ?province/, "state"],
+  // A state/province field, but not a compound "City, State/Province & Country" question, which is the person's whole
+  // location and belongs to the location slot below.
+  [/^(state|province)\b|state ?\/ ?province/, "state", (f) => /^(state|province)\b/.test(lc(f.label)) || !/\bcity\b|location|where are you/i.test(lc(f.label))],
   [/^country\b|country of residence|which country|^what is your country\b|country (do you|where you) (live|reside)|country (in which|where) you are (located|based)|what country are you (based|located)/, "country", (f) => !/work|citizen|authori/.test(lc(f.label))],
   [/^(current )?location\b|location \(city\)|where are you (currently )?(based|located)|where (do you|will you) (currently )?(live|plan on working|plan to work)|from where do you (intend|plan) to work|address from which you plan|what is your (current )?location|current (city|address)|city and state/, "location", notProse],
 ];

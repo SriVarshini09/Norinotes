@@ -40,8 +40,8 @@ copy later.
 1. **Schema.** Greenhouse publishes the whole form without a key:
    `GET https://boards-api.greenhouse.io/v1/boards/{token}/jobs/{id}?questions=true` (`first_name`, `last_name`, `email`,
    `phone`, `resume`, `question_<id>` with text, textarea, file, single and multi select; location, compliance,
-   demographic questions, GDPR consent). Lever, Ashby and Workable are read from the page in a warm browser context
-   without filling (`readFormFromPage`, or the driver's own `readForm` when the form sits behind an Apply button).
+   demographic questions, GDPR consent). Lever, Ashby, Workable and Rippling are read from the page in a warm browser
+   context without filling (`readFormFromPage`, or the driver's own `readForm` when the form sits behind an Apply button).
    Workday is parked at once (it needs an account per employer, which Norinote never creates); SmartRecruiters and iCIMS
    are typed stubs that park with "not supported yet".
 2. **Recipe cache** (`form_recipes`, migration 0005). Fingerprint = sha256(ats, company token, sorted normalised
@@ -162,6 +162,14 @@ copy later.
   a required question nobody can answer pends. The legacy `{company}.workable.com/jobs/{id}` boards are detected too;
   their form sits on the posting page itself, so there is no separate address to derive. Run 1 (20 fresh US postings):
   docs/eval/workable-run1.md.
+- **Rippling** (drivers/rippling.ts): the posting's page (`ats.rippling.com/{company}/jobs/{id}`) carries an "Apply now"
+  button that opens the application form on the same page. The form renders every field with a fresh random name per
+  load, so the driver's enrichment relabels the fields the widgets mark with placeholder text ("Search", "Select...",
+  "textbox", "Total 0 file selected") from the label heading their block, tags the dialing-code picker beside the phone
+  number (its list is dial codes), tags the location autocomplete, and rewrites every key to the question's stable id —
+  otherwise an answer prepared for one load would not match the next. Its own `readForm` clicks Apply, so the plan covers
+  the questions before the click. A sign-in or password step parks as one step left with kind `account`, as everywhere.
+  Run 1 (18 fresh US postings): docs/eval/rippling-run1.md.
 - **Fill** (fill.ts), in this order: files first (Lever and Ashby re-parse the resume and autofill over typed text),
   every text field in one round trip (native setter + input/change/blur), then choices one at a time:
   - react-select comboboxes: click, type a filter, wait for the visible `role=listbox`, click the option by its text,
@@ -229,8 +237,9 @@ copy later.
 
 ## Eval
 
-`npx tsx scripts/eval/apply-fixtures.mts` saves the fixtures (real public forms: Greenhouse, Lever, Ashby and Workable;
-scripts, iframes, tracking and keys stripped; each system's combobox option lists captured live for the replay shim). `npx tsx scripts/eval/apply.mts [--model]` replays them on 127.0.0.1 with
+`npx tsx scripts/eval/apply-fixtures.mts` saves the fixtures (real public forms: Greenhouse, Lever, Ashby, Workable and
+Rippling; scripts, iframes, tracking and keys stripped; each system's combobox option lists captured live for the replay
+shim). `npx tsx scripts/eval/apply.mts [--model]` replays them on 127.0.0.1 with
 a widget shim and the submit route stubbed, against the hand-labelled field map `fixtures/forms/expected.json`.
 `npx tsx scripts/eval/apply-live.mts` runs at most 3 live dry runs per system with the fictional applicant and stops
 before submit. Results: docs/eval/apply-run1.md. Workday has its own pair: `scripts/eval/workday-targets.mts` picks fresh
@@ -238,9 +247,10 @@ US postings from the seeded tenants, and `scripts/eval/workday-live.mts` dry-fil
 which no eval creates an account for) and reports what the wizard would ask. `packages/apply/src/workday-formats.e2e.test.ts`
 replays three tenants' wizards locally: six steps with an address block and disclosures, five steps with no disclosures and
 different required fields, and seven steps with two question pages and a Self Identify page. Results of run 1 (18 fresh US
-postings): docs/eval/workday-run1.md. Workable has its own pair: `workable-targets.mts` picks fresh US postings from the
-seeded boards and `workable-live.mts` dry-fills them (numbers in docs/eval/workable-run1.md), and
-`packages/apply/src/workable.e2e.test.ts` replays saved Workable boards locally. Spend for all of it is capped at $0.30 by
+postings): docs/eval/workday-run1.md. Workable and Rippling have the same pair: `workable-targets.mts`/`workable-live.mts`
+and `rippling-targets.mts`/`rippling-live.mts` pick fresh US postings from the seeded boards and dry-fill them (numbers in
+docs/eval/workable-run1.md and docs/eval/rippling-run1.md), and `packages/apply/src/workable.e2e.test.ts` and
+`packages/apply/src/rippling.e2e.test.ts` replay saved boards of each system locally. Spend for all of it is capped at $0.30 by
 `scripts/eval/results/apply-spend-ledger.json`.
 
 Per-system readiness on live postings, dry run only: `npx tsx scripts/eval/lever-targets.mts` then

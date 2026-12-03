@@ -1,11 +1,11 @@
 /**
- * Collects the apply-eval fixtures: real public application pages from Greenhouse, Lever, Ashby and Workable, rendered
- * once in a normal Chromium (images, fonts and media blocked), stripped of scripts, iframes, tracking, keys and the job
- * description, and saved with their stylesheets so field visibility replays faithfully. For Greenhouse the public form
- * schema (boards-api ...?questions=true, no key needed) is saved next to the page; for Workable each combobox's option
- * list is captured live and embedded as window.__fixtureOptions, which the replay shim serves.
+ * Collects the apply-eval fixtures: real public application pages from Greenhouse, Lever, Ashby, Workable and Rippling,
+ * rendered once in a normal Chromium (images, fonts and media blocked), stripped of scripts, iframes, tracking, keys and
+ * the job description, and saved with their stylesheets so field visibility replays faithfully. For Greenhouse the public
+ * form schema (boards-api ...?questions=true, no key needed) is saved next to the page; for Workable and Rippling each
+ * combobox's option list is captured live and embedded as window.__fixtureOptions, which the replay shim serves.
  *
- *   npx tsx scripts/eval/apply-fixtures.mts [--per 9] [--only greenhouse,lever,ashby,workable]
+ *   npx tsx scripts/eval/apply-fixtures.mts [--per 9] [--only greenhouse,lever,ashby,workable,rippling]
  *
  * Plain GETs with the project's polite fetch for the feeds; robots.txt is respected (never boards.greenhouse.io/embed/,
  * never jobs.ashbyhq.com/api/ directly). Nothing is filled or submitted. Output: packages/apply/src/fixtures/forms/.
@@ -16,6 +16,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, type Page } from "playwright";
 import { getJson, USER_AGENT } from "@norinote/ingest";
+import { isUsPlace } from "@norinote/shared";
 import { discoverFields } from "@norinote/apply";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -26,13 +27,15 @@ const opt = (n: string, d?: string) => { const i = args.indexOf(`--${n}`); retur
 const PER = Number(opt("per", "9"));
 const ONLY = new Set((opt("only", "greenhouse,lever,ashby") ?? "").split(","));
 
-type Target = { ats: "greenhouse" | "lever" | "ashby" | "workable"; company: string; jobId: string; url: string; title: string };
+type Target = { ats: "greenhouse" | "lever" | "ashby" | "workable" | "rippling"; company: string; jobId: string; url: string; title: string };
 
 const GH_BOARDS = ["discord", "gitlab", "figma", "robinhood", "cloudflare", "anthropic", "reddit", "airtable", "twilio", "stripe"];
 const LEVER_BOARDS = ["leverdemo", "palantir", "spotify", "shieldai", "zoox", "leverdemo", "palantir", "shieldai", "zoox", "leverdemo", "spotify"];
 const ASHBY_BOARDS = ["ramp", "notion", "linear", "openai", "vanta", "replit", "posthog", "cohere", "ramp"];
 /** Seeded Workable boards (packages/ingest/src/board-registry-discovered.ts), in token order. */
 const WORKABLE_BOARDS = ["albireo-energy", "amprius", "andromeda-robotics", "berry-street", "cintal", "conceptplus", "d-wave-quantum", "dgrsystems", "forterra", "mytra", "nikohealth", "north-point-hospitality", "rippling", "saliense", "widewail"];
+/** Seeded Rippling boards (packages/ingest/src/board-registry-discovered.ts), in token order. */
+const RIPPLING_BOARDS = ["cintal", "conceptplus", "d-wave-quantum", "dgrsystems", "forterra", "mytra", "nikohealth", "north-point-hospitality", "rippling", "saliense", "widewail"];
 
 async function safeJson<T>(url: string): Promise<T | null> {
   try { return await getJson<T>(url, { timeoutMs: 30_000 }); } catch (err) { console.log(`feed failed: ${url}: ${err instanceof Error ? err.message : String(err)}`); return null; }
@@ -88,6 +91,25 @@ async function workableTargets(): Promise<Target[]> {
   return out;
 }
 
+async function ripplingTargets(): Promise<Target[]> {
+  const out: Target[] = [];
+  const used = new Map<string, number>();
+  for (const co of RIPPLING_BOARDS) {
+    if (out.length >= PER) break;
+    // The board API answers a bare array, or an object with an items/jobs list (as the ingest connector sees).
+    const raw = await safeJson<unknown>(`https://api.rippling.com/platform/api/ats/v1/board/${co}/jobs`);
+    const n = used.get(co) ?? 0;
+    const items = (Array.isArray(raw) ? raw : ((raw as { items?: unknown[] } | null)?.items ?? (raw as { jobs?: unknown[] } | null)?.jobs)) as { uuid?: string; id?: string; name?: string; url?: string; workLocation?: { label?: string } }[];
+    const jobs = (items ?? []).filter((j) => (j.uuid ?? j.id) && j.name);
+    const us = (j: { workLocation?: { label?: string } }) => !!j.workLocation?.label && isUsPlace(j.workLocation.label, false);
+    const job = jobs.filter(us)[n] ?? jobs[n];
+    if (!job) continue;
+    used.set(co, n + 1);
+    out.push({ ats: "rippling", company: co, jobId: (job.uuid ?? job.id)!, url: job.url ?? `https://ats.rippling.com/${co}/jobs/${job.uuid ?? job.id}`, title: job.name ?? "Untitled" });
+  }
+  return out;
+}
+
 async function ashbyTargets(): Promise<Target[]> {
   const out: Target[] = [];
   const used = new Map<string, number>();
@@ -105,9 +127,18 @@ async function ashbyTargets(): Promise<Target[]> {
 
 /**
  * Open every combobox on the form and save its option list, keyed by the field's id and name, for the replay shim.
- * Nothing is filled; Escape closes each menu.
+ * Rippling keeps its form behind the posting's "Apply now": click it first. Nothing is filled; Escape closes each menu.
  */
-async function captureComboboxOptions(page: Page, ats: "workable"): Promise<Record<string, string[]>> {
+async function captureComboboxOptions(page: Page, ats: "workable" | "rippling"): Promise<Record<string, string[]>> {
+  if (ats === "rippling") {
+    const apply = page.getByRole("button", { name: /^\s*apply\b/i }).first();
+    const formUp = await page.locator("form input:not([type=hidden])").first().isVisible().catch(() => false);
+    if (!formUp && await apply.isVisible().catch(() => false)) {
+      await apply.click({ timeout: 5000 }).catch(() => {});
+      await page.locator("form input:not([type=hidden])").first().waitFor({ state: "visible", timeout: 15_000 }).catch(() => {});
+      await page.waitForTimeout(800);
+    }
+  }
   const preferred = FORM_SELECTORS[ats];
   const fields = await discoverFields(page, preferred, { comboOptions: true });
   const out: Record<string, string[]> = {};
@@ -157,6 +188,7 @@ const FORM_SELECTORS: Record<Target["ats"], string[]> = {
   lever: ["form#application-form", "form.application-form", "#application-form"],
   ashby: [".ashby-application-form-container", "form"],
   workable: ["form"],
+  rippling: ["form"],
 };
 
 const ANALYTICS = /google-analytics|googletagmanager|doubleclick|segment\.(io|com)|hotjar|fullstory|mixpanel|amplitude|datadoghq|intercom|facebook\.net|linkedin\.com\/(px|li)|recruitics|clarity\.ms|sentry\.io/i;
@@ -172,12 +204,13 @@ async function main() {
     ...(ONLY.has("lever") ? await leverTargets() : []),
     ...(ONLY.has("ashby") ? await ashbyTargets() : []),
     ...(ONLY.has("workable") ? await workableTargets() : []),
+    ...(ONLY.has("rippling") ? await ripplingTargets() : []),
   ];
   console.log(`collecting ${targets.length} forms`);
   const browser = await chromium.launch();
-  const css: Record<string, Map<string, string>> = { greenhouse: new Map(), lever: new Map(), ashby: new Map(), workable: new Map() };
+  const css: Record<string, Map<string, string>> = { greenhouse: new Map(), lever: new Map(), ashby: new Map(), workable: new Map(), rippling: new Map() };
   // Very large inline <style> blocks (Lever inlines its whole stylesheet) move to one shared file per system.
-  const inline: Record<string, Map<string, string>> = { greenhouse: new Map(), lever: new Map(), ashby: new Map(), workable: new Map() };
+  const inline: Record<string, Map<string, string>> = { greenhouse: new Map(), lever: new Map(), ashby: new Map(), workable: new Map(), rippling: new Map() };
   const manifest: Array<Target & { id: string; fetchedAt: string; fields: number }> = [];
 
   for (const t of targets) {
@@ -203,7 +236,7 @@ async function main() {
       await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
       let schema: unknown = null;
       let options: Record<string, string[]> | null = null;
-      if (t.ats === "workable") options = await captureComboboxOptions(page, t.ats);
+      if (t.ats === "workable" || t.ats === "rippling") options = await captureComboboxOptions(page, t.ats);
       if (t.ats === "greenhouse") {
         schema = await getJson(`https://boards-api.greenhouse.io/v1/boards/${t.company}/jobs/${t.jobId}?questions=true`);
         if (schema && typeof schema === "object") {

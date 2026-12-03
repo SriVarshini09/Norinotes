@@ -50,3 +50,15 @@ describe("legal slots: only the fact they ask for", () => {
     expect(value(f("Are you legally authorized to work in the US?"))).toMatchObject({ status: "ready", value: "Yes" });
   });
 });
+
+describe("location slots: a compound location question is not the state field", () => {
+  it("classifies the compound City/State/Country question as the location", () => {
+    expect(classifySlot(f("Where are you currently located? (City, State/Province, & Country)", "text", []))).toBe("location");
+  });
+  it("still classifies a plain State/Province field as the state", () => {
+    expect(classifySlot(f("State/Province", "text", []))).toBe("state");
+  });
+  it("and the compound question is answered with the whole location", () => {
+    expect(value(f("Where are you currently located? (City, State/Province, & Country)", "text", []))).toMatchObject({ status: "ready", value: "Austin, TX" });
+  });
+});

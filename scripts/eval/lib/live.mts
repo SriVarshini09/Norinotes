@@ -30,6 +30,8 @@ const PROFILE_CLASSES: Record<string, (v: string) => boolean> = {
   email: (v) => v === APPLICANT_PROFILE.email,
   // Either direction: a picker may keep the digits bare ("4155550134") where the profile carries the country code.
   phone: (v) => { const pd = APPLICANT_PROFILE.phone!.replace(/\D/g, ""); const vd = v.replace(/\D/g, ""); return pd.endsWith(vd) || vd.endsWith(pd); },
+  // The dialing-code picker holds the country, not the number.
+  phone_country: (v) => (APPLICANT_PROFILE.country === "US" ? /united states|\+1\b/i : () => true).test(v),
   linkedin: (v) => v.includes("linkedin.com/in/test-applicant-norinote"),
   website: (v) => v.includes("norinote.test/test-applicant"),
   github: (v) => v.includes("github.com/norinote-test"),
@@ -96,7 +98,7 @@ export async function dryFill(db: Db, userId: string, resumePath: string, pool: 
     status: fill.status, needsUser: fill.needsUser, error: fill.error,
     required: requiredLabels.length, filledRequired: requiredLabels.filter((l) => filledLabels.has(l)).length,
     pending: fill.pending.map((p) => p.text), unansweredByPlan: unhandled,
-    fields, wrongFills,
+    fields,
     problems: events.filter((e) => /field_error|validation_error|captcha|unsupported|stuck/.test(e.step)).map((e) => `${e.step}: ${e.message.slice(0, 160)}`),
     ms: fill.durationMs,
     wrongFills: checkFills(fields),
@@ -107,7 +109,8 @@ export async function dryFill(db: Db, userId: string, resumePath: string, pool: 
 export function checkFills(fields: { label: string; value: string; kind: string }[]): string[] {
   const wrongFills: string[] = [];
   for (const f of fields) {
-    const cls = classifyField({ label: f.label, kind: f.kind === "file" ? "file" : "text" });
+    // The dialing-code picker holds the country, not the number: its own check.
+    const cls = /^phone country code$/i.test(f.label) ? "phone_country" : classifyField({ label: f.label, kind: f.kind === "file" ? "file" : "text" });
     const check = PROFILE_CLASSES[cls];
     if (check && !check(f.value)) wrongFills.push(`${f.label} = ${f.value.slice(0, 60)} (expected the profile's ${cls})`);
     if (cls === "email" && !f.value.includes("@")) wrongFills.push(`${f.label} = ${f.value.slice(0, 60)} (not an email)`);

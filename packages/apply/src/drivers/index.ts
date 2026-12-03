@@ -7,6 +7,7 @@ import { withCareerSites } from "./career-site.js";
 import { greenhouseHostedDriver } from "./greenhouse.js";
 import { leverDriver } from "./lever.js";
 import { icimsDriver, smartRecruitersDriver } from "./stubs.js";
+import { ripplingDriver } from "./rippling.js";
 import { workableDriver } from "./workable.js";
 import { workdayDriver } from "./workday.js";
 
@@ -16,6 +17,7 @@ export { leverDriver, leverFormUrl } from "./lever.js";
 export { ashbyDriver, ashbyFormUrl } from "./ashby.js";
 export { smartRecruitersDriver, icimsDriver, NOT_YET_REASON } from "./stubs.js";
 export { workableDriver, workableFormUrl, workableSite } from "./workable.js";
+export { ripplingDriver, ripplingFormUrl, ripplingSite, ripplingFields } from "./rippling.js";
 export { careersSiteDriver, NO_FORM_REASON } from "./careers-site.js";
 export { workdayDriver, workdaySite, workdayApplyUrl, readWorkdayStep, workdayFields, WORKDAY_REASON, WORKDAY_SIGN_IN_REASON } from "./workday.js";
 
@@ -31,7 +33,7 @@ export const greenhouseDriver: Driver = withCareerSites(greenhouseHostedDriver, 
 /** Drivers that fill forms (Workday fills its wizard and parks its sign-in page as one step left; careers-site fills a
  *  company's own form, picked from the job's stored ATS by driverForPosting), then the typed stubs. The careers-site
  *  driver never matches a URL, so it can never take one another system owns. */
-export const DRIVERS: readonly Driver[] = [greenhouseDriver, leverDriver, ashbyCompanyDriver, workdayDriver, workableDriver, careersSiteDriver, ...PARKED];
+export const DRIVERS: readonly Driver[] = [greenhouseDriver, leverDriver, ashbyCompanyDriver, workdayDriver, workableDriver, ripplingDriver, careersSiteDriver, ...PARKED];
 
 /** The driver for an apply URL, or null when no driver recognises it. */
 export function detectDriver(url: string, drivers: readonly Driver[] = DRIVERS): Driver | null {

@@ -10,7 +10,7 @@ import type { DiscoveredField } from "./form.js";
 import { parseHttpUrl } from "./drivers/util.js";
 import { takeCheckedGreenhouseJob } from "./still-open.js";
 
-export type AtsName = "greenhouse" | "lever" | "ashby" | "workday" | "careers-site" | "smartrecruiters" | "workable" | "icims" | "unknown";
+export type AtsName = "greenhouse" | "lever" | "ashby" | "workday" | "careers-site" | "smartrecruiters" | "workable" | "icims" | "rippling" | "unknown";
 
 /** One field of a form schema. `key` is stable for the posting: the field's name or id, never a generated id. */
 export type SchemaField = SlotField & { multiple?: boolean };
@@ -27,6 +27,7 @@ export type FormSchema = {
 export type ParsedJobUrl = { ats: AtsName; token: string; jobId: string };
 
 const GH_HOST = /^(boards|job-boards)(\.eu)?\.greenhouse\.io$/i;
+const RIPPLING_HOST = /(^|\.)ats\.rippling\.com$/i;
 
 /** Which job system, company token and posting id a URL points at. Unknown systems keep the host as token. */
 export function parseJobUrl(url: string): ParsedJobUrl | null {
@@ -48,6 +49,10 @@ export function parseJobUrl(url: string): ParsedJobUrl | null {
   if (/(^|\.)smartrecruiters\.com$/.test(host) && parts.length >= 2) return { ats: "smartrecruiters", token: parts[0]!, jobId: parts[1]! };
   if (/(^|\.)workable\.com$/.test(host)) return { ats: "workable", token: host === "apply.workable.com" ? (parts[0] ?? "") : host.split(".")[0]!, jobId: parts.find((p) => /^[0-9A-F]{6,}$/i.test(p)) ?? parts.at(-1) ?? "" };
   if (/(^|\.)icims\.com$/.test(host)) return { ats: "icims", token: host.split(".")[0]!, jobId: /\/jobs\/(\d+)/.exec(u.pathname)?.[1] ?? "" };
+  if (RIPPLING_HOST.test(host)) {
+    const m = /^\/(?:[a-z]{2}-[A-Za-z]{2}\/)?([^/]+)\/jobs\/([0-9a-f-]{36})$/i.exec(u.pathname);
+    return m ? { ats: "rippling", token: m[1]!, jobId: m[2]! } : null;
+  }
   const ghJid = u.searchParams.get("gh_jid");
   if (ghJid) return { ats: "greenhouse", token: "", jobId: ghJid };
   return null;

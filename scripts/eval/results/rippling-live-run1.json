@@ -1,0 +1,1609 @@
+{
+ "at": "2026-12-01T23:13:54.908Z",
+ "summary": {
+  "forms": 18,
+  "fullyHandled": 18,
+  "reachedTheForm": 18,
+  "requiredFields": 132,
+  "requiredFieldsFilled": 117,
+  "requiredFieldsFilledPct": 89,
+  "leftToThePerson": 15,
+  "wrongFills": 0,
+  "wrongFillDetail": []
+ },
+ "results": [
+  {
+   "company": "cintal",
+   "url": "https://ats.rippling.com/cintal/jobs/5a21b25f-64c7-4213-952c-cdfc4cea2db4",
+   "title": "CMM Programmer",
+   "location": "East Peoria, IL",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 1 question only you can answer."
+   },
+   "status": "filled",
+   "required": 7,
+   "filledRequired": 7,
+   "pending": [],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "What is your salary expectation?",
+     "value": "165,000 USD per year",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6507,
+   "wrongFills": []
+  },
+  {
+   "company": "cintal",
+   "url": "https://ats.rippling.com/cintal/jobs/b0852677-39a0-4250-a147-db0ef2c9f0c5",
+   "title": "Embedded Linux Engineer (C/C++ & Device Drivers)",
+   "location": "Chillicothe, IL",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 1 question only you can answer."
+   },
+   "status": "filled",
+   "required": 8,
+   "filledRequired": 8,
+   "pending": [],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "LinkedIn Link",
+     "value": "https://www.linkedin.com/in/test-applicant-norinote",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "What is your salary expectation?",
+     "value": "165,000 USD per year",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6022,
+   "wrongFills": []
+  },
+  {
+   "company": "conceptplus",
+   "url": "https://ats.rippling.com/conceptplus/jobs/85a81dcd-ff0b-40b5-b2b0-c7a0353ab302",
+   "title": "Application Security Engineer (Full Scope Poly)",
+   "location": "Reston, VA",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 2 questions only you can answer."
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "questions",
+    "reason": "The form asks 1 required question Norinote has no answer for."
+   },
+   "required": 8,
+   "filledRequired": 7,
+   "pending": [
+    "If yes, please provide the dates of employment and the position(s) held."
+   ],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Minimum Salary:Please enter your minimum salary expectation (in USD per year)",
+     "value": "165000",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6049,
+   "wrongFills": []
+  },
+  {
+   "company": "conceptplus",
+   "url": "https://ats.rippling.com/conceptplus/jobs/d022124d-4b9a-46b7-9505-19bbf2ca5bac",
+   "title": "Capture Management Director",
+   "location": "Remote (United States)",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 1 question only you can answer."
+   },
+   "status": "filled",
+   "required": 7,
+   "filledRequired": 7,
+   "pending": [],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Minimum Salary:Please enter your minimum salary expectation (in USD per year)",
+     "value": "165000",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6341,
+   "wrongFills": []
+  },
+  {
+   "company": "d-wave-quantum",
+   "url": "https://ats.rippling.com/d-wave-quantum/jobs/ea6bac9a-033b-4d8f-85db-81c532c2b12a",
+   "title": "Experimental Physicist II (Quantum Annealing) [647]",
+   "location": "Hybrid (Burnaby, British Columbia, CA)",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 3 questions only you can answer."
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "questions",
+    "reason": "The form asks 2 required questions Norinote has no answer for."
+   },
+   "required": 9,
+   "filledRequired": 7,
+   "pending": [
+    "Describe experience writing software to do experiments",
+    "Please explain:"
+   ],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "LinkedIn Link",
+     "value": "https://www.linkedin.com/in/test-applicant-norinote",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Where are you currently located? (City, State/Province, & Country)",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 3975,
+   "wrongFills": []
+  },
+  {
+   "company": "d-wave-quantum",
+   "url": "https://ats.rippling.com/d-wave-quantum/jobs/7337cba4-9296-4528-933d-145be2a3b083",
+   "title": "Global Benefits Specialist II [630]",
+   "location": "Hybrid (Boca Raton, FL)",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 2 questions only you can answer."
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "questions",
+    "reason": "The form asks 1 required question Norinote has no answer for."
+   },
+   "required": 7,
+   "filledRequired": 6,
+   "pending": [
+    "Where are you currently physically located? (City, State/Province, & Country)"
+   ],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "LinkedIn Link",
+     "value": "https://www.linkedin.com/in/test-applicant-norinote",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6131,
+   "wrongFills": []
+  },
+  {
+   "company": "dgrsystems",
+   "url": "https://ats.rippling.com/dgrsystems/jobs/51e3fdfd-131e-4725-99c4-34f4b91689b4",
+   "title": "Client Manager - Commercial, Mid-Market - Tampa Area",
+   "location": "Tampa, FL",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 1 question only you can answer."
+   },
+   "status": "filled",
+   "required": 6,
+   "filledRequired": 6,
+   "pending": [],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "LinkedIn Link",
+     "value": "https://www.linkedin.com/in/test-applicant-norinote",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Website link",
+     "value": "https://norinote.test/test-applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 5867,
+   "wrongFills": []
+  },
+  {
+   "company": "dgrsystems",
+   "url": "https://ats.rippling.com/dgrsystems/jobs/de64b715-2c95-401c-92d2-741c8ca030ea",
+   "title": "Client Manager - Mid-South Memphis Area",
+   "location": "Remote (Memphis, Tennessee, US)",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 1 question only you can answer."
+   },
+   "status": "filled",
+   "required": 6,
+   "filledRequired": 6,
+   "pending": [],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "LinkedIn Link",
+     "value": "https://www.linkedin.com/in/test-applicant-norinote",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Website link",
+     "value": "https://norinote.test/test-applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6081,
+   "wrongFills": []
+  },
+  {
+   "company": "forterra",
+   "url": "https://ats.rippling.com/forterra/jobs/bb7de11c-a4ea-4a91-ab98-8b4a36a37311",
+   "title": "2027 Intern - Electrical Engineer ",
+   "location": "Clarksburg, MD",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 5 questions only you can answer."
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "questions",
+    "reason": "The form asks 4 required questions Norinote has no answer for."
+   },
+   "required": 11,
+   "filledRequired": 7,
+   "pending": [
+    "What is the Country of your birth?",
+    "Please list all countries of which you are a citizen, and if applicable, the date you obtained citizenship.",
+    "Please list any additional countries of which you are a lawful permanent resident and, if applicable, the date you obtained permanent residency.",
+    "What three things do you need to be successful at work?There's no right or perfect answer here. We just want to get an idea of your working style, the environment you thrive best in, or anything else you'd like to share!"
+   ],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "LinkedIn Link",
+     "value": "https://www.linkedin.com/in/test-applicant-norinote",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "What are your salary expectations for the position for which you are applying?",
+     "value": "165,000 USD per year",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6686,
+   "wrongFills": []
+  },
+  {
+   "company": "forterra",
+   "url": "https://ats.rippling.com/forterra/jobs/74bf4d28-aea6-4323-aee2-c5bded201e9d",
+   "title": "2027 Intern - Mechanical Engineer ",
+   "location": "Clarksburg, MD",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 5 questions only you can answer."
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "questions",
+    "reason": "The form asks 4 required questions Norinote has no answer for."
+   },
+   "required": 11,
+   "filledRequired": 7,
+   "pending": [
+    "What is the Country of your birth?",
+    "Please list all countries of which you are a citizen, and if applicable, the date you obtained citizenship.",
+    "Please list any additional countries of which you are a lawful permanent resident and, if applicable, the date you obtained permanent residency.",
+    "What three things do you need to be successful at work?There's no right or perfect answer here. We just want to get an idea of your working style, the environment you thrive best in, or anything else you'd like to share!"
+   ],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "LinkedIn Link",
+     "value": "https://www.linkedin.com/in/test-applicant-norinote",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "What are your salary expectations for the position for which you are applying?",
+     "value": "165,000 USD per year",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6628,
+   "wrongFills": []
+  },
+  {
+   "company": "mytra",
+   "url": "https://ats.rippling.com/mytra/jobs/c6abb44a-0492-4425-a04a-a3edeea0ef91",
+   "title": "Business Development Director",
+   "location": "Brisbane, CA",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 1 question only you can answer."
+   },
+   "status": "filled",
+   "required": 7,
+   "filledRequired": 7,
+   "pending": [],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "LinkedIn Link",
+     "value": "https://www.linkedin.com/in/test-applicant-norinote",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Website link",
+     "value": "https://norinote.test/test-applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6235,
+   "wrongFills": []
+  },
+  {
+   "company": "mytra",
+   "url": "https://ats.rippling.com/mytra/jobs/816aec91-f4bb-4b50-8677-b32e095fe1e6",
+   "title": "Deployment Engineer",
+   "location": "Remote (United States)",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 4 questions only you can answer."
+   },
+   "status": "needs_user",
+   "needsUser": {
+    "kind": "questions",
+    "reason": "The form asks 3 required questions Norinote has no answer for."
+   },
+   "required": 8,
+   "filledRequired": 5,
+   "pending": [
+    "Tell us in your own words, not using AI, why you are interested in Mytra?",
+    "Do you have experience working in a live construction site? If so, please describe in 1-2 sentences (otherwise, write N/A).",
+    "Do you have experience in customer-facing roles? (ie, trainings for external customers, sales, solutions engineering, etc). If so, please describe in 1-2 sentences (otherwise, write N/A)."
+   ],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "LinkedIn Link",
+     "value": "https://www.linkedin.com/in/test-applicant-norinote",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Website link",
+     "value": "https://norinote.test/test-applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6669,
+   "wrongFills": []
+  },
+  {
+   "company": "nikohealth",
+   "url": "https://ats.rippling.com/nikohealth/jobs/7f08a0b9-37c9-4c5f-af85-5e72818d01bc",
+   "title": "Account Executive",
+   "location": "Remote",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 1 question only you can answer."
+   },
+   "status": "filled",
+   "required": 6,
+   "filledRequired": 6,
+   "pending": [],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6019,
+   "wrongFills": []
+  },
+  {
+   "company": "nikohealth",
+   "url": "https://ats.rippling.com/nikohealth/jobs/0fb99725-5f44-4e90-b404-3be6a8976631",
+   "title": "Customer Success Manager, SMB",
+   "location": "Remote",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 1 question only you can answer."
+   },
+   "status": "filled",
+   "required": 7,
+   "filledRequired": 7,
+   "pending": [],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "LinkedIn Link",
+     "value": "https://www.linkedin.com/in/test-applicant-norinote",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6900,
+   "wrongFills": []
+  },
+  {
+   "company": "north-point-hospitality",
+   "url": "https://ats.rippling.com/north-point-hospitality/jobs/291b7e8e-3dcc-4252-9013-31ce6a1368ea",
+   "title": "Bartender - Part-time - Lavender Rooftop Kitchen + Bar",
+   "location": "AC Hotel by Marriott Savannah Historic District",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 1 question only you can answer."
+   },
+   "status": "filled",
+   "required": 6,
+   "filledRequired": 6,
+   "pending": [],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6564,
+   "wrongFills": []
+  },
+  {
+   "company": "north-point-hospitality",
+   "url": "https://ats.rippling.com/north-point-hospitality/jobs/291b7e8e-3dcc-4252-9013-31ce6a1368ea",
+   "title": "Bartender - Part-time - Lavender Rooftop Kitchen + Bar",
+   "location": "Savannah, GA",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 1 question only you can answer."
+   },
+   "status": "filled",
+   "required": 6,
+   "filledRequired": 6,
+   "pending": [],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6384,
+   "wrongFills": []
+  },
+  {
+   "company": "rippling",
+   "url": "https://ats.rippling.com/rippling/jobs/96601a74-e7b6-469d-8c69-6fdfd1c83bc0",
+   "title": "Account Executive, Accountant Channel (East Coast)",
+   "location": "MA",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 1 question only you can answer."
+   },
+   "status": "filled",
+   "required": 6,
+   "filledRequired": 6,
+   "pending": [],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6327,
+   "wrongFills": []
+  },
+  {
+   "company": "rippling",
+   "url": "https://ats.rippling.com/rippling/jobs/96601a74-e7b6-469d-8c69-6fdfd1c83bc0",
+   "title": "Account Executive, Accountant Channel (East Coast)",
+   "location": "ME",
+   "prepare": {
+    "outcome": "needs_user",
+    "reason": "The form asks 1 question only you can answer."
+   },
+   "status": "filled",
+   "required": 6,
+   "filledRequired": 6,
+   "pending": [],
+   "unansweredByPlan": [],
+   "fields": [
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    },
+    {
+     "label": "First name",
+     "value": "Test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Last name",
+     "value": "Applicant",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Email",
+     "value": "test.applicant@norinote.test",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Current company",
+     "value": "Acme Analytics",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone number",
+     "value": "415-555-0134",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Location",
+     "value": "San Francisco, CA",
+     "kind": "text",
+     "source": "profile"
+    },
+    {
+     "label": "Phone country code",
+     "value": "+1 US - United States",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Please identify your race",
+     "value": "Choose not to disclose",
+     "kind": "select",
+     "source": "profile"
+    },
+    {
+     "label": "Résumé",
+     "value": "Test_Applicant_Resume.pdf",
+     "kind": "file",
+     "source": "profile"
+    }
+   ],
+   "problems": [],
+   "ms": 6012,
+   "wrongFills": []
+  }
+ ]
+}

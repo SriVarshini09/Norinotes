@@ -298,5 +298,65 @@
   "id": "workable-berry-street-4782C909",
   "fetchedAt": "2026-12-01T22:18:32.327Z",
   "fields": 6
+ },
+ {
+  "ats": "rippling",
+  "company": "cintal",
+  "jobId": "5a21b25f-64c7-4213-952c-cdfc4cea2db4",
+  "url": "https://ats.rippling.com/cintal/jobs/5a21b25f-64c7-4213-952c-cdfc4cea2db4",
+  "title": "CMM Programmer",
+  "id": "rippling-cintal-5a21b25f",
+  "fetchedAt": "2026-12-01T22:40:10.546Z",
+  "fields": 26
+ },
+ {
+  "ats": "rippling",
+  "company": "conceptplus",
+  "jobId": "85a81dcd-ff0b-40b5-b2b0-c7a0353ab302",
+  "url": "https://ats.rippling.com/conceptplus/jobs/85a81dcd-ff0b-40b5-b2b0-c7a0353ab302",
+  "title": "Application Security Engineer (Full Scope Poly)",
+  "id": "rippling-conceptplus-85a81dcd",
+  "fetchedAt": "2026-12-01T22:40:29.885Z",
+  "fields": 19
+ },
+ {
+  "ats": "rippling",
+  "company": "d-wave-quantum",
+  "jobId": "ea6bac9a-033b-4d8f-85db-81c532c2b12a",
+  "url": "https://ats.rippling.com/d-wave-quantum/jobs/ea6bac9a-033b-4d8f-85db-81c532c2b12a",
+  "title": "Experimental Physicist II (Quantum Annealing) [647]",
+  "id": "rippling-d-wave-quantum-ea6bac9a",
+  "fetchedAt": "2026-12-01T22:40:49.178Z",
+  "fields": 25
+ },
+ {
+  "ats": "rippling",
+  "company": "dgrsystems",
+  "jobId": "51e3fdfd-131e-4725-99c4-34f4b91689b4",
+  "url": "https://ats.rippling.com/dgrsystems/jobs/51e3fdfd-131e-4725-99c4-34f4b91689b4",
+  "title": "Client Manager - Commercial, Mid-Market - Tampa Area",
+  "id": "rippling-dgrsystems-51e3fdfd",
+  "fetchedAt": "2026-12-01T22:41:08.572Z",
+  "fields": 19
+ },
+ {
+  "ats": "rippling",
+  "company": "forterra",
+  "jobId": "bb7de11c-a4ea-4a91-ab98-8b4a36a37311",
+  "url": "https://ats.rippling.com/forterra/jobs/bb7de11c-a4ea-4a91-ab98-8b4a36a37311",
+  "title": "2027 Intern - Electrical Engineer ",
+  "id": "rippling-forterra-bb7de11c",
+  "fetchedAt": "2026-12-01T22:41:27.987Z",
+  "fields": 33
+ },
+ {
+  "ats": "rippling",
+  "company": "mytra",
+  "jobId": "c6abb44a-0492-4425-a04a-a3edeea0ef91",
+  "url": "https://ats.rippling.com/mytra/jobs/c6abb44a-0492-4425-a04a-a3edeea0ef91",
+  "title": "Business Development Director",
+  "id": "rippling-mytra-c6abb44a",
+  "fetchedAt": "2026-12-01T22:41:47.217Z",
+  "fields": 15
  }
 ]

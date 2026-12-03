@@ -144,7 +144,7 @@ export interface Driver {
   followsCompanySite?: (url: string) => boolean | Promise<boolean>;
 }
 
-export type DriverName = "greenhouse" | "lever" | "ashby" | "workday" | "careers-site" | "smartrecruiters" | "workable" | "icims";
+export type DriverName = "greenhouse" | "lever" | "ashby" | "workday" | "careers-site" | "smartrecruiters" | "workable" | "icims" | "rippling";
 
 /** Fallback for a form no driver recognises: a future AI browser agent plugs in here. */
 export interface UnknownFormHandler {
