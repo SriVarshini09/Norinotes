@@ -8,7 +8,7 @@ import { and, applications, applyBatches, companies, desc, eq, gte, inArray, isN
 import { AGGRESSIVENESS, decideApplies } from "@norinote/match";
 import { MAX_BATCH, WEEKDAYS, batchView, dailyCapUse, getNoriSettings, getSchedule, isNoriPaused, nextRunOn, recentBatches, recommendedJobIds, saveNoriSettings, saveSchedule, setNoriPaused, startBatch, stopBatch, type NoriSchedule } from "@norinote/apply";
 import { JOBS } from "@norinote/queue";
-import { requireUser } from "../auth/session.js";
+import { requireConfirmedEmail, requireUser } from "../auth/session.js";
 import { HttpError, notFound, parseBody, uuidParam } from "../http.js";
 import { chatHistory, chatTurn, undoChatAction } from "../nori-chat.js";
 import { enqueueSoft, limitUser, type AppEnv, type Ctx } from "../types.js";
@@ -92,6 +92,7 @@ export function noriRoutes(ctx: Ctx): Hono<AppEnv> {
    */
   r.post("/batches", auth, async (c) => {
     const user = c.get("user");
+    requireConfirmedEmail(user);
     const body = await parseBody(c, Start);
     const now = ctx.now();
     let jobIds: string[];
@@ -177,14 +178,15 @@ export function noriRoutes(ctx: Ctx): Hono<AppEnv> {
 
   r.put("/schedule", auth, async (c) => {
     const patch = await parseBody(c, Schedule);
+    if (patch.enabled) requireConfirmedEmail(c.get("user"));
     const clean = Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== undefined));
     return c.json({ schedule: scheduleView(await saveSchedule(db, c.get("user").id, clean)) });
   });
 
   // ---- the chat ----
   const Chat = z.object({ message: z.string().trim().min(1, "Say something to Nori").max(2000) }).strict();
-  const chatDeps = (userId: string) => ({
-    now: ctx.now(), atsTypes: ctx.config.batchAts,
+  const chatDeps = (userId: string, emailConfirmed: boolean) => ({
+    now: ctx.now(), emailConfirmed, atsTypes: ctx.config.batchAts,
     enqueuePrepare: (applicationId: string) => enqueueSoft(ctx, JOBS.prepareApplication, { applicationId }),
     enqueueMatch: () => enqueueSoft(ctx, JOBS.matchUser, { userId, reason: "profile" }),
   });
@@ -199,12 +201,12 @@ export function noriRoutes(ctx: Ctx): Hono<AppEnv> {
     const userId = c.get("user").id;
     limitUser(ctx, "nori-chat", userId, 60, 3_600_000, "You're talking to Nori very fast. Try again in a few minutes.");
     const { message } = await parseBody(c, Chat);
-    return c.json(await chatTurn(db, userId, message, chatDeps(userId)));
+    return c.json(await chatTurn(db, userId, message, chatDeps(userId, !!c.get("user").emailVerifiedAt)));
   });
 
   r.post("/chat/undo/:undoId", auth, async (c) => {
     const userId = c.get("user").id;
-    const res = await undoChatAction(db, userId, uuidParam(c, "undoId"), chatDeps(userId));
+    const res = await undoChatAction(db, userId, uuidParam(c, "undoId"), chatDeps(userId, !!c.get("user").emailVerifiedAt));
     if (!res.ok && res.summary === "Nothing to undo") throw notFound("Nothing to undo");
     return c.json(res);
   });

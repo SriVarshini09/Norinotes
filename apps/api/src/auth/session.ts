@@ -3,7 +3,7 @@ import type { Context, MiddlewareHandler } from "hono";
 import { and, authTokens, eq, gt, isNull, lt, profiles, sessions, sql, users, type Db } from "@norinote/db";
 import { parseProfileContact } from "@norinote/shared";
 import { HttpError } from "../http.js";
-import type { AppEnv, Ctx } from "../types.js";
+import type { AppEnv, Ctx, SessionUser } from "../types.js";
 import { randomToken, sha256 } from "./password.js";
 
 const DAY_MS = 86_400_000;
@@ -94,4 +94,9 @@ export async function revokeSessions(db: Db, userId: string, keep?: string): Pro
     .where(keep ? and(eq(sessions.userId, userId), sql`${sessions.id} <> ${keep}`) : eq(sessions.userId, userId))
     .returning({ id: sessions.id });
   return gone.length;
+}
+
+/** Nori sends applications only for a confirmed email: 403 until the person opens the link we emailed them. */
+export function requireConfirmedEmail(user: SessionUser): void {
+  if (!user.emailVerifiedAt) throw new HttpError(403, "Confirm your email first", "Nori sends applications once your email is confirmed. Open the link we emailed you, or send it again.");
 }

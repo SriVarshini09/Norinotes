@@ -1,4 +1,4 @@
-import { and, applications, companies, eq, isNull, jobs } from "@norinote/db";
+import { and, applications, companies, eq, isNull, jobs, users } from "@norinote/db";
 import { approveBeforePrepared, dailyCapReached, transitionApplication } from "@norinote/apply";
 import {
   createBotClient, createUpdateHandler, recordApplyIntent, SendQueue, webhookSecret,
@@ -33,6 +33,8 @@ export function telegramActions(ctx: Ctx): TelegramActions {
       try {
         const [job] = await ctx.db.select({ title: jobs.title, company: companies.name }).from(jobs).innerJoin(companies, eq(companies.id, jobs.companyId)).where(eq(jobs.id, jobId)).limit(1);
         const label = job ? `${job.title} at ${job.company}` : "this job";
+        const [user] = await ctx.db.select({ emailVerifiedAt: users.emailVerifiedAt }).from(users).where(eq(users.id, userId)).limit(1);
+        if (!user?.emailVerifiedAt) return { ok: false, message: "Confirm your email first. Nori sends applications once you open the link we emailed you." };
         const full = await capReached(ctx, userId);
         if (full) return { ok: false, message: `Today's limit of ${full.cap} applications is used up. Raise it in Settings, or apply in the app.` };
 
