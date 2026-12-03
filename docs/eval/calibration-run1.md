@@ -90,3 +90,23 @@ always pretended it was (0.6-0.75 raw), which is the honest version of "0.6 = pl
 - The raw scale compresses the labelled classes: strong (median 0.72) and plausible (median 0.44) overlap heavily, and 23 of 106 strong candidates land below the 0.6 floor — the NORI-27 finding (0.20-0.44 against the floor) reproduces here as a property of the scale, not of those particular postings. Weak is nearly clean (1 of 106 above the floor), so the floor mostly fails by holding good candidates out, not by letting bad ones in.
 - The calibrated map is fit from these pairs per function family (families with too few pairs pool together), mapping raw fit to P(strong | raw score). The floor is then re-expressed as the raw score at which that probability reaches the lane's intended meaning.
 - This run costs $0.003 (embeddings only).
+
+## The lexical arm (BM25 fused with the dense rank)
+
+`packages/match/src/bm25.ts` adds the lexical arm: BM25 over the spec document (title twice, requirement phrases, skill
+names, tokenised with the fit scorer's own stemmer) against the candidate's career-point tokens, min-max normalised per
+corpus and fused `0.6 * dense + 0.4 * lexical`. The dense arm is over-fetched 2x (400) and the fused order cut back to
+the 200 detailed fit candidates. `scripts/eval/hybrid-tune.mts` tuned the combination on this set in the honest rank
+protocol (each candidate ranks all 106 postings; its own posting judged relevant; TalentCLEF Task A's protocol):
+
+| arm | held-out AUC (find the judged posting) |
+|---|--:|
+| dense only (cosine) | 0.933 |
+| lexical only (BM25) | 0.947 |
+| fused, alpha 0.45 (tuner's pick) | 0.954 |
+| fused, alpha 0.6 (shipped) | ~0.95-0.954 |
+
+Caveat kept deliberately: the labelled candidates were constructed by naming the spec's skills exactly, which inflates
+the lexical arm's measured strength. The shipped weight therefore leans dense (0.6, inside the range Bruch et al.,
+TOIS 2023 measured best) rather than the tuner's optimum; re-tune against real outcome labels when they exist. Run
+time cost: one spec load per over-fetched window, no new model call.

@@ -9,12 +9,13 @@ import { profileEmbedding } from "@norinote/graph";
 import { isSkippedCompany } from "@norinote/shared";
 import { matchTargetOf, widenedTooFar, type MatchTarget } from "./alignment.js";
 import { calibrateFit } from "./calibration.js";
-import { buildRequirements, relevantYears, requirementTexts, scoreFit, type FitMapItem, type QualityLevel } from "./fit.js";
+import { buildRequirements, relevantYears, requirementTexts, requirementWords, scoreFit, type FitMapItem, type QualityLevel } from "./fit.js";
 import { withReason } from "./reasons.js";
 import { checkGates } from "./gates.js";
 import { heuristicSpec } from "./heuristic-spec.js";
 import { engineJobSql } from "./engine.js";
 import { inlineLanesFitSql, laneFitsSql, locationFits, locationFitsSql, matchingLanes, type JobLike, type LaneLike } from "./lanes.js";
+import { HYBRID_DENSE_ALPHA, HYBRID_OVERSAMPLE, corpus, normaliseScores, queryText, scoreBm25, specDocument } from "./bm25.js";
 import { lexicalOverlap, lexicalProfile, lexicalSimilarity } from "./lexical.js";
 import { warnSwallowed } from "./log.js";
 import { applyGhostPenalty } from "./ghost.js";
@@ -31,6 +32,8 @@ import {
 
 /** At most this many pages of `candidates` vector-ranked lane jobs are scored before the shortlist widens. */
 const LANE_PAGES = 3;
+/** Dense window cap for one fusion: beyond this the over-fetch stops paying for its spec reads. */
+const HYBRID_MAX_SCAN = 400;
 const EMBED_BATCH = 256;
 const EMBED_CONCURRENCY = 4;
 
@@ -394,6 +397,42 @@ async function scoreCandidates(db: Db, profile: MatchProfile, candidates: Candid
   return out;
 }
 
+/**
+ * Fuses the dense arm with BM25 over the spec text (bm25.ts): the cosine order re-sorted by
+ * `HYBRID_DENSE_ALPHA * similarity + (1 - HYBRID_DENSE_ALPHA) * bm25`, both normalised over the window (TM2C2
+ * fusion). Jobs without a spec keep their dense order below every described one. Returns the best `keep` rows.
+ */
+async function fuseDenseWithBm25(
+  db: Db, profile: MatchProfile, rows: CandidateJob[], target: MatchTarget, skills: SkillMap, keep: number,
+): Promise<CandidateJob[]> {
+  if (rows.length === 0) return rows;
+  const specs = await loadSpecs(db, rows.map((r) => r.jobId));
+  const lp = lexicalProfile(profile.points, skills);
+  const docs: string[] = [];
+  const docOf = new Map<string, string | null>();
+  for (const r of rows) {
+    const spec = specs.get(r.jobId)?.spec;
+    const doc = spec ? specDocument(r.title, spec) : null;
+    docOf.set(r.jobId, doc);
+    if (doc) docs.push(doc);
+  }
+  const stats = corpus(docs);
+  const profileQuery = queryText({ roleTitles: target.roleTitles, skills: [...lp.skills], pointTexts: [] });
+  const queryTokens = requirementWords(profileQuery);
+  const scores = rows.map((r) => {
+    const doc = docOf.get(r.jobId);
+    if (!doc) return 0;
+    return scoreBm25({ docTokens: requirementWords(doc), queryTokens, df: stats.df, corpusSize: stats.corpusSize, avgDocLength: stats.avgDocLength });
+  });
+  const lexN = normaliseScores(scores);
+  const fused = rows.map((r, i) => HYBRID_DENSE_ALPHA * r.similarity + (1 - HYBRID_DENSE_ALPHA) * lexN[i]!);
+  return rows
+    .map((r, i) => ({ r, fused: fused[i]! }))
+    .sort((a, b) => b.fused - a.fused || (a.r.jobId < b.r.jobId ? -1 : 1))
+    .slice(0, keep)
+    .map((x) => x.r);
+}
+
 function newStats(candidates: CandidateJob[]): MatchStats {
   return {
     considered: candidates.length, candidateIds: candidates.map((c) => c.jobId), withoutSpec: 0, lexical: candidates.filter((c) => c.lexical).length, scored: 0,
@@ -462,7 +501,7 @@ export async function buildShortlist(db: Db, userId: string, opts: BuildShortlis
     : sql`EXISTS (SELECT 1 FROM ${lanes} WHERE ${lanes.userId} = ${userId} AND ${lanes.enabled} AND ${engine ? locationFitsSql() : laneFitsSql()})`;
   const fitsUser = and(openAndFreshSql(opts.now), laneFilter, engine, notActedOnSql(userId));
 
-  const vectorPage = async (offset: number): Promise<CandidateJob[]> => {
+  const vectorPage = async (offset: number, count = limit): Promise<CandidateJob[]> => {
     if (!opts.profileEmbedding) return [];
     const distance = cosineDistance(jobEmbeddings.embedding, opts.profileEmbedding);
     const rows = await db
@@ -475,7 +514,7 @@ export async function buildShortlist(db: Db, userId: string, opts: BuildShortlis
       .innerJoin(companies, eq(companies.id, jobs.companyId))
       .where(fitsUser)
       .orderBy(asc(distance), jobs.id)
-      .limit(limit)
+      .limit(count)
       .offset(offset);
     return rows.map((r) => ({
       jobId: r.jobId, title: r.title, location: r.location, remote: r.remote, companyName: r.companyName, similarity: 1 - Number(r.distance),
@@ -484,7 +523,33 @@ export async function buildShortlist(db: Db, userId: string, opts: BuildShortlis
   };
   const maxRows = opts.limit ?? 20;
   const fits = (c: JobLike) => fitsLanesExactly(profile.lanes, c, !!engine);
-  let page = await vectorPage(0);
+  // The rank is a convex combination: the dense arm is over-fetched so BM25 (bm25.ts) can pull an exact-skill job
+  // back in when its embedding drifted, then the fused order is cut back to the candidate count.
+  let nextOffset = 0;
+  const fuse = async (rows: CandidateJob[]) => fuseDenseWithBm25(db, profile, rows, matchTargetOf(profile, opts.now), opts.skills ?? DEFAULT_SKILL_MAP, rows.length);
+  const denseWindow = await vectorPage(0, Math.min(limit * HYBRID_OVERSAMPLE, HYBRID_MAX_SCAN));
+  nextOffset = denseWindow.length;
+  // The fused order of the whole window is the candidate stream: slices of `limit` hand out to the fit scoring, and
+  // a further dense page is only fetched (and fused onto the end) when the window is truly exhausted.
+  let fusedAll = await fuse(denseWindow);
+  let cursor = 0;
+  let page: CandidateJob[] = [];
+  const serveNext = async (): Promise<void> => {
+    for (;;) {
+      const slice = fusedAll.slice(cursor, cursor + limit);
+      if (slice.length > 0) {
+        cursor += slice.length;
+        page = slice;
+        return;
+      }
+      if (nextOffset <= 0) { page = []; return; }
+      const more = await vectorPage(nextOffset);
+      nextOffset += more.length;
+      if (more.length === 0) { nextOffset = -1; page = []; return; }
+      fusedAll = [...fusedAll, ...await fuse(more)];
+    }
+  };
+  await serveNext();
   const candidates: CandidateJob[] = [...page, ...await lexicalCandidates(db, profile, fitsUser, opts, limit)].filter(fits);
   const base = await scoreCandidates(db, profile, candidates, opts);
   // Many lane jobs but most of a full page rejected (a new grad among senior roles): read the next pages before widening.
@@ -492,7 +557,7 @@ export async function buildShortlist(db: Db, userId: string, opts: BuildShortlis
   let last: ScoreResult = base;
   let lastN = candidates.length;
   for (let pages = 1; base.scored.length < maxRows && page.length === limit && mostlyRejected(last, lastN) && pages < LANE_PAGES; pages++) {
-    page = await vectorPage(pages * limit);
+    await serveNext();
     if (page.length === 0) break;
     const fitting = page.filter(fits);
     candidates.push(...fitting);

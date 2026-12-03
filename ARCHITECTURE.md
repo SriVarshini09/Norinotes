@@ -108,7 +108,9 @@ Per-host concurrency and rate limits live in the queue config. Workers are idemp
    spelling out abbreviations (ML, SWE, PM, SRE, QA, UX/UI). The lane's role noun must follow its own modifier in the job
    title, or be the job title's role noun with no other business function before it ("Product Marketing Manager" is not a
    "Product Manager"). SQL checks only the words; the role-noun check runs together with the exact location check.
-2. Vector rank: cosine similarity between the user's profile embedding and `job_embeddings`, top about 200. The profile
+2. Vector rank: cosine similarity between the user's profile embedding and `job_embeddings`, top about 200 - fused with a
+   BM25 arm over the spec text (a convex combination, dense weight tuned on the labelled calibration set; the dense arm is
+   over-fetched 2x so an exact-skill job whose embedding drifted can come back in). The profile
    embedding is graph's `profileEmbedding` (a weighted mean of the most recent and substantial career points), the same
    vector for the daily rebuild and for new-job matching.
 3. Detailed fit: requirement by requirement against career points (exact skill match, embedding similarity, graph links), weighted by the spec; must-haves cap the score.

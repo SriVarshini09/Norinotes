@@ -13,8 +13,9 @@ export { buildShortlist, byRank, clearRequirementVectorCache, matchNewJobs, open
 export type {
   BuildShortlistOptions, EmbedFn, ExplainOptions, MatchNewJobsOptions, MatchNewJobsResult, MatchOptions, MatchStats, ShortlistCandidate, ShortlistReading, ShortlistRow,
 } from "./shortlist.js";
-export { DEFAULT_MIN_FIT, RESUME_POINT_ID, buildRequirements, coverageOf, qualityOf, relevantYears, scoreFit, scoreRequirement, similarityToRelevance } from "./fit.js";
+export { DEFAULT_MIN_FIT, RESUME_POINT_ID, buildRequirements, coverageOf, qualityOf, relevantYears, requirementWords, scoreFit, scoreRequirement, similarityToRelevance } from "./fit.js";
 export { CALIBRATION, CALIBRATION_GLOBAL, calibrateFit, calibrationPool } from "./calibration.js";
+export { HYBRID_DENSE_ALPHA, HYBRID_OVERSAMPLE, corpus, normaliseScores, queryText, scoreBm25, specDocument } from "./bm25.js";
 export type { FitComponents, FitEvidence, FitMapItem, FitResult, QualityLevel, Requirement, ScoreFitArgs, SpecQuality } from "./fit.js";
 export {
   familyRelation, familyYears, jobLevelBand, levelFromYears, matchTargetOf, recentRoleTitles, seniorityFit, statedYearsMin, titleAlignment, titlePairScore, widenedTooFar,
