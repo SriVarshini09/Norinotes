@@ -74,7 +74,7 @@ describe("signup, session, logout, login", () => {
 describe("email verification and password reset", () => {
   it("verifies the email once with the emailed link", async () => {
     const before = api.mails.length;
-    const { cookie } = await api.signup("verify@example.com");
+    const { cookie } = await api.signup("verify@example.com", undefined, undefined, { verified: false });
     const mail = api.mails.slice(before).find((m) => m.to === "verify@example.com")!;
     expect(mail.text).toContain(`${api.config.webUrl}/verify-email?token=`);
     const token = tokenIn(mail.text);

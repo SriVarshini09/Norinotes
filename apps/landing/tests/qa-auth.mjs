@@ -205,7 +205,9 @@ async function flows(browser) {
     await page.fill("#signup-email", "qa@example.test");
     await page.fill("#signup-password", "test-pass-123");
     await page.click("text=Create account");
-    check(W, "sign-up: success opens onboarding", await landsOn(page, "/onboarding"), page.url());
+    check(W, "sign-up: success asks to check your email", await page.locator("text=Check your email").isVisible({ timeout: 5000 }).catch(() => false), null);
+    await page.click("text=Continue setting up");
+    check(W, "sign-up: then onboarding", await landsOn(page, "/onboarding"), page.url());
     await context.close();
   }
   // Sign-in: wrong password; then where success goes (onboarding, dashboard, a safe ?next=, never an unsafe one).
@@ -464,7 +466,8 @@ async function endToEnd(browser) {
   await page.fill("#signup-email", email);
   await page.fill("#signup-password", "first-pass-123");
   await page.click("text=Create account");
-  check(W, "sign up, then onboarding", await landsOn(page, "/onboarding"), page.url());
+  await page.click("text=Continue setting up");
+  check(W, "sign up, check your email, then onboarding", await landsOn(page, "/onboarding"), page.url());
   await page.evaluate((api) => fetch(`${api}/api/auth/logout`, { method: "POST", credentials: "include" }), API);
   await page.goto(`${BASE}/forgot-password`, { waitUntil: "load" });
   await page.fill("#forgot-email", email);

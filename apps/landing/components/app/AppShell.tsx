@@ -28,21 +28,21 @@ export const usePanel = () => {
   return p;
 };
 
-// Icons are 20 px line drawings on a 20 px grid (the v2 wireframes' rail).
+// Icons are Lucide's (ISC licence) line drawings on its 24 px grid, drawn at 20 px.
 const SECTIONS = [
-  { href: "/overview", label: "Overview", icon: "M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" },
-  { href: "/jobs", label: "Jobs", icon: "M2.5 5.5h15v11h-15zM7 5.5V4a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 13 4v1.5M2.5 10h15" },
-  { href: "/applications", label: "Applications", icon: "M5 2.5h6.5L15 6v11.5H5zM11.5 2.5V6H15M7.5 10h5M7.5 13h5" },
-  { href: "/tracker", label: "Tracker", icon: "M3 17.5h14M4 10h2.4v7H4zM8.8 4.5h2.4V17H8.8zM13.6 12H16v5h-2.4z" },
-  { href: "/inbox", label: "Inbox", icon: "M2.5 4.5h15v11h-15zM3 5.5l7 5.5 7-5.5" },
-  { href: "/nori", label: "Nori", icon: "M8 3l1.4 4.1L13.5 8.5 9.4 9.9 8 14 6.6 9.9 2.5 8.5l4.1-1.4zM15 11.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" },
-  { href: "/graph", label: "Career graph", icon: "M7.2 5a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 0 1 4.4 0zM17.2 7a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 0 1 4.4 0zM10.2 15a2.2 2.2 0 1 1-4.4 0a2.2 2.2 0 0 1 4.4 0zM7 5.6l5.9 1M6 6.8l1.4 6.2M9.9 14l3.7-5.3" },
-  { href: "/settings", label: "Settings", icon: "M12.6 10a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 0 1 5.2 0zM10 1.8l1.3 2.2 2.5-.6.6 2.5 2.3 1.2-1.1 2.3 1.1 2.3-2.3 1.2-.6 2.5-2.5-.6L10 18.2l-1.3-2.2-2.5.6-.6-2.5-2.3-1.2L4.4 10 3.3 7.7l2.3-1.2.6-2.5 2.5.6z" },
+  { href: "/overview", label: "Overview", icon: "M4 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM15 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM15 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM4 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z" },
+  { href: "/jobs", label: "Jobs", icon: "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" },
+  { href: "/applications", label: "Applications", icon: "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2zM14 2v5a1 1 0 0 0 1 1h5M10 9H8M16 13H8M16 17H8" },
+  { href: "/tracker", label: "Tracker", icon: "M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3" },
+  { href: "/inbox", label: "Inbox", icon: "m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" },
+  { href: "/nori", label: "Nori", icon: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4M22 4h-4M2 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z" },
+  { href: "/graph", label: "Career graph", icon: "M15 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM15 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" },
+  { href: "/settings", label: "Settings", icon: "M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z" },
 ] as const;
 /** Phones show four sections as tabs; the rest are under More. */
 const TABS: string[] = ["/overview", "/jobs", "/applications", "/nori"];
 const MORE = SECTIONS.filter((s) => !TABS.includes(s.href));
-const MORE_ICON = "M4.5 10h.01M10 10h.01M15.5 10h.01";
+const MORE_ICON = "M5.4 12h.01M12 12h.01M18.6 12h.01";
 const RAIL_KEY = "norinote-rail";
 
 /** The "needs you" dot on Overview; it has words for screen readers. */
@@ -53,8 +53,8 @@ const NeedsDot = ({ className = "" }: { className?: string }) => (
 );
 
 const Icon = ({ d, dots = false }: { d: string; dots?: boolean }) => (
-  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" className="flex-none">
-    <path d={d} fill="none" stroke="currentColor" strokeWidth={dots ? 3.2 : 1.6} strokeLinecap="round" strokeLinejoin="round" />
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" className="flex-none">
+    <path d={d} fill="none" stroke="currentColor" strokeWidth={dots ? 3.8 : 1.9} strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -257,7 +257,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <PanelContext.Provider value={ctx}>
       <div data-rail={folded ? "icons" : "open"} className={`app-theme min-h-svh bg-bg text-ink tablet:grid tablet:grid-cols-[72px_minmax(0,1fr)] ${folded ? (panel ? "laptop:grid-cols-[72px_minmax(0,1fr)_420px]" : "") : panel ? "laptop:grid-cols-[248px_minmax(0,1fr)_420px]" : "laptop:grid-cols-[248px_minmax(0,1fr)]"}`}>
         {/* Rail (768+): icons only up to 1024 (or folded), then labels, counts, Nori's seat and the account. */}
-        <nav aria-label="Dashboard" className={`sticky top-0 flex h-svh flex-col gap-1.5 border-r-[1.5px] border-line bg-surface-2 px-3 py-5 max-tablet:hidden ${folded ? "" : "laptop:px-4"}`}>
+        <nav aria-label="Dashboard" className={`sticky top-0 z-[30] flex h-svh flex-col gap-1.5 border-r-[1.5px] border-line bg-surface-2 px-3 py-5 max-tablet:hidden ${folded ? "" : "laptop:px-4"}`}>
           <div className={`mb-4 flex items-center justify-between gap-1 ${folded ? "flex-col" : ""}`}>
             <Link href="/overview" className="flex min-h-11 items-center gap-2 px-2 no-underline" aria-label="Norinote, Overview">
               {/* eslint-disable-next-line @next/next/no-img-element -- a 32 px static icon; next/image adds nothing here */}
@@ -313,7 +313,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           {unverified && gate === "in" && (
             <div role="status" className="mx-auto mt-4 flex max-w-[960px] flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-[14px] bg-tint px-4 py-3 text-small text-ink max-tablet:mx-4 tablet:mx-8 laptop:mx-auto laptop:mt-7 laptop:w-[calc(100%-80px)]">
               <span>
-                <b>Confirm your email</b> so employers&rsquo; replies reach you. We sent a link to {me.data?.user.email}.
+                <b>Confirm your email</b> so Nori can send applications. We sent a link to {me.data?.user.email}.
               </span>
               <button
                 type="button"

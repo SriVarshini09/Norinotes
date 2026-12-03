@@ -454,6 +454,7 @@ function CareerGraph({ all, matches, open, lit, pulse, onHover, onOpen, summary 
       .sort((a, b) => a.rank - b.rank)
       .map(({ n }) => ({ id: n.id, text: labelOf(n), x: pos.get(n.id)!.x, y: pos.get(n.id)!.y, r: radius(n), size: kindOf(n) === "skill" ? 11 : 12 })),
     width,
+    nodes.filter((n) => pos.has(n.id)).map((n) => ({ id: n.id, ...pos.get(n.id)!, r: radius(n) })),
   );
 
   const ctl = "grid size-10 place-items-center rounded-[12px] border-[1.5px] border-line bg-surface text-[1.125rem] font-semibold text-ink hover:bg-tint";
