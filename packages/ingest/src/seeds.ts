@@ -7,7 +7,8 @@
  *   licence, which covers the CSVs. Rows are only used as candidates that are verified against the live feed.
  * - `veresk06/open-ats-feed`, `actor/data/companies.json` (verified live boards of Greenhouse, Lever, Ashby, Breezy,
  *   Recruitee, Teamtailor): MIT code, the measurements are public domain.
- * - NOT used: `Riley-Dorrington/job-board-aggregator` (CC BY-NC, non-commercial only).
+ * `Riley-Dorrington/job-board-aggregator` stays out of the seed imports: its slug lists reach `board_candidates`
+ * through the hint sources instead (discovery/hints.ts), where every slug is verified against a live feed first.
  *
  * Every row becomes a `candidate`: nothing is trusted until its first poll validates it.
  */

@@ -177,7 +177,7 @@ describe("parseCareerOpsNdjson", () => {
       },
       env: {},
     });
-    expect(boards.map((b) => b.token)).toEqual([
+    expect((boards as unknown as { token: string }[]).map((b) => b.token)).toEqual([
       "https://careers.acmeo.example", "https://jobs.nordwind.example", "https://careers.borealis.example",
     ]);
     expect(asked.every((u) => u.startsWith("https://raw.githubusercontent.com/career-ops-hq/career-ops/main/employers/boards/"))).toBe(true);

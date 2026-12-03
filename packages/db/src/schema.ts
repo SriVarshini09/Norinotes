@@ -123,6 +123,41 @@ export const boardCandidates = pgTable("board_candidates", {
   index("board_candidates_status_next_idx").on(t.status, t.nextVerifyAt),
 ]);
 
+/**
+ * Company names heard from the hint feeds (public job APIs, a partner's slug list, Workable's customer-wide XML feed)
+ * and not yet resolved to a public board. A hint is only a name: nothing is stored from a hint feed, and the name
+ * nothing more. A feed's company names land here as `pending`; the resolver probes each one against the live public
+ * feeds the discoverCompany path uses (bounded per run), and a hit becomes a `board_candidates` row that standard
+ * verification must answer live before it reaches `companies`. Names that answer to nothing die after a few tries.
+ */
+export const HINT_COMPANY_STATUSES = ["pending", "resolved", "dead"] as const;
+export type HintCompanyStatus = (typeof HINT_COMPANY_STATUSES)[number];
+
+export const hintCompanies = pgTable("hint_companies", {
+  id: id(),
+  name: text("name").notNull(),
+  /** Normalised name (`companyNameKey`): "Acme, Inc." and "ACME" share one row. */
+  nameKey: text("name_key").notNull(),
+  /** Every hint source that has mentioned the name ("hint:remotive", ...), first one first. */
+  sources: textArray("sources").notNull().default(sql`'{}'::text[]`),
+  /** Extra facts the source read from its own feed: `{ system: "workable", shortCode: "F44ED9E40A" }`, else null. */
+  origin: jsonb("origin").$type<Record<string, unknown> | null>(),
+  status: text("status").$type<HintCompanyStatus>().notNull().default("pending"),
+  /** Failed probes in a row. */
+  attempts: integer("attempts").notNull().default(0),
+  /** The last probe's failure, in plain words. Null otherwise. */
+  error: text("error"),
+  /** When to probe next. Null = when there is budget. */
+  nextResolveAt: ts("next_resolve_at"),
+  /** The registry row, once its board has been promoted. */
+  companyId: uuid("company_id").references(() => companies.id, { onDelete: "set null" }),
+  createdAt: createdAt(),
+  lastSeenAt: ts("last_seen_at").notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex("hint_companies_name_key_uq").on(t.nameKey),
+  index("hint_companies_status_next_idx").on(t.status, t.nextResolveAt),
+]);
+
 export const jobs = pgTable("jobs", {
   id: id(),
   companyId: uuid("company_id").notNull().references(() => companies.id, { onDelete: "cascade" }),

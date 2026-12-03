@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { buttonClass } from "@/components/Button";
 import { Field } from "@/components/auth/fields";
-import { api, type Lane, type Profile } from "@/lib/api";
+import { api, type Lane, type Profile, type StepId } from "@/lib/api";
 import { checkEmail, noriReact } from "@/lib/auth-flow";
 import { DONE_PATH, STEPS, draftOf, loadOnboarding, progressIndex, saveStep, setDraft, setNodes, useOnboarding, useStepGuard } from "@/lib/onboarding";
 import { AttestationChoices, ChipsInput, ChoiceGroup, Label, SelectField, StepFooter, StepLoading, StepShell, attestationAnswers, attestationPatch, type AttestationAnswers } from "./controls";
@@ -36,11 +36,11 @@ function useSave() {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<{ text: string } | null>(null);
-  async function save(step: (typeof STEPS)[number]["api"], data: Record<string, unknown>, next: string, after?: () => void) {
+  async function save(step: (typeof STEPS)[number]["api"], data: Record<string, unknown>, next: string, after?: () => void, skip = false) {
     if (busy) return;
     setBusy(true);
     setFailure(null);
-    const r = await saveStep(step, data);
+    const r = await saveStep(step, data, skip);
     setBusy(false);
     if (!r.ok) {
       setFailure({ text: r.error });
@@ -181,7 +181,7 @@ function WorkForm({ profile }: { profile: Profile }) {
   }
 
   return (
-    <StepShell index={2} title="Where can you work?" lead="Applications ask this every time. Answer once and Nori fills it in." failure={failure} footer={<StepFooter back={STEPS[1].path} onContinue={next} busy={busy} />}>
+    <StepShell index={2} title="Where can you work?" lead="Applications ask this every time. Answer once and Nori fills it in." failure={failure} footer={<StepFooter back={STEPS[1].path} onContinue={next} busy={busy} onSkip={() => void save("authorization", {}, STEPS[3].path, undefined, true)} />}>
       <div className="flex flex-col gap-[18px]">
         <ChoiceGroup legend="Are you authorized to work in the US?" name="work-authorized" options={YES_NO} value={v.authorized} onChange={(x) => (update({ authorized: x }), setErrors((e) => ({ ...e, authorized: null })))} error={errors.authorized} />
         <ChoiceGroup legend="Will you need visa sponsorship, now or later?" name="work-sponsorship" options={YES_NO} value={v.sponsorship} onChange={(x) => (update({ sponsorship: x }), setErrors((e) => ({ ...e, sponsorship: null })))} error={errors.sponsorship} />
@@ -285,7 +285,7 @@ function QuestionsForm({ profile }: { profile: Profile }) {
   );
 
   return (
-    <StepShell index={3} title="The usual questions" lead="Reused on every application. Skip what you'd rather answer case by case." failure={failure} footer={<StepFooter back={STEPS[2].path} onContinue={next} busy={busy} />}>
+    <StepShell index={3} title="The usual questions" lead="Reused on every application. Skip what you'd rather answer case by case." failure={failure} footer={<StepFooter back={STEPS[2].path} onContinue={next} busy={busy} onSkip={() => void save("screening", {}, STEPS[4].path, undefined, true)} />}>
       <div className="flex flex-col gap-[18px]">
         <div className="grid grid-cols-2 gap-x-3 gap-y-[18px] tablet:gap-x-4">
           <div className="col-span-2 tablet:col-span-1">
@@ -360,7 +360,7 @@ function AgreementsForm({ profile }: { profile: Profile }) {
       title={AGREE_TITLE}
       lead={AGREE_LEAD}
       failure={failure}
-      footer={<StepFooter back={STEPS[3].path} onContinue={() => void save("attestations", { attestations: attestationPatch(v) }, STEPS[5].path)} busy={busy} />}
+      footer={<StepFooter back={STEPS[3].path} onContinue={() => void save("attestations", { attestations: attestationPatch(v) }, STEPS[5].path)} busy={busy} onSkip={() => void save("attestations", {}, STEPS[5].path, undefined, true)} />}
     >
       <AttestationChoices name="agree" value={v} onChange={(k, x) => update({ [k]: x })} />
     </StepShell>
@@ -413,7 +413,7 @@ function PreferencesForm({ profile }: { profile: Profile }) {
   }
 
   return (
-    <StepShell index={5} title="What are you looking for?" lead="Nori builds your first search from this. You can change it any time." failure={failure} footer={<StepFooter back={STEPS[4].path} onContinue={finish} label="Finish" busy={busy} />}>
+    <StepShell index={5} title="What are you looking for?" lead="Nori builds your first search from this. You can change it any time." failure={failure} footer={<StepFooter back={STEPS[4].path} onContinue={finish} label="Finish" busy={busy} onSkip={() => void save("preferences", {}, DONE_PATH, undefined, true)} />}>
       <div className="flex flex-col gap-[18px]">
         <ChipsInput
           id="prefs-titles"
@@ -505,9 +505,12 @@ function Row({ done, title, children, live = false }: { done: boolean; title: st
 export function DoneStep() {
   const s = useStepGuard(STEPS.length);
   const [lane, setLane] = useState<Lane | null>(null);
+  const [lanesLoaded, setLanesLoaded] = useState(false);
   const [inbox, setInbox] = useState<string | null>(null);
   const [jobs, setJobs] = useState<number | "waiting" | "later">("waiting");
   const ready = s.status === "ready" && s.progress === "done";
+  // The personal-fact steps skipped on the way here, still unanswered, with their steps to fill in when ready.
+  const skippedSteps = STEPS.filter((st) => s.skipped.includes(st.api as StepId));
 
   useEffect(() => {
     if (!ready) return;
@@ -520,7 +523,7 @@ export function DoneStep() {
     void noriReact({ row: "celebrate" }).then(() => {
       if (live) void noriReact({ event: "searching" });
     });
-    void api.lanes().then((r) => live && r.ok && setLane(r.data[0] ?? null));
+    void api.lanes().then((r) => { if (!live) return; setLanesLoaded(true); if (r.ok) setLane(r.data[0] ?? null); });
     void api.inboxAddress().then((r) => live && r.ok && r.data.configured && setInbox(r.data.address));
     if (!s.nodes) void api.graph().then((r) => live && r.ok && setNodes(r.data.nodes));
     // The first shortlist: every 5 s for up to a minute.
@@ -556,7 +559,7 @@ export function DoneStep() {
         <>
           <ul className="flex flex-col gap-3">
             <Row done={!!lane} title="Your first lane">
-              {lane ? `${lane.titles.join(", ")}${lane.locations.length ? ` · ${lane.locations.join(", ")}` : ""}${lane.remote ? " or remote" : ""}` : "Setting it up…"}
+              {lane ? `${lane.titles.join(", ")}${lane.locations.length ? ` · ${lane.locations.join(", ")}` : ""}${lane.remote ? " or remote" : ""}` : lanesLoaded ? "Not set. Nori starts from the roles in your resume." : "Setting it up…"}
             </Row>
             <Row done={!!graph} title="Your career graph">
               {graph ? `${roles} ${roles === 1 ? "role" : "roles"}, ${skills} ${skills === 1 ? "skill" : "skills"}` : "…"}
@@ -570,6 +573,21 @@ export function DoneStep() {
               {jobs === "later" ? "Nori is still looking. They'll be on your dashboard." : "They'll be on your dashboard as soon as they're in."}
             </Row>
           </ul>
+          {skippedSteps.length > 0 && (
+            <div className="rounded-row border-[1.5px] border-line bg-surface px-3.5 py-3">
+              <p className="font-semibold text-ink">Fill in later</p>
+              <ul className="flex flex-col gap-1 pt-1 text-small text-ink-2">
+                {skippedSteps.map((st) => (
+                  <li key={st.api}>
+                    <Link href={st.path} className="font-medium text-ink underline underline-offset-[3px]">
+                      {st.name}
+                    </Link>{" "}
+                    — not answered yet. Nori asks when an application needs it.
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <Link href="/dashboard" className={buttonClass("primary", "min-h-12 self-start max-tablet:w-full")}>
             Open my dashboard
           </Link>

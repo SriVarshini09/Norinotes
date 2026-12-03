@@ -136,7 +136,7 @@ async function existingByName(db: Db, name: string): Promise<DiscoveredCompany |
  * against robots.txt. Null when the board does not exist. `openJobs` is null when the read was cut short after the feed
  * had already answered (a big board).
  */
-async function verifyBoard(c: Candidate, fetchFn: typeof fetch, http: DiscoverOptions["http"]): Promise<{ openJobs: number | null; name: string | null } | null> {
+export async function verifyBoard(c: ProbeCandidate, fetchFn: typeof fetch, http: DiscoverOptions["http"]): Promise<{ openJobs: number | null; name: string | null } | null> {
   let requests = 0;
   let answered = false;
   class ReadEnough extends Error {}
@@ -172,6 +172,62 @@ function guardedFetch(base: typeof fetch, lookup: HostLookup | undefined): typeo
 }
 
 const defaultFetch = guardedFetch((input, init) => fetch(input, init), undefined);
+
+export type ProbeCandidate = { atsType: AtsType; token: string };
+
+/** The board a name resolved to: `found` is a live board, `known` was already in the registry. */
+export type NameProbe =
+  | { kind: "found"; atsType: AtsType; token: string; name: string; openJobs: number | null }
+  | { kind: "known"; atsType: AtsType; token: string; name: string; companyId: string };
+
+export type ProbeNameOptions = DiscoverOptions & {
+  /** The registry, so boards already in it are known before any request. */
+  db?: Db;
+  /** Systems to try before the usual order (a hint that knows which system it is talking about). */
+  preferSystems?: readonly AtsType[];
+};
+
+/**
+ * Follow the same name path `discoverCompany` gives a person's typed name, without writing anything: the tokens the
+ * name is likely to use are tried on each system's public feed in order (`preferSystems` first), a board already in the
+ * registry (`db` given) is `known` without any request, and a token that answers its live feed with open jobs is
+ * `found` with the name the feed itself carries. Blocklisted boards and names are simply not found.
+ */
+export async function probeName(name: string, opts: ProbeNameOptions = {}): Promise<NameProbe | null> {
+  const typedName = name.trim().replace(/\s+/g, " ");
+  if (!typedName || typedName.length > 80 || !/[a-z0-9]/i.test(typedName)) return null;
+  if (isBlockedCompany({ name: typedName })) return null;
+  const tokens = tokensForName(typedName);
+  if (!tokens.length) return null;
+  const prefer = opts.preferSystems?.filter((t) => NAME_SYSTEMS.includes(t)) ?? [];
+  const order = prefer.length ? [...prefer, ...NAME_SYSTEMS.filter((t) => !prefer.includes(t))] : NAME_SYSTEMS;
+  const candidates = order.flatMap((atsType) => tokens.map((token) => ({ atsType, token, fromName: true })));
+  const fetchFn = opts.fetch || opts.lookup ? guardedFetch(opts.fetch ?? fetch, opts.lookup) : defaultFetch;
+
+  if (opts.db) {
+    const named = await existingByName(opts.db, typedName);
+    if (named) return { kind: "known", atsType: named.atsType, token: named.token, name: named.name, companyId: named.id };
+    for (const c of candidates) {
+      const known = await existingBoard(opts.db, c);
+      if (known) return { kind: "known", atsType: known.atsType, token: known.token, name: known.name, companyId: known.id };
+    }
+  }
+
+  for (const c of candidates) {
+    if (isBlockedBoard(c.atsType, c.token)) continue;
+    let verified;
+    try {
+      verified = await verifyBoard(c, fetchFn, opts.http);
+    } catch (err) {
+      if (err instanceof RobotsDisallowedError) continue;
+      continue; // one system failing to answer a guess is not an answer
+    }
+    if (!verified || verified.openJobs === 0) continue;
+    name = verified.name ?? typedName;
+    return { kind: "found", atsType: c.atsType, token: c.token, name, openJobs: verified.openJobs };
+  }
+  return null;
+}
 
 /** Read a company's own careers page (one GET per hop, robots.txt obeyed) and return the boards it links to. */
 async function boardsOnCareersPage(url: URL, fetchFn: typeof fetch, lookup: HostLookup | undefined, http: DiscoverOptions["http"]): Promise<{ atsType: AtsType; token: string }[]> {

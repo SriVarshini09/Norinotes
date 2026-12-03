@@ -1,0 +1,2116 @@
+{
+  "ranAt": "2026-12-03T21:56:07.368Z",
+  "caps": {
+    "verifyLimit": 300,
+    "pollLimit": 40,
+    "gapMs": 300,
+    "hintNameResolve": 20,
+    "workableResolve": "25"
+  },
+  "registry": {
+    "curated": 593,
+    "hintSources": [
+      {
+        "source": "registry",
+        "listed": 593,
+        "added": 593,
+        "alreadyKnown": 0,
+        "skipped": 0,
+        "error": null,
+        "disabled": null
+      },
+      {
+        "source": "seed:open-ats-feed",
+        "listed": 18162,
+        "added": 10776,
+        "alreadyKnown": 532,
+        "skipped": 6854,
+        "error": null,
+        "disabled": null
+      },
+      {
+        "source": "seed:ats-directory",
+        "listed": 1241,
+        "added": 241,
+        "alreadyKnown": 1000,
+        "skipped": 0,
+        "error": null,
+        "disabled": null
+      },
+      {
+        "source": "seed:ats-company-slugs",
+        "listed": 840,
+        "added": 138,
+        "alreadyKnown": 702,
+        "skipped": 0,
+        "error": null,
+        "disabled": null
+      },
+      {
+        "source": "seed:open-jobs",
+        "listed": 17542,
+        "added": 8342,
+        "alreadyKnown": 9198,
+        "skipped": 2,
+        "error": null,
+        "disabled": null
+      },
+      {
+        "source": "seed:ats-scrapers",
+        "listed": 21238,
+        "added": 6267,
+        "alreadyKnown": 14971,
+        "skipped": 0,
+        "error": null,
+        "disabled": null
+      },
+      {
+        "source": "seed:career-ops",
+        "listed": 66,
+        "added": 66,
+        "alreadyKnown": 0,
+        "skipped": 0,
+        "error": null,
+        "disabled": null
+      },
+      {
+        "source": "hint:job-board-aggregator",
+        "listed": 15848,
+        "added": 6043,
+        "alreadyKnown": 9804,
+        "skipped": 1,
+        "error": null,
+        "disabled": null
+      },
+      {
+        "source": "hint:workable-board",
+        "listed": 0,
+        "added": 0,
+        "alreadyKnown": 0,
+        "skipped": 0,
+        "error": "GET https://www.workable.com/boards/workable.xml failed: 429",
+        "disabled": null
+      },
+      {
+        "source": "hint:remotive",
+        "listed": 0,
+        "added": 0,
+        "alreadyKnown": 0,
+        "skipped": 0,
+        "error": null,
+        "disabled": "remotive.com robots.txt disallows /api/* for every agent (checked 2026-12-03)"
+      },
+      {
+        "source": "hint:remoteok",
+        "listed": 1,
+        "added": 0,
+        "alreadyKnown": 1,
+        "skipped": 0,
+        "namesSaved": 70,
+        "error": null,
+        "disabled": null
+      },
+      {
+        "source": "hint:weworkremotely",
+        "listed": 0,
+        "added": 0,
+        "alreadyKnown": 0,
+        "skipped": 0,
+        "namesSaved": 19,
+        "error": null,
+        "disabled": null
+      },
+      {
+        "source": "hint:jobicy",
+        "listed": 0,
+        "added": 0,
+        "alreadyKnown": 0,
+        "skipped": 0,
+        "namesSaved": 48,
+        "error": null,
+        "disabled": null
+      },
+      {
+        "source": "hint:arbeitnow",
+        "listed": 0,
+        "added": 0,
+        "alreadyKnown": 0,
+        "skipped": 0,
+        "namesSaved": 147,
+        "error": null,
+        "disabled": null
+      },
+      {
+        "source": "hint:muse",
+        "listed": 0,
+        "added": 0,
+        "alreadyKnown": 0,
+        "skipped": 0,
+        "error": "GET https://www.themuse.com/api/public/jobs?category=engineering&per_page=100 failed: 403 Forbidden",
+        "disabled": null
+      },
+      {
+        "source": "hint:hn-whoishiring",
+        "listed": 25,
+        "added": 2,
+        "alreadyKnown": 20,
+        "skipped": 3,
+        "namesSaved": 191,
+        "error": null,
+        "disabled": null
+      }
+    ],
+    "namesResolved": {
+      "probed": 20,
+      "found": 0,
+      "known": 4,
+      "failed": 10,
+      "dead": 0,
+      "allResolved": false
+    },
+    "verifiedOutcomes": {
+      "low_value": 265,
+      "dead": 10,
+      "promoted": 21,
+      "empty": 4
+    },
+    "verifiedBoards": [
+      {
+        "atsType": "greenhouse",
+        "token": "powerdigitalmarketing",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "janestreet",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "guidepoint",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "ouihelp",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "advancedtechnologyservices",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "wolt",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "herewithinc",
+        "outcome": "dead",
+        "score": null
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "quintoandar",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "crunchyroll",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "n2alljobs",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "sunnyside",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "ifoodcarreiras",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "edgewoodpartnersinsurancecenter",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "luminaryhospice",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "tcs",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "mcclureoilcorporation",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "medelitellc",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "monks",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "metropolis",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "inhometherapy",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "verve",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "alphasense",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "dialpad",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "bayada",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "atwellgroup",
+        "outcome": "promoted",
+        "score": 7
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "compasspathways",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "fashionnova",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "agoda",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "mrbeastyoutube",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "corcepttherapeutics",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "waldensecurity",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "decimainternational",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "eucalyptus",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "k2spacecorporation",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "bgeinc",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "aksengineeringforestryllc",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "merceradvisors",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "coreone",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "vscfiresecurityinc",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "silverado",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "fictiv",
+        "outcome": "promoted",
+        "score": 2
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "holderconstruction",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "certifiedgroup",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "philzcoffeecareers",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "centriaautism",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "n2publishingglassdoor",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "chainguard",
+        "outcome": "promoted",
+        "score": 3
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "kaizengaming",
+        "outcome": "empty",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "saxbys",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "vaynermedia",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "quince",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "beyondtrust",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "jdsportsfr",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "jdsports",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "jrmconstructionmanagementllc",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "rubyhotels",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "2k",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "powerx",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "monsterenergy",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "lotusworks",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "morganmorganjobsapplynow",
+        "outcome": "promoted",
+        "score": 3
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "inovalon",
+        "outcome": "dead",
+        "score": null
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "nebius",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "jjuk",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "theperiscopegroup",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "doitintl",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "helpinghandsfamily",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "gropyus",
+        "outcome": "dead",
+        "score": null
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "ethoslife",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "intersystems",
+        "outcome": "promoted",
+        "score": 3
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "guidepostmontessori",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "simtrabps",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "viralnation",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "gongio",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "boxinc",
+        "outcome": "promoted",
+        "score": 3
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "onrunning",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "gotion",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "engine",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "helsing",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "wavemm1",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "allybehaviorcenters",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "rockstargames",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "ww",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "accelschools",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "similarweb",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "zetaglobal",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "integrityrehabgroup",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "examplecorpsandbox",
+        "outcome": "empty",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "theoncologyinstitute",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "moneymart",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "addepar1",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "precisionmedicinegroup",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "pearceservices",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "wppmedia",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "carvana",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "pulse",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "fireblocks",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "shieldshealthsolutions",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "launch2",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "hightouch",
+        "outcome": "dead",
+        "score": null
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "baringa",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "vailclinicincdbavailhealthhospital",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "vmlenterprisesolutions",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "nice",
+        "outcome": "promoted",
+        "score": 2
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "proton",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "athomehealth",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "getnet",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "freeformfuturecorp",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "thenewyorktimes",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "apexcompanies",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "ogilvy",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "allcareers",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "jetsonhome",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "gympass",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "blinkhealth",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "diligentcorporation",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "vanleeuwenicecream",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "tulip",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "snapmobileinc",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "sonobello",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "humaninterest",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "bethesdahealthgroup",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "triumvirateenvironmental",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "mullins",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "sohohouseco",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "high-volume",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "c6bank",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "airtrunk",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "wilsonelser",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "diginnother",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "mcadams",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "iconcareers",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "caylent",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "geotab",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "paypay",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "setsales",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "convenientmd",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "tecovas",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "jjsnackfoods",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "cannondesign",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "sharpelectronics",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "quberesearchandtechnologies",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "nationallifeinsurancecompany",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "moniepoint",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "genscript",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "barbaricum",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "acornhealth",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "brighthavencommunities",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "realchemistry",
+        "outcome": "promoted",
+        "score": 2
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "plscareers",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "trace3",
+        "outcome": "promoted",
+        "score": 3
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "speechify",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "aviationinstituteofmaintenance",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "madisonreedcolorbar",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "theoriamedical",
+        "outcome": "dead",
+        "score": null
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "casetify",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "pubmatic",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "missionhealthcare",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "la28careers",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "indeedbtrbt",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "capco",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "lgelectronics",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "freedomcare",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "inter",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "hellofresh",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "greenthumbindustries",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "misfitsmarket",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "alfredbeneschco",
+        "outcome": "promoted",
+        "score": 3
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "motional",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "seisandbox",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "jetbrains",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "terrapowerllc",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "jackmortonworldwide",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "housebuyersofamerica",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "familyofkidz",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "avride",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "ardentmc",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "krafton",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "eliotcommunityhumanservices",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "peregrinetechnologies",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "aegworldwide",
+        "outcome": "promoted",
+        "score": 2
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "onetrust",
+        "outcome": "promoted",
+        "score": 2
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "wilsonelserattorneys",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "optiverus",
+        "outcome": "promoted",
+        "score": 2
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "analyticservicesinc",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "platacard",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "gigaenergy",
+        "outcome": "dead",
+        "score": null
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "veritasvetpartners",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "skildai-careers",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "stackadapt",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "nexhealth",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "cortland",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "compasshealthcenter",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "judihealth",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "berkshiregroupllc",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "appdirect",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "skinclique",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "myriad360",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "worldquant",
+        "outcome": "promoted",
+        "score": 2
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "faradayfuture",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "mergeapiintegrationsandbox",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "veterinaryemergencygroupst",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "icapitalnetwork",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "justmarkets",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "toojaysdeli",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "charliehealth",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "clearwayjobs",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "tegnainc",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "neuraflash",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "otterbein",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "avepoint",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "sumup",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "ensono",
+        "outcome": "promoted",
+        "score": 4
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "smartlyio",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "wrike",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "imafinancialgroup",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "clutch",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "thesciongroupllc",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "charlesriverassociates",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "uberfreight",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "agency",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "charliehealthoutreach",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "appier",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "verramobility",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "appnovation",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "cresta",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "spsnorthamerica",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "isaraerospace",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "thirdbridge",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "spektrum",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "billiontoone",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "takealotcom",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "humanagency",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "via",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "remotecom",
+        "outcome": "empty",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "xebiacee",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "tripledotstudios",
+        "outcome": "promoted",
+        "score": 2
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "springhealth66",
+        "outcome": "dead",
+        "score": null
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "nscaleoperationsukltd",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "cookunity",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "dianahealth94",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "successacademycharterschool",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "pomelocare",
+        "outcome": "dead",
+        "score": null
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "alarmcom",
+        "outcome": "promoted",
+        "score": 2
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "thenuclearcompany",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "joya",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "keepersecurity",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "dexisconsultinggroup",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "oklo",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "inversionspace",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "abclegalservices",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "msautomotive",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "jjus",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "vetevolve",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "betterhelp",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "garnerhealth",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "cloverhealth",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "syskahennessy",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "armada",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "mejuri",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "acommerce",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "blackbirdhealth",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "summittherapeutics",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "welbehealth",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "cloudbedsthirdpartyboard",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "alphafmcroles",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "scopely",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "dental365",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "bloomreach",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "doctolib",
+        "outcome": "dead",
+        "score": null
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "payoneer",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "veterinarypracticepartners",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "fanaticsfbg",
+        "outcome": "promoted",
+        "score": 3
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "yqn",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "jdsportsnl",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "communitymanager",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "pingidentity",
+        "outcome": "promoted",
+        "score": 2
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "super",
+        "outcome": "empty",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "azuritypharmaceuticals",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "pediatricsplus",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "pfm",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "eplusinc",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "figureai",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "toogoodtogo",
+        "outcome": "dead",
+        "score": null
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "kaseya",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "inmobi",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "oosmanagementcorp",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "erc8585757pathlight53t353",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "usenourish",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "hubspotjobs",
+        "outcome": "promoted",
+        "score": 3
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "inizioevoke",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "usconec",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "aspirehealthalliance",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "axiomtalentplatform",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "commvault",
+        "outcome": "low_value",
+        "score": 1
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "brilliantearth",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "thequalitygroupgmbh1",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "bestversionmedia",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "opentable",
+        "outcome": "low_value",
+        "score": 0
+      },
+      {
+        "atsType": "greenhouse",
+        "token": "divergent",
+        "outcome": "promoted",
+        "score": 3
+      }
+    ],
+    "companiesByStatus": [
+      {
+        "status": "active",
+        "via": "registry",
+        "n": 593
+      },
+      {
+        "status": "active",
+        "via": "seed:open-ats-feed",
+        "n": 21
+      }
+    ],
+    "hintNamesBySource": [
+      {
+        "source": "hint:arbeitnow",
+        "status": "pending",
+        "n": 147
+      },
+      {
+        "source": "hint:remoteok",
+        "status": "pending",
+        "n": 60
+      },
+      {
+        "source": "hint:weworkremotely",
+        "status": "pending",
+        "n": 19
+      },
+      {
+        "source": "hint:remoteok",
+        "status": "resolved",
+        "n": 10
+      },
+      {
+        "source": "hint:jobicy",
+        "status": "pending",
+        "n": 48
+      },
+      {
+        "source": "hint:hn-whoishiring",
+        "status": "pending",
+        "n": 191
+      }
+    ]
+  },
+  "polling": {
+    "boards": 21,
+    "listed": 2639,
+    "added": 2639,
+    "updated": 0,
+    "closed": 0,
+    "trimmed": 2425,
+    "notFound": 0,
+    "incomplete": 0,
+    "addedPerMinute": 26390,
+    "postingsNewIn24h": 58
+  },
+  "perPlatform": [
+    {
+      "atsType": "greenhouse",
+      "postings": 2639
+    }
+  ],
+  "freshnessBuckets": [
+    {
+      "bucket": "3-7d",
+      "us": false,
+      "hasText": false,
+      "count": 21
+    },
+    {
+      "bucket": "24-72h",
+      "us": false,
+      "hasText": false,
+      "count": 37
+    },
+    {
+      "bucket": "older",
+      "us": false,
+      "hasText": false,
+      "count": 656
+    },
+    {
+      "bucket": "0-24h",
+      "us": true,
+      "hasText": false,
+      "count": 4
+    },
+    {
+      "bucket": "older",
+      "us": true,
+      "hasText": false,
+      "count": 1703
+    },
+    {
+      "bucket": "0-24h",
+      "us": false,
+      "hasText": false,
+      "count": 4
+    },
+    {
+      "bucket": "3-7d",
+      "us": true,
+      "hasText": true,
+      "count": 41
+    },
+    {
+      "bucket": "0-24h",
+      "us": true,
+      "hasText": true,
+      "count": 50
+    },
+    {
+      "bucket": "24-72h",
+      "us": true,
+      "hasText": true,
+      "count": 123
+    }
+  ],
+  "sweeper": {
+    "jobs": 0,
+    "descriptions": 0,
+    "specs": 0,
+    "embeddings": 0,
+    "batches": 0,
+    "more": false
+  },
+  "storage": {
+    "databaseDirBytes": 92356787,
+    "jobsTableBytes": 4218880,
+    "candidatesTableBytes": 12427264,
+    "jobRows": 2639,
+    "descriptionBytes": 1333068,
+    "bytesPerJobRow": 1599,
+    "projectedPer1MJobs": 1598666161
+  },
+  "wallSeconds": 259
+}

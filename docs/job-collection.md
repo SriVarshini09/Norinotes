@@ -197,8 +197,45 @@ Candidate sources (`CandidateSource` in sources.ts: an id, a licence, `disabledR
 | `seed:career-ops` | `career-ops-hq/career-ops` `employers/boards/<ats>/<initial>.ndjson`, one row per employer: ats, board, careers_url, name, website, countries, source, contribution, added. The source of careers-site candidates: rows whose system we have no live connector for and whose board sits on the employer's own domain (the registrable domain of `careers_url` equals `website`; Phenom, SuccessFactors and PeopleSoft rows carry an `own_domain_mark` for exactly this). Files are downloaded one at a time, per ats folder and board initial. | code MIT, `employers/` data CC BY 4.0 |
 | `aggregator:treg` | Paid aggregator (Treg/MobiusEngine). A stub: off without `TREG_API_KEY`, and not built until Prem decides on paid sources. | paid |
 
-Excluded: `Riley-Dorrington/job-board-aggregator` (CC BY-NC), lists with no licence, Common Crawl (its terms), and
-parked systems.
+Excluded from the candidate sources: lists with no licence, Common Crawl (its terms), and parked systems.
+`Riley-Dorrington/job-board-aggregator` now contributes through the hint set below: bare slug lists, never data.
+A first bounded discovery and polling run's numbers are in `docs/eval/inventory-run1.md`.
+
+## Registry hints (`hint:` sources: partner slug lists and the free public job APIs)
+
+Hints are what a second tier of sources knows about companies; they never carry postings. A hint is filed (in
+`hint_companies`, one row per company name no matter which feed heard it), must resolve to a board on an allowed
+system, and is verified by the same live-read/promotion path as every candidate — so nothing a hint feed says reaches
+the catalog before its employer's own board answers. Attribution stays with every name and every promoted board
+(`hint_companies.sources`, `board_candidates.sources`, `companies.discovered_via`). The sources (`HINT_SOURCES`,
+listed by `discover-boards.mts load --dry-run`; code in `packages/ingest/src/discovery/hints.ts` and
+`workable-board.ts`):
+
+| Source | What | Licence / terms |
+|---|---|---|
+| `hint:job-board-aggregator` | Riley-Dorrington/job-board-aggregator `data/{greenhouse,lever,ashby}_companies.json`: bare board slugs. | MIT (the repository licence). Slugs only; every slug still verifies live. |
+| `hint:workable-board` | Workable's own customer-wide XML feed (`https://www.workable.com/boards/workable.xml`, documented in their help centre as "Utilizing the XML job feed"). The reader streams the ~895 MB feed in bounded memory, keeps one posting's short code per company, and follows a bounded number of short codes per run to the redirect that names the account slug; the other companies are filed by name for the resolver. Postings are never stored from this feed. | Workable's published feed. |
+| `hint:remotive` | Remotive public API. **Off**: their robots.txt disallows `/api/*` for every agent, and robots.txt wins. The parser stays ready for the day it does not. | – |
+| `hint:remoteok` | RemoteOK public API; the company names from its jobs. | Free API; terms ask attribution when posts are shown, and Nori shows none of theirs. |
+| `hint:weworkremotely` | We Work Remotely's public per-category RSS; names from the item titles. | Public RSS; no posts stored. |
+| `hint:jobicy` | Jobicy public API. | Free API, credited. |
+| `hint:arbeitnow` | Arbeitnow free job board API. | Free tier; attribution for display only. |
+| `hint:muse` | The Muse public API. **Off for now**: it answers with a browser challenge (403), and no challenge is ever solved. | Free with attribution. |
+| `hint:hn-whoishiring` | The monthly "Ask HN: Who is hiring?" thread through HN's free Algolia API; the comments' first lines name companies and their board links. news.ycombinator.com itself is never requested. | Thread content is public. |
+
+- The resolver (`resolveHintNames`, bounded by `HINTS_RESOLVE_PER_RUN`): due names are probed one at a time along the
+  same name path a person's typed name takes (`probeName` in discover.ts — token guesses against the ATS public
+  feeds, each read capped like today's single-company path); a Workable name whose origin carries a short code tries
+  that one redirect first, which usually beats a guess. A hit becomes a `board_candidates` row under the hint
+  source's id; a miss waits a day, then a week; five misses mark the name `dead`, so a feed repeating the same name
+  forever cannot keep it alive. Blocklisted reposting names are refused before any request. At most `HINTS_RESOLVE_PER_RUN` names per run and one request at a time keep the tier polite.
+- Every posting in the catalog still comes only from a company's own public board (`pollBoard`), so the identity key
+  (job system + the source's own posting id, `jobs.dedupeKey` for the cross-board reposts), the two-complete-reads
+  closing, the 72 h/7-day freshness rules and the storage sweep all apply unchanged. No state-machine changes.
+- Production: turn on `HINTS_EVERY_MINUTES` on the worker (off by default, like discovery), or load by hand with
+  `npx tsx scripts/discover-boards.mts load --sources hint:job-board-aggregator,hint:workable-board`; and the caps
+  `HINTS_RESOLVE_PER_RUN` (25 names probed per run) and `HINTS_WORKABLE_RESOLVE` (25 short codes followed per run, 0
+  skips the feed). The first run's measured yield is in `docs/eval/inventory-run1.md`.
 
 - `npx tsx scripts/discover-boards.mts load [--dry-run]` lists every enabled source into `board_candidates` (status
   `new`). A board listed by several sources is stored once (case-insensitive) with every source's id; a board already
