@@ -54,6 +54,14 @@ export type WorkerConfig = {
   discoveryEveryMs: number;
   /** Candidates verified per run, one board at a time per feed host. Default 30. */
   discoveryBatch: number;
+  /**
+   * How often the hint feeds are read (the free public job APIs, the aggregator slug lists, Workable's customer-wide
+   * XML feed) and due hint names probed, in ms. 0 = off, the default: the maintainer turns it on (HINTS_EVERY_MINUTES).
+   * Hints only ever add board candidates; setting boards live stays with discovery's verification.
+   */
+  hintsEveryMs: number;
+  /** Hint names probed per run, one at a time. Default 25. */
+  hintsResolvePerRun: number;
   /** How often the AI catch-up runs (see catch-up.ts), in ms. 0 = off. Default 10 minutes. */
   catchUpEveryMs: number;
   /** Where screenshots and resumes go. Unset = the packages' own defaults. */
@@ -101,6 +109,8 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     catchUpEveryMs: int(env.AI_CATCH_UP_EVERY_MINUTES, 10) * 60_000,
     discoveryEveryMs: int(env.DISCOVERY_EVERY_MINUTES, 0) * 60_000,
     discoveryBatch: int(env.DISCOVERY_BATCH, 30, 1),
+    hintsEveryMs: int(env.HINTS_EVERY_MINUTES, 0) * 60_000,
+    hintsResolvePerRun: int(env.HINTS_RESOLVE_PER_RUN, 25, 1),
     artifactsDir: env.ARTIFACTS_DIR?.trim() || undefined,
     renderLoopRounds: int(env.RENDER_LOOP_ROUNDS, 2, 1),
     renderLoopTarget: Math.min(1, Math.max(0, Number(env.RENDER_LOOP_TARGET ?? "") || 0.6)),

@@ -104,7 +104,7 @@ async function loadRobots(origin: string, doFetch: typeof fetch, timeoutMs: numb
  * Read (once per origin and user agent, cached 6 h) and obey robots.txt before a request: a disallowed path throws
  * RobotsDisallowedError, an unreadable robots.txt RobotsUnavailableError, and a Crawl-delay spaces requests to the origin.
  */
-async function obeyRobots(url: string, doFetch: typeof fetch, opts: HttpOptions): Promise<void> {
+export async function obeyRobots(url: string, doFetch: typeof fetch, opts: HttpOptions): Promise<void> {
   const u = new URL(url);
   const clock = opts.now ?? Date.now;
   const ua = opts.userAgent ?? USER_AGENT;

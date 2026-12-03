@@ -9,7 +9,10 @@
  * - seed:ats-directory: moonie0201/ats-directory, CC0 1.0. Rows a live probe confirmed (`status: ok`).
  * - seed:ats-company-slugs: datakit457/ats-company-slugs, CC0 (stated in its README). Rows with `board_ok`.
  * - seed:open-jobs: elliottdehn/open-jobs `slugs.json`, CC0 1.0. Boards its crawler runs (not the ones it marks gone).
- * NOT used: Riley-Dorrington/job-board-aggregator (CC BY-NC), lists with no licence, and Common Crawl (its terms).
+ * The hint set (hints.ts, workable-board.ts) sits below these: free public job APIs and partner slug lists whose every
+ * row is hearsay that a live verification must confirm; Riley-Dorrington/job-board-aggregator contributes bare slug
+ * lists as hints only (its main repository is MIT licensed), never data. Not used: lists with no licence, and Common
+ * Crawl (its terms).
  *
  * Other sources:
  * - registry: the curated registry, scored like everything else (the "before" numbers of a discovery run).
@@ -32,6 +35,9 @@ import { USER_AGENT } from "../http.js";
 import { registrableDomain } from "../logo-domain.js";
 import { parseCsv, parseOpenAtsFeed, parseSeedCsv, SEED_CSV_SYSTEMS } from "../seeds.js";
 import { prettifyToken, safeUrl } from "../util.js";
+import { REVERIFY_MS } from "./verify.js";
+import { JOBBOARD_AGGREGATOR_SOURCE, HINT_FEED_SOURCES } from "./hints.js";
+import { workableBoardFeedSource } from "./workable-board.js";
 
 /** A board a source knows about, in our token format. `name` is null when the source does not say it. */
 export type CandidateBoard = { atsType: AtsType; token: string; name: string | null };
@@ -39,7 +45,10 @@ export type CandidateBoard = { atsType: AtsType; token: string; name: string | n
 /** Downloads one file: its text, or null when it is not there (404). */
 export type Download = (url: string) => Promise<string | null>;
 
-export type SourceContext = { db: Db; download: Download; env: Record<string, string | undefined> };
+export type SourceContext = { db: Db; download: Download; env: Record<string, string | undefined>; fetch?: typeof fetch };
+
+/** What a source listed: plain boards, or boards plus hint-feed bookkeeping (names filed under the source id). */
+export type SourceList = { boards: CandidateBoard[]; namesSaved?: number };
 
 export interface CandidateSource {
   /** Stored in `board_candidates.sources` and, once promoted, in `companies.discovered_via`. */
@@ -47,7 +56,7 @@ export interface CandidateSource {
   licence: string;
   /** Null when the source can run; otherwise why it is off, in plain words. */
   disabledReason(env: Record<string, string | undefined>): string | null;
-  list(ctx: SourceContext): Promise<CandidateBoard[]>;
+  list(ctx: SourceContext): Promise<CandidateBoard[] | SourceList>;
 }
 
 /** Job systems discovery reads: the live ones whose board token is a plain slug, plus careers-site (own careers pages). */
@@ -249,9 +258,20 @@ export const tregSource: CandidateSource = {
   },
 };
 
-/** Every source, best first: when two list the same board, the first one is recorded first. */
+/**
+ * Every source, best first: when two list the same board, the first one is recorded first. The hint set sits last:
+ * hints are the feed's own hearsay about companies, and every board they name still has to verify against its live
+ * feed before it enters the registry (`hint:` ids with the detail in docs/job-collection.md). Riley-Dorrington/
+ * job-board-aggregator used to be refused outright; it now contributes bare slug lists as hints (its main repository
+ * is MIT licensed) the same way, never data.
+ */
+export const HINT_SOURCES: readonly CandidateSource[] = [
+  JOBBOARD_AGGREGATOR_SOURCE, workableBoardFeedSource, ...HINT_FEED_SOURCES,
+];
+
 export const CANDIDATE_SOURCES: readonly CandidateSource[] = [
-  registrySource, userSource, openAtsFeedSource, atsDirectorySource, atsCompanySlugsSource, openJobsSource, atsScrapersSource, careerOpsSource, tregSource,
+  registrySource, userSource, openAtsFeedSource, atsDirectorySource, atsCompanySlugsSource, openJobsSource, atsScrapersSource, careerOpsSource,
+  ...HINT_SOURCES, tregSource,
 ];
 
 /** A download that sends our User-Agent, waits `gapMs` after each file, and treats 404 as absent. */
@@ -268,7 +288,7 @@ export function politeDownload(opts: { fetch?: typeof fetch; gapMs?: number; sle
   };
 }
 
-export type SourceLoad = { source: string; listed: number; added: number; alreadyKnown: number; skipped: number; disabled: string | null; error: string | null };
+export type SourceLoad = { source: string; listed: number; added: number; alreadyKnown: number; skipped: number; disabled: string | null; error: string | null; namesSaved?: number };
 
 const key = (atsType: string, token: string) => `${atsType}|${token.toLowerCase()}`;
 
@@ -293,13 +313,15 @@ export async function loadCandidates(db: Db, sources: readonly CandidateSource[]
     const load: SourceLoad = { source: source.id, listed: 0, added: 0, alreadyKnown: 0, skipped: 0, disabled: source.disabledReason(ctx.env), error: null };
     report.push(load);
     if (load.disabled) continue;
-    let boards: CandidateBoard[];
+    let listed: CandidateBoard[] | SourceList;
     try {
-      boards = await source.list({ ...ctx, db });
+      listed = await source.list({ ...ctx, db });
     } catch (err) {
       load.error = err instanceof Error ? err.message : String(err);
       continue;
     }
+    const boards = Array.isArray(listed) ? listed : listed.boards;
+    if (!Array.isArray(listed)) load.namesSaved = listed.namesSaved;
     load.listed = boards.length;
     const fresh = new Map<string, CandidateBoard>();
     const gained: string[] = [];
@@ -328,7 +350,13 @@ export async function loadCandidates(db: Db, sources: readonly CandidateSource[]
     for (let i = 0; i < rows.length; i += 500) {
       const written = await db.insert(boardCandidates).values(rows.slice(i, i + 500).map(([k, b]) => {
         const companyId = liveIds.get(k) ?? null;
-        return { atsType: b.atsType, atsToken: b.token, name: b.name!, sources: [source.id], status: companyId ? "promoted" as const : "new" as const, companyId };
+        // A board already live is stored promoted, verified for now and looked at again on the promoted board's own
+        // re-verification clock — otherwise every load queues the whole live registry at the head of every verify run.
+        return {
+          atsType: b.atsType, atsToken: b.token, name: b.name!, sources: [source.id],
+          status: companyId ? ("promoted" as const) : ("new" as const), companyId,
+          ...(companyId ? { verifiedAt: new Date(), nextVerifyAt: new Date(Date.now() + REVERIFY_MS.promoted) } : {}),
+      };
       })).onConflictDoNothing().returning({ id: boardCandidates.id, atsType: boardCandidates.atsType, token: boardCandidates.atsToken, sources: boardCandidates.sources });
       for (const w of written) known.set(key(w.atsType, w.token), w);
       load.added += written.length;

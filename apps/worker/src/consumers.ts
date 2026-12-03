@@ -10,7 +10,8 @@ import {
 import { AiUnavailableError } from "@norinote/ai";
 import { embedCareerPoints, profileEmbedding } from "@norinote/graph";
 import {
-  feedHost, fillJobDescription, HostBackedOffError, verifyCandidates, HostBackoff, maxPollsPerHost, nextBoards, pollBoard, resolveLogoDomains, sweepStaleJobs, type DueBoard,
+  feedHost, fillJobDescription, HINT_SOURCES, HostBackedOffError, loadCandidates, politeDownload, resolveHintNames,
+  verifyCandidates, HostBackoff, maxPollsPerHost, nextBoards, pollBoard, resolveLogoDomains, sweepStaleJobs, type DueBoard,
 } from "@norinote/ingest";
 import { createResendForwarder, createStubForwarder, handleInboxReceive, smallModel } from "@norinote/inbox";
 import { buildShortlist, jobsFittingLanes, loadCurrentSpec, matchNewJobs, targetFamilyOf, understandJob, unspeccedJobsForBoard, unspeccedJobsForUser } from "@norinote/match";
@@ -55,6 +56,8 @@ export type Consumers = {
   findLogoDomains(): Promise<number>;
   /** One run of board discovery's verification (see `verifyCandidates`); logs and returns how many boards it promoted. A run already going is not doubled. */
   verifyDiscoveredBoards(): Promise<number>;
+  /** One run of the hint feeds (see `HINT_SOURCES` and `resolveHintNames`); logs and returns what it filed and resolved. */
+  loadHintFeeds(): Promise<{ sources: number; listed: number; added: number; namesSaved: number; resolved: number; failed: number; dead: number }>;
   /** Queues again the applications a lost run left in preparing, applying or awaiting_code (see `staleRuns`). Returns how many. */
   recoverStaleRuns(): Promise<number>;
 };
@@ -276,6 +279,34 @@ export async function registerConsumers(deps: ConsumerDeps): Promise<Consumers> 
     })());
   }
 
+  let loadingHints: Promise<{ sources: number; listed: number; added: number; namesSaved: number; resolved: number; failed: number; dead: number }> | null = null;
+  function loadHintFeeds(): Promise<{ sources: number; listed: number; added: number; namesSaved: number; resolved: number; failed: number; dead: number }> {
+    return (loadingHints ??= (async () => {
+      const started = Date.now();
+      const empty = { sources: 0, listed: 0, added: 0, namesSaved: 0, resolved: 0, failed: 0, dead: 0 };
+      try {
+        const report = await loadCandidates(db, HINT_SOURCES, { download: politeDownload({ fetch: deps.fetch }), env: process.env, fetch: deps.fetch });
+        const resolve = await resolveHintNames(db, { limit: config.hintsResolvePerRun, fetch: deps.fetch, now });
+        const out = {
+          sources: report.length,
+          listed: report.reduce((n, r) => n + r.listed, 0),
+          added: report.reduce((n, r) => n + r.added, 0),
+          namesSaved: report.reduce((n, r) => n + (r.namesSaved ?? 0), 0),
+          resolved: resolve.found + resolve.known,
+          failed: resolve.failed,
+          dead: resolve.dead,
+        };
+        log.info("inventory.hints", { ok: true, ms: Date.now() - started, ...out });
+        return out;
+      } catch (err) {
+        log.error("inventory.hints", { ok: false, ms: Date.now() - started, error: err instanceof Error ? err.message : String(err) });
+        return empty;
+      } finally {
+        loadingHints = null;
+      }
+    })());
+  }
+
   let findingLogos: Promise<number> | null = null;
   function findLogoDomains(): Promise<number> {
     return (findingLogos ??= (async () => {
@@ -490,7 +521,7 @@ export async function registerConsumers(deps: ConsumerDeps): Promise<Consumers> 
     })());
   }
 
-  return { enqueueDueBoards, enqueueValidations, flushMatchBatch: () => batcher.flush(), sweepJobs, findLogoDomains, verifyDiscoveredBoards, recoverStaleRuns, catchUp: runCatchUp,
+  return { enqueueDueBoards, enqueueValidations, flushMatchBatch: () => batcher.flush(), sweepJobs, findLogoDomains, verifyDiscoveredBoards, loadHintFeeds, recoverStaleRuns, catchUp: runCatchUp,
     stopSweep: async () => { sweepAbort.abort(); await sweeping; },
   };
 }

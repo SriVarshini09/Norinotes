@@ -80,12 +80,23 @@ export {
   atsCompanySlugsSource, atsDirectorySource, atsScrapersSource, CANDIDATE_SOURCES, DISCOVERY_ATS, loadCandidates, openAtsFeedSource,
   openJobsSource, parseAtsCompanySlugs, parseAtsDirectory, parseOpenJobsSlugs, politeDownload, registrySource, tregSource, userSource,
 } from "./discovery/sources.js";
+export { HINT_SOURCES, type SourceList } from "./discovery/sources.js";
+export {
+  AGGREGATOR_JSON_URLS, ARBEITNOW_URL, boardsFromText, HINT_ATTEMPTS_TO_DEAD, HINT_FEED_SOURCES, HINT_NAME_FEEDS, hintRetryMs,
+  JOBBOARD_AGGREGATOR_SOURCE, JOBICY_URL, MUSE_URL, parseAggregatorSlugs, parseArbeitnow, parseHnWhoishiring, parseJobicy,
+  parseMuse, parseRemoteOk, parseRemotive, parseWwrRss, REMOTEOK_URL, REMOTIVE_URL, resolveHintNames, saveHintNames, WWR_URL,
+} from "./discovery/hints.js";
+export {
+  resolveWorkableSlug, scanWorkableFeed, WORKABLE_FEED_MAX_BYTES, workableBoardFeedSource, WORKABLE_FEED_URL,
+} from "./discovery/workable-board.js";
+export type { HintFeed, HintResolveOptions, HintResolveResult, ParsedHintFeed, SaveHintNamesResult } from "./discovery/hints.js";
+export type { WorkableFeedEntry } from "./discovery/workable-board.js";
 export {
   BOARD_TIMEOUT_MS, BoardTimeoutError, FAILS_TO_PARK, PROMOTE_BAR, REVERIFY_MS, scoreJobs, verifyCandidates,
 } from "./discovery/verify.js";
 export type { BoardScore, TargetClassifier, VerifiedBoard, VerifyOptions, VerifyOutcome } from "./discovery/verify.js";
 export type { CandidateBoard, CandidateSource, Download, SourceContext, SourceLoad } from "./discovery/sources.js";
 
-export { CompanyInputError, DISCOVERY_SYSTEMS, MAX_VERIFY_REQUESTS, boardsInPage, companyNameKey, discoverCompany, systemName, tokensForName } from "./discover.js";
-export type { DiscoverOptions, DiscoverResult, DiscoveredCompany } from "./discover.js";
+export { CompanyInputError, DISCOVERY_SYSTEMS, MAX_VERIFY_REQUESTS, boardsInPage, companyNameKey, discoverCompany, probeName, systemName, tokensForName, verifyBoard } from "./discover.js";
+export type { DiscoverOptions, DiscoverResult, DiscoveredCompany, NameProbe, ProbeNameOptions, ProbeCandidate } from "./discover.js";
 export type { HostLookup } from "./ssrf.js";
