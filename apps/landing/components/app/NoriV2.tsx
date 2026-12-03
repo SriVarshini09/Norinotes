@@ -1105,7 +1105,7 @@ export function NoriV2() {
           </h2>
           <div
             ref={logRef}
-            className="flex max-h-[62dvh] min-h-[280px] flex-col overflow-y-auto p-4 tablet:p-5 laptop:h-[calc(100dvh-330px)] laptop:max-h-none laptop:min-h-[380px]"
+            className="flex max-h-[62dvh] min-h-[280px] flex-col overflow-y-auto p-4 tablet:p-5 laptop:h-[calc(100dvh-420px)] laptop:max-h-none laptop:min-h-[320px]"
           >
             {more && (
               <button
@@ -1217,7 +1217,7 @@ export function NoriV2() {
                 aria-disabled={!draft.trim() || !!pending || undefined}
                 className={buttonClass(
                   "primary",
-                  "min-h-12 aria-disabled:opacity-60",
+                  "min-h-12 aria-disabled:bg-accent-tint aria-disabled:text-accent aria-disabled:hover:bg-accent-tint",
                 )}
               >
                 Send
