@@ -50,6 +50,8 @@ export type Profile = {
   /** The person's answer per kind of form attestation; null is not answered (Nori asks). */
   attestations: Record<Attestation, boolean | null>;
   preferences: { titles?: string[]; locations?: string[]; remote?: "only" | "ok" | "no"; salaryMin?: number; excludeCompanies?: string[] };
+  /** The personal-fact steps skipped in onboarding, still unanswered (empty once answered). */
+  onboarding?: { step: Progress; completedAt: string | null; skipped: StepId[] };
   rawResumeText: string | null;
   location: string | null;
   /** The daily limit in force today: the person's own, or the default 20 when they set none (Never 0). */
@@ -338,8 +340,8 @@ export const api = {
     const r = await call<{ step: Progress }>("/onboarding");
     return r.ok ? r.data.step : null;
   },
-  onboarding: () => call<{ step: Progress; profile: Profile }>("/onboarding"),
-  saveStep: (step: StepId, data: Record<string, unknown>) => call<{ step: Progress; profile: Profile }>("/onboarding", { method: "PUT", json: { step, data } }),
+  onboarding: () => call<{ step: Progress; profile: Profile; skipped: StepId[] }>("/onboarding"),
+  saveStep: (step: StepId, data: Record<string, unknown>, skip = false) => call<{ step: Progress; profile: Profile; skipped: StepId[] }>("/onboarding", { method: "PUT", json: { step, data, skip } }),
   resumeFile: (file: File) => {
     const form = new FormData();
     form.append("file", file);

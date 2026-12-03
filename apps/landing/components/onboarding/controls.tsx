@@ -68,7 +68,7 @@ export function StepShell({
 }
 
 /** Back and Continue. Below 768 px they're a bar fixed to the bottom of the screen. */
-export function StepFooter({ back, onContinue, label = "Continue", busy = false, extra }: { back?: string; onContinue: () => void; label?: string; busy?: boolean; extra?: ReactNode }) {
+export function StepFooter({ back, onContinue, label = "Continue", busy = false, extra, onSkip }: { back?: string; onContinue: () => void; label?: string; busy?: boolean; extra?: ReactNode; onSkip?: () => void }) {
   return (
     <div
       data-step-footer
@@ -81,8 +81,13 @@ export function StepFooter({ back, onContinue, label = "Continue", busy = false,
       ) : (
         <span className="max-tablet:hidden" />
       )}
-      <div className="flex items-center gap-4 max-tablet:flex-[2]">
+      <div className="flex items-center gap-2.5 max-tablet:flex-[2]">
         {extra}
+        {onSkip && (
+          <button type="button" onClick={onSkip} aria-disabled={busy || undefined} className={buttonClass("outline", "min-h-12 max-tablet:max-w-[45%] max-tablet:flex-1")}>
+            Fill in later
+          </button>
+        )}
         <button type="button" onClick={onContinue} aria-disabled={busy || undefined} className={buttonClass("primary", `min-h-12 max-tablet:w-full ${busy ? "opacity-80" : ""}`)}>
           {busy ? "Saving…" : label}
         </button>
