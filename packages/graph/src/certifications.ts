@@ -64,7 +64,7 @@ const gcpVariant = (m: string): Variant | null => {
   if (!role) return null;
   const proper = GCP_ROLES.split("|").find((r) => r.toLowerCase() === role.toLowerCase()) ?? role;
   const level = proper === "Digital Leader" ? "" : /associate/i.test(m) || (proper === "Cloud Engineer" && !/professional/i.test(m)) ? "Associate " : "Professional ";
-  const title = `Google Cloud ${level}${proper}`;
+  const title = (/certified/i.test(m) ? "Google Cloud Certified " : "Google Cloud ") + level + proper;
   return { id: `GCP|${level}${proper}`, title, skills: [title, "Google Cloud"] };
 };
 
@@ -329,7 +329,7 @@ type Allow = { weak: boolean; role: boolean; credOnly: boolean };
 const SECTION_ALLOW: Allow = { weak: true, role: true, credOnly: false };
 const PLAIN_ALLOW: Allow = { weak: false, role: false, credOnly: false };
 const LICENCE_WORD = /licen[sc]|licensure|NCLEX|board\s+of\s+nursing|credential/i;
-const CERT_WORD = /certif|credential|accredit|\bexam\b/i;
+export const CERT_WORD = /certif|credential|accredit|\bexam\b/i;
 /** A header line that is a name followed by credentials: "Tasha Williams, BSN, RN". */
 const CRED_LINE = /^[^,|@\d]{2,40}(?:,\s*[A-Za-z.]{2,8}){1,4}\s*$/;
 
@@ -421,14 +421,33 @@ function splitSemicolons(s: string): string[] {
   return parts.map((p) => p.trim()).filter(Boolean);
 }
 
-/** The issuer an entry states: a known issuer, else a plain name in a "Credential | Issuer | date" segment. */
+const squashFor = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
+/** True when the issuer is part of the credential's own name ("Google Cloud" inside "Google Cloud Certified …"), not separately named. */
+function overlapsAnchor(issuer: string, anchor: string): boolean {
+  const i = squashFor(issuer), a = squashFor(anchor);
+  return a.includes(i) || i.includes(a);
+}
+
+/** The issuer an entry states: a known issuer (not part of the credential's own name), a plain name in a "Credential | Issuer | date" segment, or a comma segment before a date ("H2S/Well Control certification, IADC, 2015"). An issuer sits after the credential, never before it. */
 function orgOf(entry: string, anchor: string): string | null {
-  const known = issuersIn(entry);
+  const known = issuersIn(entry).filter((k) => !overlapsAnchor(k, anchor));
   if (known.length) return known[0]!;
+  const anchorAt = anchor ? entry.indexOf(anchor) : -1;
   const parts = entry.split(/\s+[|–—-]\s+|\s*\|\s*|\s·\s/).map((p) => stripEdges(clean(p))).filter(Boolean);
-  if (parts.length < 2) return null;
-  for (const part of parts) {
-    if (part.includes(anchor) || anchor.includes(part)) continue;
+  const commaParts = parts.length < 2 ? entry.split(/,\s*/).map((p) => stripEdges(clean(p))).filter(Boolean) : [];
+  let at = 0;
+  for (const part of [...parts, ...commaParts]) {
+    let pos = entry.indexOf(part, at);
+    if (pos < 0) pos = entry.indexOf(part);
+    if (pos >= 0) at = pos + part.length;
+    if (part === anchor || anchor.startsWith(part)) continue;
+    if (anchorAt >= 0 && pos >= 0 && pos + part.length <= anchorAt) continue; // before the credential: the name, not the issuer
+    if (parts.length > 2 && part.includes(anchor)) continue;
+    if (commaParts.includes(part)) {
+      // "Epic, BLS, ACLS, Pyxis" has no issuer; an issuer in a comma list is followed by a date.
+      const after = pos >= 0 ? entry.slice(pos + part.length) : "";
+      if (!/\d{4}|expir|issued/i.test(after)) continue;
+    }
     if (!/^[A-Z][A-Za-z&.'’ ,-]{2,60}$/.test(part) || part.split(" ").length > 6 || NOT_ISSUER.test(part)) continue;
     if (STATE_RE.test(part) && part.split(" ").length <= 2) continue;
     if (findHits(part, SECTION_ALLOW).length) continue;
@@ -532,7 +551,7 @@ function sectionEntries(lines: string[]): Found[] {
   return found;
 }
 
-/** Lines outside a licences section: only named credentials, and only explicit "issued" and "expires" dates. */
+/** Lines outside a licences section: named credentials, plus any entry on a line that speaks of a licence or certification (an unknown certificate is kept as written). */
 function elsewhere(lines: string[], head: boolean): Found[] {
   const found: Found[] = [];
   let seen = 0;
@@ -543,8 +562,21 @@ function elsewhere(lines: string[], head: boolean): Found[] {
     // Semicolons separate entries ("CFA Program: Level I passed 2023; Level II candidate 2026"); the line decides what is allowed.
     const body = clean(line.replace(BULLET, ""));
     const allow = allowFor(body, isHead);
+    // A line about a licence or certification treats its dates as issue/expiry dates, like a licences section does,
+    // and each sentence of it is its own entry ("H2S/Well Control certification, IADC, 2015. OSHA 30, 2016.").
     for (const entry of splitSemicolons(body)) {
-      for (const h of findHits(entry, allow)) addFound(found, pointFrom(h, entry, line, false));
+      // "Title | Employer | Jun 2020 - Feb 2022" is a role header, not a credential, however licence-like its wording.
+      if (DATE_RANGE.test(entry) && /\s*\|\s*/.test(entry)) continue;
+      const certish = LICENCE_WORD.test(entry) || CERT_WORD.test(entry);
+      for (const stmt of certish ? entry.split(/(?<=\.)\s+(?=[A-Z0-9])/) : [entry]) {
+        const hits = findHits(stmt, allow);
+        if (hits.length) {
+          for (const h of hits) addFound(found, pointFrom(h, stmt, line, certish));
+        } else if (stmt.length <= 140 && (LICENCE_WORD.test(stmt) || CERT_WORD.test(stmt))) {
+          const u = unknownPoint(stmt, line);
+          if (u) addFound(found, u);
+        }
+      }
     }
   }
   return found;

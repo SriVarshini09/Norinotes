@@ -279,6 +279,11 @@ function layoutPage(items: Item[], pageWidth: number): string {
   const center = (minX + maxX) / 2;
   const full = (l: Line) => {
     if (l.items.some((i) => i.x < g - 1 && i.x + i.w > g + 1)) return true;
+    // A wide gap exactly at the gutter is two columns sharing a row, however centred the row looks.
+    for (let k = 1; k < l.items.length; k++) {
+      const a = l.items[k - 1]!, b = l.items[k]!;
+      if (a.x + a.w <= g + 1 && b.x >= g - 1 && b.x - (a.x + a.w) > Math.max(8, Math.min(a.h, b.h) * 2.5)) return false;
+    }
     const offEdges = Math.abs(l.x - minX) > 4 && Math.abs(l.x - gutter.rightEdge) > 4;
     return offEdges && Math.abs((l.x + right(l)) / 2 - center) < 12;
   };

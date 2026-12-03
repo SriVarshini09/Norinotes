@@ -15,7 +15,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { costMicros, complete } from "@norinote/ai";
-import { ResumeGraphSchema, draftsFromModel, parseContact, RESUME_SYSTEM } from "@norinote/graph";
+import { ResumeGraphSchema, draftsFromModel, heuristicPoints, parseContact, RESUME_SYSTEM } from "@norinote/graph";
 import {
   aggregate, aggregateByTag, allFixtureIds, extractFixture, HEURISTIC_PARSER, loadFixture, score,
   type FixtureScore, type ParseOutput,
@@ -39,6 +39,8 @@ type Usage = { prompt: number; completion: number; costMicros: number };
 async function runParser(name: string, ids: string[]): Promise<{ records: RunRecord[]; usage: Usage }> {
   const records: RunRecord[] = [];
   const usage: Usage = { prompt: 0, completion: 0, costMicros: 0 };
+  // External extraction baselines use the same deterministic structuring, so the comparison isolates the extraction layer.
+  const externalText = await externalExtract(name);
   for (const id of ids) {
     const { gt, file } = loadFixture(id);
     const extracted = await extractFixture(file);
@@ -64,12 +66,84 @@ async function runParser(name: string, ids: string[]): Promise<{ records: RunRec
       out = HEURISTIC_PARSER.run(file, extracted);
     } else if (name === "model") {
       out = { points: [], contact: null, error: extracted.error };
+    } else if (externalText) {
+      let text: string | null;
+      try {
+        text = await externalText(file, extracted);
+      } catch (e) {
+        text = null;
+        console.error(`${name}: ${id}: ${e instanceof Error ? e.message : String(e)}`);
+      }
+      out = text === null
+        ? { points: [], contact: null, error: `${name} could not read this fixture` }
+        : text.trim().length < 20 && gt.format !== "pdf"
+          ? { points: [], contact: null, error: `${name} produced no text` }
+          : { points: heuristicPoints(text), contact: parseContact(text) };
     } else {
       throw new Error(`unknown parser ${name}`);
     }
     records.push({ id, error: out.error, score: score(out, gt) });
   }
   return { records, usage };
+}
+
+/**
+ * External extraction baselines (licence checked by hand: pdf-parse Apache-2.0, docling MIT). Both feed their text into
+ * the same deterministic structuring, so only the extraction layer differs. Neither is a repo dependency: the runner
+ * loads them if installed, and says so when they are not.
+ */
+type ExternalExtract = (file: { name: string; mime: string; bytes: Uint8Array }, extracted: { text: string }) => Promise<string | null>;
+
+async function externalExtract(name: string): Promise<ExternalExtract | null> {
+  if (name === "pdf-parse") {
+    const { PDFParse } = await import("pdf-parse");
+    return async (file, extracted) => {
+      if (file.mime !== "application/pdf") return extracted.text; // txt/md pass through; docx unsupported
+      const dir = await import("node:os");
+      const fs = await import("node:fs");
+      const tmp = `${dir.tmpdir()}/bench-${Math.random().toString(36).slice(2)}.pdf`;
+      fs.writeFileSync(tmp, file.bytes);
+      try {
+        const parser = new PDFParse({ url: tmp });
+        const res = await parser.getText();
+        return res.text ?? "";
+      } finally {
+        fs.rmSync(tmp, { force: true });
+      }
+    };
+  }
+  if (name === "docling") {
+    const { execFile } = await import("node:child_process");
+    // The CLI may be on PATH or reached through uvx (an ephemeral install, no repo dependency).
+    const probe = await new Promise<string | null>((resolve) => {
+      execFile("docling", ["--version"], { timeout: 60_000 }, (err) => resolve(err ? "uvx" : "direct"));
+    });
+    if (!probe) throw new Error("docling not installed (MIT, runs via `uvx --from docling docling …`)");
+    const argv = probe === "uvx" ? ["uvx", "--from", "docling", "docling", "convert"] : ["docling", "convert"];
+    const run = (args: string[]) => new Promise<string>((resolve, reject) => {
+      execFile(argv[0]!, [...argv.slice(1), ...args], { timeout: 180_000, maxBuffer: 32 * 1024 * 1024 }, (err, stdout, stderr) => {
+        if (err) reject(new Error(String(stderr || err).slice(0, 400)));
+        else resolve(stdout);
+      });
+    });
+    return async (file, extracted) => {
+      if (file.mime !== "application/pdf") return extracted.text;
+      const dir = await import("node:os");
+      const fs = await import("node:fs");
+      const tmp = `${dir.tmpdir()}/bench-${Math.random().toString(36).slice(2)}`;
+      fs.mkdirSync(tmp, { recursive: true });
+      try {
+        const src = `${tmp}/resume.pdf`;
+        fs.writeFileSync(src, file.bytes);
+        await run([src, "--to", "text", "--output", tmp]);
+        const out = fs.readdirSync(tmp).find((f) => f.startsWith("resume.") && f.endsWith(".txt"));
+        return out ? fs.readFileSync(`${tmp}/${out}`, "utf8") : "";
+      } finally {
+        fs.rmSync(tmp, { recursive: true, force: true });
+      }
+    };
+  }
+  return null;
 }
 
 // ---- report ----------------------------------------------------------------------------------------------------------

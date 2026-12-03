@@ -252,6 +252,11 @@ const LAYOUT_TABLE_DOCX = [
 
 export type GeneratedFixture = { id: string; name: string; mime: string; bytes: Uint8Array };
 
+/** A one-page PDF of positioned text items, for layout tests. */
+export function makePositionedPdf(items: Item[]): Uint8Array {
+  return makePdfPages([items]);
+}
+
 export const GENERATED_FIXTURES: GeneratedFixture[] = [
   { id: "23-twocolumn", name: "23-twocolumn.pdf", mime: "application/pdf", bytes: makePdfPages([TWOCOLUMN]) },
   { id: "24-headers-footers", name: "24-headers-footers.pdf", mime: "application/pdf", bytes: makePdfPages([HEADERS_FOOTERS_P1, HEADERS_FOOTERS_P2]) },

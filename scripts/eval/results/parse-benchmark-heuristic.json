@@ -1,6 +1,6 @@
 {
   "parser": "heuristic",
-  "generatedAt": "2026-12-02T23:12:31.964Z",
+  "generatedAt": "2026-12-02T23:49:47.956Z",
   "usage": {
     "prompt": 0,
     "completion": 0,
@@ -21,14 +21,14 @@
           "matched": 4,
           "fields": {
             "title": {
-              "tp": 3,
-              "fp": 1,
-              "fn": 1
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
             },
             "employer": {
-              "tp": 3,
-              "fp": 1,
-              "fn": 1
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
             },
             "start": {
               "tp": 4,
@@ -139,14 +139,14 @@
           "matched": 3,
           "fields": {
             "title": {
-              "tp": 2,
-              "fp": 1,
-              "fn": 1
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
             },
             "employer": {
-              "tp": 2,
-              "fp": 1,
-              "fn": 1
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
             },
             "start": {
               "tp": 3,
@@ -373,28 +373,28 @@
         ],
         "roles": {
           "gold": 7,
-          "predicted": 0,
-          "matched": 0,
+          "predicted": 7,
+          "matched": 7,
           "fields": {
             "title": {
-              "tp": 0,
+              "tp": 7,
               "fp": 0,
-              "fn": 7
+              "fn": 0
             },
             "employer": {
-              "tp": 0,
-              "fp": 0,
-              "fn": 7
+              "tp": 6,
+              "fp": 1,
+              "fn": 1
             },
             "start": {
-              "tp": 0,
+              "tp": 7,
               "fp": 0,
-              "fn": 7
+              "fn": 0
             },
             "end": {
-              "tp": 0,
+              "tp": 7,
               "fp": 0,
-              "fn": 6
+              "fn": 0
             }
           }
         },
@@ -454,8 +454,8 @@
         },
         "skills": {
           "gold": 12,
-          "predicted": 11,
-          "tp": 11
+          "predicted": 13,
+          "tp": 12
         },
         "contact": {
           "correct": 10,
@@ -464,17 +464,19 @@
           "extra": []
         },
         "points": {
-          "predicted": 1,
+          "predicted": 8,
           "gold": 8,
           "byKind": {
+            "role": 7,
+            "achievement": 5,
             "education": 1,
             "skill": 1
           }
         },
         "dates": {
-          "tp": 2,
+          "tp": 16,
           "fp": 0,
-          "fn": 13,
+          "fn": 0,
           "partial": 0
         }
       }
@@ -544,17 +546,17 @@
         },
         "certifications": {
           "gold": 5,
-          "predicted": 6,
+          "predicted": 5,
           "matched": 5,
           "fields": {
             "title": {
               "tp": 5,
-              "fp": 1,
+              "fp": 0,
               "fn": 0
             },
             "org": {
               "tp": 5,
-              "fp": 1,
+              "fp": 0,
               "fn": 0
             },
             "start": {
@@ -571,25 +573,23 @@
         },
         "skills": {
           "gold": 2,
-          "predicted": 6,
+          "predicted": 5,
           "tp": 0
         },
         "contact": {
-          "correct": 9,
+          "correct": 10,
           "total": 10,
-          "missed": [
-            "fullName"
-          ],
+          "missed": [],
           "extra": []
         },
         "points": {
-          "predicted": 11,
+          "predicted": 10,
           "gold": 10,
           "byKind": {
             "role": 3,
             "achievement": 4,
             "education": 2,
-            "certification": 6
+            "certification": 5
           }
         },
         "dates": {
@@ -847,44 +847,44 @@
         "roles": {
           "gold": 4,
           "predicted": 4,
-          "matched": 3,
+          "matched": 4,
           "fields": {
             "title": {
-              "tp": 3,
-              "fp": 1,
-              "fn": 1
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
             },
             "employer": {
-              "tp": 3,
+              "tp": 4,
               "fp": 0,
-              "fn": 1
+              "fn": 0
             },
             "start": {
-              "tp": 2,
-              "fp": 2,
-              "fn": 2
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
             },
             "end": {
-              "tp": 3,
-              "fp": 1,
-              "fn": 1
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
             }
           }
         },
         "education": {
           "gold": 1,
-          "predicted": 2,
+          "predicted": 1,
           "matched": 1,
           "fields": {
             "degree": {
               "tp": 0,
-              "fp": 2,
+              "fp": 1,
               "fn": 1
             },
             "school": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 1
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
             },
             "start": {
               "tp": 1,
@@ -893,35 +893,35 @@
             },
             "end": {
               "tp": 1,
-              "fp": 1,
+              "fp": 0,
               "fn": 0
             }
           }
         },
         "certifications": {
           "gold": 1,
-          "predicted": 0,
-          "matched": 0,
+          "predicted": 1,
+          "matched": 1,
           "fields": {
             "title": {
-              "tp": 0,
+              "tp": 1,
               "fp": 0,
-              "fn": 1
+              "fn": 0
             },
             "org": {
-              "tp": 0,
+              "tp": 1,
               "fp": 0,
               "fn": 0
             },
             "start": {
-              "tp": 0,
+              "tp": 1,
               "fp": 0,
               "fn": 0
             },
             "end": {
-              "tp": 0,
+              "tp": 1,
               "fp": 0,
-              "fn": 1
+              "fn": 0
             }
           }
         },
@@ -942,14 +942,15 @@
           "byKind": {
             "role": 4,
             "achievement": 5,
-            "education": 2,
+            "education": 1,
+            "certification": 1,
             "skill": 1
           }
         },
         "dates": {
-          "tp": 7,
-          "fp": 4,
-          "fn": 4,
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
           "partial": 0
         }
       }
@@ -1081,27 +1082,27 @@
         "roles": {
           "gold": 4,
           "predicted": 4,
-          "matched": 2,
+          "matched": 4,
           "fields": {
             "title": {
-              "tp": 1,
-              "fp": 3,
-              "fn": 3
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
             },
             "employer": {
-              "tp": 2,
+              "tp": 4,
               "fp": 0,
-              "fn": 2
+              "fn": 0
             },
             "start": {
-              "tp": 2,
-              "fp": 2,
-              "fn": 2
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
             },
             "end": {
-              "tp": 2,
-              "fp": 1,
-              "fn": 1
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
             }
           }
         },
@@ -1138,14 +1139,14 @@
           "matched": 3,
           "fields": {
             "title": {
-              "tp": 2,
-              "fp": 1,
-              "fn": 1
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
             },
             "org": {
-              "tp": 2,
-              "fp": 1,
-              "fn": 1
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
             },
             "start": {
               "tp": 3,
@@ -1182,9 +1183,9 @@
           }
         },
         "dates": {
-          "tp": 12,
-          "fp": 3,
-          "fn": 3,
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
           "partial": 0
         }
       }
@@ -1342,12 +1343,12 @@
         },
         "education": {
           "gold": 1,
-          "predicted": 2,
+          "predicted": 1,
           "matched": 1,
           "fields": {
             "degree": {
               "tp": 1,
-              "fp": 1,
+              "fp": 0,
               "fn": 0
             },
             "school": {
@@ -1362,33 +1363,33 @@
             },
             "end": {
               "tp": 1,
-              "fp": 1,
+              "fp": 0,
               "fn": 0
             }
           }
         },
         "certifications": {
           "gold": 2,
-          "predicted": 1,
-          "matched": 1,
+          "predicted": 2,
+          "matched": 2,
           "fields": {
             "title": {
-              "tp": 1,
+              "tp": 2,
               "fp": 0,
-              "fn": 1
+              "fn": 0
             },
             "org": {
-              "tp": 1,
+              "tp": 2,
               "fp": 0,
               "fn": 0
             },
             "start": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 2
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
             },
             "end": {
-              "tp": 1,
+              "tp": 2,
               "fp": 0,
               "fn": 0
             }
@@ -1411,15 +1412,15 @@
           "byKind": {
             "role": 3,
             "achievement": 3,
-            "education": 2,
-            "certification": 1,
+            "education": 1,
+            "certification": 2,
             "skill": 1
           }
         },
         "dates": {
-          "tp": 9,
-          "fp": 2,
-          "fn": 2,
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
           "partial": 0
         }
       }
@@ -1491,9 +1492,9 @@
           "matched": 2,
           "fields": {
             "title": {
-              "tp": 1,
-              "fp": 1,
-              "fn": 1
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
             },
             "org": {
               "tp": 2,
@@ -1551,28 +1552,28 @@
         ],
         "roles": {
           "gold": 3,
-          "predicted": 0,
-          "matched": 0,
+          "predicted": 3,
+          "matched": 3,
           "fields": {
             "title": {
-              "tp": 0,
+              "tp": 3,
               "fp": 0,
-              "fn": 3
+              "fn": 0
             },
             "employer": {
-              "tp": 0,
+              "tp": 3,
               "fp": 0,
-              "fn": 3
+              "fn": 0
             },
             "start": {
-              "tp": 0,
+              "tp": 3,
               "fp": 0,
-              "fn": 3
+              "fn": 0
             },
             "end": {
-              "tp": 0,
+              "tp": 3,
               "fp": 0,
-              "fn": 2
+              "fn": 0
             }
           }
         },
@@ -1587,19 +1588,19 @@
               "fn": 0
             },
             "school": {
-              "tp": 2,
-              "fp": 1,
-              "fn": 1
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
             },
             "start": {
-              "tp": 2,
-              "fp": 1,
-              "fn": 1
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
             },
             "end": {
-              "tp": 2,
-              "fp": 1,
-              "fn": 1
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
             }
           }
         },
@@ -1636,25 +1637,25 @@
           "tp": 7
         },
         "contact": {
-          "correct": 9,
+          "correct": 10,
           "total": 10,
-          "missed": [
-            "fullName"
-          ],
+          "missed": [],
           "extra": []
         },
         "points": {
-          "predicted": 3,
+          "predicted": 6,
           "gold": 6,
           "byKind": {
+            "role": 3,
+            "achievement": 3,
             "education": 3,
             "skill": 1
           }
         },
         "dates": {
-          "tp": 4,
-          "fp": 2,
-          "fn": 7,
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
           "partial": 0
         }
       }
@@ -1669,28 +1670,28 @@
         ],
         "roles": {
           "gold": 3,
-          "predicted": 0,
-          "matched": 0,
+          "predicted": 3,
+          "matched": 3,
           "fields": {
             "title": {
-              "tp": 0,
+              "tp": 3,
               "fp": 0,
-              "fn": 3
+              "fn": 0
             },
             "employer": {
-              "tp": 0,
+              "tp": 3,
               "fp": 0,
-              "fn": 3
+              "fn": 0
             },
             "start": {
-              "tp": 0,
+              "tp": 3,
               "fp": 0,
-              "fn": 3
+              "fn": 0
             },
             "end": {
-              "tp": 0,
+              "tp": 3,
               "fp": 0,
-              "fn": 2
+              "fn": 0
             }
           }
         },
@@ -1723,26 +1724,26 @@
         },
         "certifications": {
           "gold": 2,
-          "predicted": 1,
-          "matched": 1,
+          "predicted": 2,
+          "matched": 2,
           "fields": {
             "title": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 2
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
             },
             "org": {
-              "tp": 1,
+              "tp": 2,
               "fp": 0,
-              "fn": 1
+              "fn": 0
             },
             "start": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 2
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
             },
             "end": {
-              "tp": 1,
+              "tp": 2,
               "fp": 0,
               "fn": 0
             }
@@ -1754,28 +1755,24 @@
           "tp": 0
         },
         "contact": {
-          "correct": 5,
+          "correct": 10,
           "total": 10,
-          "missed": [
-            "fullName",
-            "location",
-            "city",
-            "state",
-            "country"
-          ],
+          "missed": [],
           "extra": []
         },
         "points": {
-          "predicted": 1,
+          "predicted": 5,
           "gold": 5,
           "byKind": {
-            "certification": 1
+            "role": 3,
+            "achievement": 2,
+            "certification": 2
           }
         },
         "dates": {
-          "tp": 1,
-          "fp": 1,
-          "fn": 7,
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
           "partial": 0
         }
       }
@@ -1911,14 +1908,14 @@
           "matched": 4,
           "fields": {
             "title": {
-              "tp": 3,
-              "fp": 1,
-              "fn": 1
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
             },
             "employer": {
-              "tp": 3,
-              "fp": 1,
-              "fn": 1
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
             },
             "start": {
               "tp": 4,
@@ -1938,14 +1935,14 @@
           "matched": 1,
           "fields": {
             "degree": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 1
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
             },
             "school": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 1
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
             },
             "start": {
               "tp": 1,
@@ -1965,9 +1962,9 @@
           "matched": 2,
           "fields": {
             "title": {
-              "tp": 1,
-              "fp": 1,
-              "fn": 1
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
             },
             "org": {
               "tp": 2,
@@ -2261,55 +2258,55 @@
         ],
         "roles": {
           "gold": 4,
-          "predicted": 0,
-          "matched": 0,
+          "predicted": 4,
+          "matched": 4,
           "fields": {
             "title": {
-              "tp": 0,
+              "tp": 4,
               "fp": 0,
-              "fn": 4
+              "fn": 0
             },
             "employer": {
-              "tp": 0,
+              "tp": 4,
               "fp": 0,
-              "fn": 4
+              "fn": 0
             },
             "start": {
-              "tp": 0,
+              "tp": 4,
               "fp": 0,
-              "fn": 4
+              "fn": 0
             },
             "end": {
-              "tp": 0,
+              "tp": 4,
               "fp": 0,
-              "fn": 3
+              "fn": 0
             }
           }
         },
         "education": {
           "gold": 1,
-          "predicted": 0,
-          "matched": 0,
+          "predicted": 1,
+          "matched": 1,
           "fields": {
             "degree": {
-              "tp": 0,
+              "tp": 1,
               "fp": 0,
-              "fn": 1
+              "fn": 0
             },
             "school": {
-              "tp": 0,
+              "tp": 1,
               "fp": 0,
-              "fn": 1
+              "fn": 0
             },
             "start": {
-              "tp": 0,
+              "tp": 1,
               "fp": 0,
-              "fn": 1
+              "fn": 0
             },
             "end": {
-              "tp": 0,
+              "tp": 1,
               "fp": 0,
-              "fn": 1
+              "fn": 0
             }
           }
         },
@@ -2324,14 +2321,14 @@
               "fn": 0
             },
             "org": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 1
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
             },
             "start": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 1
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
             },
             "end": {
               "tp": 1,
@@ -2342,28 +2339,29 @@
         },
         "skills": {
           "gold": 8,
-          "predicted": 2,
-          "tp": 0
+          "predicted": 10,
+          "tp": 8
         },
         "contact": {
-          "correct": 9,
+          "correct": 10,
           "total": 10,
-          "missed": [
-            "fullName"
-          ],
+          "missed": [],
           "extra": []
         },
         "points": {
-          "predicted": 1,
+          "predicted": 6,
           "gold": 6,
           "byKind": {
-            "certification": 1
+            "role": 4,
+            "education": 1,
+            "certification": 1,
+            "skill": 1
           }
         },
         "dates": {
-          "tp": 1,
-          "fp": 1,
-          "fn": 10,
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
           "partial": 0
         }
       }
@@ -2547,12 +2545,12 @@
         },
         "certifications": {
           "gold": 0,
-          "predicted": 0,
+          "predicted": 1,
           "matched": 0,
           "fields": {
             "title": {
               "tp": 0,
-              "fp": 0,
+              "fp": 1,
               "fn": 0
             },
             "org": {
@@ -2584,12 +2582,13 @@
           "extra": []
         },
         "points": {
-          "predicted": 6,
+          "predicted": 7,
           "gold": 6,
           "byKind": {
             "role": 4,
             "achievement": 5,
             "education": 2,
+            "certification": 1,
             "skill": 1
           }
         },
@@ -2610,28 +2609,28 @@
         ],
         "roles": {
           "gold": 3,
-          "predicted": 1,
-          "matched": 1,
+          "predicted": 3,
+          "matched": 3,
           "fields": {
             "title": {
-              "tp": 1,
+              "tp": 3,
               "fp": 0,
-              "fn": 2
+              "fn": 0
             },
             "employer": {
-              "tp": 1,
+              "tp": 3,
               "fp": 0,
-              "fn": 2
+              "fn": 0
             },
             "start": {
-              "tp": 1,
+              "tp": 3,
               "fp": 0,
-              "fn": 2
+              "fn": 0
             },
             "end": {
-              "tp": 1,
+              "tp": 3,
               "fp": 0,
-              "fn": 2
+              "fn": 0
             }
           }
         },
@@ -2691,7 +2690,7 @@
         },
         "skills": {
           "gold": 6,
-          "predicted": 11,
+          "predicted": 7,
           "tp": 6
         },
         "contact": {
@@ -2701,18 +2700,19 @@
           "extra": []
         },
         "points": {
-          "predicted": 2,
+          "predicted": 4,
           "gold": 4,
           "byKind": {
-            "role": 1,
+            "role": 3,
+            "achievement": 4,
             "education": 1,
-            "skill": 6
+            "skill": 2
           }
         },
         "dates": {
-          "tp": 4,
+          "tp": 8,
           "fp": 0,
-          "fn": 4,
+          "fn": 0,
           "partial": 0
         }
       }
@@ -2763,9 +2763,9 @@
               "fn": 0
             },
             "school": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 1
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
             },
             "start": {
               "tp": 1,
@@ -2785,9 +2785,9 @@
           "matched": 2,
           "fields": {
             "title": {
-              "tp": 1,
-              "fp": 2,
-              "fn": 1
+              "tp": 2,
+              "fp": 1,
+              "fn": 0
             },
             "org": {
               "tp": 2,
@@ -2846,55 +2846,55 @@
         ],
         "roles": {
           "gold": 3,
-          "predicted": 2,
-          "matched": 0,
+          "predicted": 3,
+          "matched": 3,
           "fields": {
             "title": {
-              "tp": 0,
-              "fp": 2,
-              "fn": 3
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
             },
             "employer": {
-              "tp": 0,
-              "fp": 2,
-              "fn": 3
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
             },
             "start": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 3
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
             },
             "end": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 2
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
             }
           }
         },
         "education": {
           "gold": 1,
           "predicted": 1,
-          "matched": 0,
+          "matched": 1,
           "fields": {
             "degree": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 1
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
             },
             "school": {
-              "tp": 0,
+              "tp": 1,
               "fp": 0,
-              "fn": 1
+              "fn": 0
             },
             "start": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 1
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
             },
             "end": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 1
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
             }
           }
         },
@@ -2937,19 +2937,19 @@
           "extra": []
         },
         "points": {
-          "predicted": 3,
+          "predicted": 4,
           "gold": 4,
           "byKind": {
-            "role": 2,
+            "role": 3,
             "achievement": 1,
             "education": 1,
             "skill": 1
           }
         },
         "dates": {
-          "tp": 0,
-          "fp": 4,
-          "fn": 7,
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
           "partial": 0
         }
       }
@@ -3114,9 +3114,9 @@
               "fn": 0
             },
             "school": {
-              "tp": 1,
-              "fp": 1,
-              "fn": 1
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
             },
             "start": {
               "tp": 2,
@@ -3371,14 +3371,14 @@
           "matched": 1,
           "fields": {
             "title": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 1
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
             },
             "org": {
-              "tp": 0,
-              "fp": 1,
-              "fn": 1
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
             },
             "start": {
               "tp": 1,

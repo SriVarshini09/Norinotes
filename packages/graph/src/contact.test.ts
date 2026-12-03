@@ -66,3 +66,26 @@ describe("parseLocation", () => {
     expect(parseLocation("Python, Go")).toBeNull();
   });
 });
+
+describe("contact extraction from the benchmark failures", () => {
+  it("reads a name from a comma-separated head line", () => {
+    expect(parseContact("Walter Briggs, (713) 555-0157, walter.briggs@example.com, Houston TX").fullName).toBe("Walter Briggs");
+  });
+
+  it("reads a name before an email on a dense line", () => {
+    expect(parseContact("Caleb Osei-Bonsu caleb.ob@example.com (919) 555-0122 Durham, NC | linkedin.com/in/calebob").fullName).toBe("Caleb Osei-Bonsu");
+  });
+
+  it("strips credential runs after the name", () => {
+    expect(parseContact("Tessa Okafor, MSN, RN, CCRN\ntessa@example.com | (215) 555-0156 | Philadelphia, PA").fullName).toBe("Tessa Okafor");
+  });
+
+  it("strips a Dr. prefix", () => {
+    expect(parseContact("Dr. Ian Osei\nian.osei@example.com | (313) 555-0114 | Ann Arbor, MI").fullName).toBe("Ian Osei");
+  });
+
+  it("reads a location without a comma before the state", () => {
+    const c = parseContact("Walter Briggs, (713) 555-0157, walter.briggs@example.com, Houston TX");
+    expect(c).toMatchObject({ city: "Houston", state: "TX", country: "United States" });
+  });
+});

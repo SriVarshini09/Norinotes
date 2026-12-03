@@ -110,7 +110,8 @@ type EntitySpec<P, G> = {
   /** Token pools for entity matching, one for each side. */
   keyP: (p: P) => Set<string>;
   keyG: (g: G) => Set<string>;
-  fields: [name: string, pred: (p: P) => string | null, gold: (g: G) => string | null][];
+  /** [name, predicted value, gold value, optional equality (default normalised string equality)]. */
+  fields: [name: string, pred: (p: P) => string | null, gold: (g: G) => string | null, cmp?: (a: string | null, b: string | null) => boolean][];
 };
 
 const dateOf = (d: string | null): string | null => (d ? normalizeDate(d) : null);
@@ -121,10 +122,10 @@ function scoreEntities<P, G>(pred: P[], gold: G[], spec: EntitySpec<P, G>, stats
   const dateFields = new Set(["start", "end"]);
   const pairs = matchPairs(pred, gold, spec.keyP, spec.keyG);
   for (const [pi, gi] of pairs) {
-    for (const [name, getP, getG] of spec.fields) {
+    for (const [name, getP, getG, cmp] of spec.fields) {
       const a = name === "start" || name === "end" ? dateOf(getP(pred[pi]!)) : getP(pred[pi]!);
       const b = name === "start" || name === "end" ? dateOf(getG(gold[gi]!)) : getG(gold[gi]!);
-      const ok = a !== null && b !== null ? norm(a) === norm(b) : eq(a, b);
+      const ok = cmp ? cmp(a, b) : a !== null && b !== null ? norm(a) === norm(b) : eq(a, b);
       addMatch(stats[name]!, ok);
       if (dateFields.has(name)) {
         if (ok) dates.tp++;
@@ -213,11 +214,18 @@ const EDU_SPEC: EntitySpec<DraftPoint, GtEducation> = {
     ["end", (p) => p.endDate, (g) => g.end],
   ],
 };
+/** A certification title has canonical forms ("OSHA 30-Hour" for "OSHA 30"); near-equal titles count as correct. */
+const certTitleEq = (a: string | null, b: string | null): boolean => {
+  if (a === null || b === null) return a === b;
+  if (norm(a) === norm(b)) return true;
+  return dice(tokens(a), tokens(b)) >= 0.75;
+};
+
 const CERT_SPEC: EntitySpec<DraftPoint, GtCert> = {
   keyP: (p) => tokens(`${p.title} ${p.org ?? ""}`),
   keyG: (g) => tokens(`${g.title} ${g.org ?? ""}`),
   fields: [
-    ["title", (p) => p.title, (g) => g.title],
+    ["title", (p) => p.title, (g) => g.title, certTitleEq],
     ["org", (p) => p.org, (g) => g.org],
     ["start", (p) => p.startDate, (g) => g.start],
     ["end", (p) => p.endDate, (g) => g.end],

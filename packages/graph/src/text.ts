@@ -7,7 +7,7 @@ export type Section =
   | "contact" | "publications" | "awards" | "languages" | "volunteer" | "other";
 
 const HEADINGS: [Section, RegExp][] = [
-  ["experience", /^(?:(?:professional|work|relevant|industry|related|recent|career|employment|teaching|research|leadership|military)\s+)?experience$|^(?:employment|work|career|professional)(?:\s+(?:history|record|experience|background))?$|^experience\s*(?:&|and)\s*(?:projects|leadership)$|^positions?\s+held$|^internships?$|^(?:selected\s+)?work$/],
+  ["experience", /^(?:(?:professional|work|relevant|industry|related|recent|career|employment|teaching|research|leadership|military)\s+)?experience$|^(?:employment|work|career|professional)(?:\s+(?:history|record|experience|background))?$|^experience\s*(?:&|and)\s*(?:projects|leadership)$|^positions?\s+held$|^internships?$|^(?:selected\s+)?work$|^(?:contract(?:or)?|consulting|freelance)(?:\s+(?:work|engagements?|experience|projects?))?$|^appointments$|^(?:academic|professional)\s+appointments$|^gigs?$/],
   ["education", /^education(?:al)?(?:\s+(?:background|history|qualifications))?(?:\s*(?:&|and)\s*(?:training|certifications?|awards|credentials|qualifications))?$|^academic(?:s| background| qualifications| history)?$|^qualifications$/],
   ["skills", /^(?:(?:technical|core|key|relevant|professional|hard|soft|computer|it|programming)\s+)?(?:skills?|competenc(?:ies|e)|expertise|technologies|tech(?:nical)?\s+stack|toolkit|tools)(?:\s*(?:&|and|\/)\s*(?:skills|tools|technologies|competencies|interests|languages|expertise|certifications))?$|^skills?\s+(?:summary|set|profile)$|^areas\s+of\s+expertise$|^programming\s+languages$|^tools\s*(?:&|and)\s*technologies$/],
   ["projects", /^(?:(?:personal|selected|side|key|notable|open[ -]source|technical|academic|relevant|research|major|independent)\s+)?projects?(?:\s*(?:&|and)\s*(?:publications|research|open source))?$|^portfolio$/],
@@ -43,7 +43,8 @@ export function sectionOf(line: string): Section | null {
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const MONTH = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?";
 const SEASON = "(?:spring|summer|fall|autumn|winter)";
-const DATE = `(?:${MONTH}[,\\s]+\\d{4}|${SEASON}\\s+\\d{4}|\\d{1,2}[/.]\\d{4}|\\d{4}[-/.](?:0[1-9]|1[0-2])(?!\\d)|(?:19|20)\\d{2})`;
+/** Month, season or bare year; the month/season forms tolerate a missing separator ("Mar2022", poor text layers). */
+const DATE = `(?:${MONTH}[,\\s]*\\d{4}|${SEASON}\\s*\\d{4}|\\d{1,2}[/.]\\d{4}|\\d{4}[-/.](?:0[1-9]|1[0-2])(?!\\d)|(?:19|20)\\d{2})`;
 /** One date as regex source (no capture group), for parsers that look for a date after a keyword ("expires 03/2026"). */
 export const DATE_SOURCE = DATE;
 const PRESENT = "present|current|now|ongoing|today|till date|to date";
@@ -66,7 +67,7 @@ export function normalizeDate(raw: string | null | undefined): string | null {
   if (m && Number(m[2]) >= 1 && Number(m[2]) <= 12) return `${m[1]}-${m[2]!.padStart(2, "0")}`;
   m = /^(\d{1,2})[/.](\d{4})$/.exec(s);
   if (m && Number(m[1]) >= 1 && Number(m[1]) <= 12) return `${m[2]}-${m[1]!.padStart(2, "0")}`;
-  m = /^([a-z]{3,9})\.?,?\s+(\d{4})$/.exec(s);
+  m = /^([a-z]{3,9})\.?,?\s*(\d{4})$/.exec(s);
   if (m) {
     const idx = MONTHS.indexOf(m[1]!.slice(0, 3));
     if (idx >= 0) return `${m[2]}-${String(idx + 1).padStart(2, "0")}`;

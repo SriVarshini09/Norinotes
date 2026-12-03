@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { extractResumeText, htmlToText, SCANNED_PDF_ERROR } from "./extract.js";
 import { makeDocx, makePdf } from "./testkit.js";
+import { makePositionedPdf } from "./benchmark/generate.js";
 
 const enc = (s: string) => new TextEncoder().encode(s);
 
@@ -56,5 +57,37 @@ describe("extractResumeText", () => {
     expect(text).toContain("GitHub");
     expect(text).toContain("Acme | 2020 & 2021");
     expect(links).toEqual([{ url: "https://github.com/jane", anchor: "GitHub" }]);
+  });
+});
+
+describe("two-column reading order", () => {
+  it("reads the left column before the sidebar, even when a row spans both", async () => {
+    // The sidebar line sits on the same row as a left-column bullet; the wide gap at the gutter keeps the split.
+    const items = [
+      { x: 246, y: 752, text: "Lena Voss", size: 14 },
+      { x: 54, y: 700, text: "EXPERIENCE" },
+      { x: 54, y: 680, text: "Senior Product Manager" },
+      { x: 54, y: 666, text: "Redwood Analytics" },
+      { x: 54, y: 652, text: "Jun 2021 - Present" },
+      { x: 62, y: 638, text: "- Own the reporting suite (900 accounts)." },
+      { x: 62, y: 624, text: "- Led 5 PMs and 9 engineers." },
+      { x: 54, y: 596, text: "Product Manager" },
+      { x: 54, y: 582, text: "Clearwater Health" },
+      { x: 54, y: 568, text: "Jul 2018 - Jun 2021" },
+      { x: 62, y: 554, text: "- Shipped scheduling for 40 clinics." },
+      { x: 360, y: 700, text: "CONTACT" },
+      { x: 360, y: 686, text: "lenavoss@example.com" },
+      { x: 360, y: 672, text: "(415) 555-0127" },
+      { x: 360, y: 658, text: "San Francisco, CA" },
+      { x: 360, y: 644, text: "linkedin.com/in/lenavoss" },
+      { x: 360, y: 638, text: "SKILLS" },
+      { x: 360, y: 624, text: "SQL, Tableau, Figma" },
+    ];
+    const r = await extractResumeText({ name: "twocolumn.pdf", mime: "application/pdf", bytes: makePositionedPdf(items) });
+    const text = r.text;
+    // Left column reads as one flow; the sidebar follows after it instead of interleaving.
+    expect(text.indexOf("Senior Product Manager")).toBeLessThan(text.indexOf("Shipped scheduling for 40 clinics."));
+    expect(text.indexOf("CONTACT")).toBeGreaterThan(text.indexOf("Shipped scheduling for 40 clinics."));
+    expect(text.indexOf("SQL, Tableau, Figma")).toBeGreaterThan(text.indexOf("CONTACT"));
   });
 });

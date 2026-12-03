@@ -182,7 +182,7 @@ export const GROUND_TRUTH: GtFixture[] = [
       { employer: "Northgate Outfitters", title: "Marketing Coordinator", start: "2021-01", end: "2021-08" },
     ],
     education: [{ school: "UC San Diego", degree: "B.A. in Economics, Minor in Statistics", start: "2018", end: "2022" }],
-    certifications: [{ title: "Certificate in Data Analytics", org: null, start: null, end: "2022" }],
+    certifications: [{ title: "Certificate in Data Analytics", org: "San Diego Extension Program", start: "2022", end: null }],
     skills: ["SQL", "Python", "Tableau", "R", "Stata", "Excel", "A/B Testing"],
   },
   {
@@ -274,7 +274,7 @@ export const GROUND_TRUTH: GtFixture[] = [
     ],
     education: [
       { school: "University of Michigan", degree: "Ph.D. in Computer Science and Engineering", start: "2019", end: "2024" },
-      { school: "University of Michigan", degree: "M.S. in Computer Science", start: "2019", end: null },
+      { school: "University of Michigan", degree: "M.S. in Computer Science", start: null, end: "2019" },
       { school: "Kwame Nkrumah University", degree: "B.Eng. in Computer Engineering", start: "2014", end: "2018" },
     ],
     certifications: [],

@@ -64,3 +64,69 @@ describe("text helpers", () => {
     expect(extractScope("Managed a team of 8 designers with a $2M budget for 50K users")).toEqual({ teamSize: 8, users: 50_000, budget: "$2M" });
   });
 });
+
+describe("header parsing from the benchmark failures", () => {
+  const roles = (text: string) => heuristicPoints(text).filter((p) => p.kind === "role");
+
+  it("keeps a title with a comma instead of dropping it as a location", () => {
+    const [r] = roles("EXPERIENCE\nDepartment Supervisor, Home Improvement | Copperline Hardware | Aug 2013 - May 2017\n- Ran the paint department.\n");
+    expect(r).toMatchObject({ title: "Department Supervisor, Home Improvement", org: "Copperline Hardware", startDate: "2013-08", endDate: "2017-05" });
+  });
+
+  it("keeps a multi-word employer with a comma after the title", () => {
+    const [r] = roles("EXPERIENCE\nResearch Assistant | UC San Diego, Rady School | Fall 2021 - Spring 2023\n- Analyzed survey data.\n");
+    expect(r).toMatchObject({ title: "Research Assistant", org: "UC San Diego, Rady School", startDate: "2021", endDate: "2023" });
+  });
+
+  it("reads a lone date as an open-ended start", () => {
+    const [r] = roles("EXPERIENCE\nProduct Analytics Intern | Fernwood Software | Summer 2023\n- Ran A/B tests.\n");
+    expect(r).toMatchObject({ title: "Product Analytics Intern", org: "Fernwood Software", startDate: "2023", endDate: null });
+  });
+
+  it("strips a product tag from the title and keeps the employer", () => {
+    const [r] = roles("EXPERIENCE\nCloud Infrastructure Engineer, Google Cloud | Google | Feb 2022 - Present\n- Built alerting rules.\n");
+    expect(r).toMatchObject({ title: "Cloud Infrastructure Engineer", org: "Google" });
+  });
+
+  it("reads roles from glued text-layer output", () => {
+    const [r] = roles("EXPERIENCE\nDataEngineer|PeachtreeLogistics|Mar2022-Present\n- Builtthedbtmodels.\n");
+    expect(r).toMatchObject({ title: "Data Engineer", org: "Peachtree Logistics", startDate: "2022-03", endDate: null });
+  });
+
+  it("reads contract work and appointments sections", () => {
+    const a = roles("CONTRACT WORK\nData Engineering Contractor | Vantage Health | Feb 2025 - Present\n- Rebuilt the ETL.\n");
+    expect(a).toHaveLength(1);
+    expect(a[0]).toMatchObject({ org: "Vantage Health" });
+    const b = roles("APPOINTMENTS\nPostdoctoral Research Fellow | University of Michigan, EECS | Sep 2024 - Present\n- Systems research.\n");
+    expect(b).toHaveLength(1);
+    expect(b[0]).toMatchObject({ org: "University of Michigan, EECS" });
+  });
+
+  it("splits a flat one-paragraph export at inline entry boundaries", () => {
+    const line = "Caleb caleb@example.com (919) 555-0122 Durham, NC. EXPERIENCE: Principal Engineer | Quillon Pay | Mar 2021 - Present | own the settlement platform; cut errors 95%. Senior Software Engineer | Quillon Pay | Jun 2018 - Mar 2021 | built the tokenization service.";
+    const found = roles(`${line}\n`);
+    expect(found.map((r) => [r.title, r.org, r.startDate])).toEqual([
+      ["Principal Engineer", "Quillon Pay", "2021-03"],
+      ["Senior Software Engineer", "Quillon Pay", "2018-06"],
+    ]);
+  });
+
+  it("falls back to the head when no section holds the roles, and only takes entries with an employer or dates", () => {
+    const found = heuristicPoints("Walter Briggs, (713) 555-0157, walter.briggs@example.com\n\nOperations Manager | Sabine Field Services | 2018 - Present\n- Run daily operations.\n");
+    expect(found.filter((p) => p.kind === "role").map((r) => [r.title, r.org])).toEqual([["Operations Manager", "Sabine Field Services"]]);
+    expect(heuristicPoints("hello world").filter((p) => p.kind === "role")).toEqual([]);
+  });
+
+  it("does not read certificates in the education section as degrees", () => {
+    const edu = heuristicPoints("EDUCATION AND CERTIFICATIONS\nAWS Certified Cloud Practitioner, 2022\nB.A. in Economics, Georgia State University, 2014 - 2018\n").filter((p) => p.kind === "education");
+    expect(edu.map((p) => p.title)).toEqual(["B.A. in Economics"]);
+    expect(edu[0]).toMatchObject({ org: "Georgia State University", startDate: "2014", endDate: "2018" });
+  });
+
+  it("splits glued school and degree, and takes the trailing school without a keyword", () => {
+    const edu = heuristicPoints("EDUCATION\nB.S.inStatistics,GeorgiaInstituteofTechnology,2015-2019\n").filter((p) => p.kind === "education");
+    expect(edu[0]).toMatchObject({ title: "B.S. in Statistics", org: "Georgia Institute of Technology", startDate: "2015", endDate: "2019" });
+    const noKeyword = heuristicPoints("EDUCATION\nB.A. in Economics, UC San Diego, 2018 - 2022\n").filter((p) => p.kind === "education");
+    expect(noKeyword[0]).toMatchObject({ title: "B.A. in Economics", org: "UC San Diego" });
+  });
+});

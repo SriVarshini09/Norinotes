@@ -315,3 +315,23 @@ describe("certification points in the graph", () => {
     expect(aws.points).toEqual(["c1", "r1"]);
   });
 });
+
+describe("certifications found outside a licences section (benchmark fixes)", () => {
+  it("keeps an unknown certificate on a certification line, with the trailing comma segment as issuer", () => {
+    const list = certs("Pat\npat@example.com\nEXPERIENCE\nEngineer | Acme | 2020 - 2022\n- Worked.\n\nH2S/Well Control certification, IADC, 2015. OSHA 30, 2016.\n");
+    const h2s = list.find((p) => p.title.startsWith("H2S"));
+    expect(h2s).toMatchObject({ org: "IADC", startDate: "2015", endDate: null });
+    expect(list.filter((p) => p.title.startsWith("OSHA"))).toHaveLength(1);
+    expect(list.some((p) => p.title === "US citizen")).toBe(false);
+  });
+
+  it("writes Google Cloud certifications with Certified and no invented issuer", () => {
+    const list = certs("Pat\nCERTIFICATIONS\nGoogle Cloud Certified Professional Cloud Architect, 2023\n");
+    expect(list[0]).toMatchObject({ title: "Google Cloud Certified Professional Cloud Architect", org: null, startDate: "2023" });
+  });
+
+  it("does not mint a certification from a pipe-separated role header", () => {
+    const list = certs("Pat\nEXPERIENCE\nLicensed Practical Nurse | Greenfield Skilled Nursing | Jul 2016 - May 2018\n- Medication pass.\n");
+    expect(list).toEqual([]);
+  });
+});

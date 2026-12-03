@@ -176,6 +176,11 @@ function findLocation(head: string[], fallback: string[]): Loc | null {
       }
       const m = /(\p{Lu}[\p{L}.'’-]+(?:\s+\p{Lu}[\p{L}.'’-]+){0,3}),\s*([A-Z]{2})\b(?!\.)/u.exec(stripped);
       if (m && US_STATES[m[2]!]) return { location: `${m[1]}, ${m[2]}`, city: m[1]!, state: m[2]!, country: "United States" };
+      // "Houston TX" without a comma: a comma-piece that is a city followed by a state code.
+      for (const piece of stripped.split(/\s*,\s*/)) {
+        const p = /(\p{Lu}[\p{L}.'’-]+(?:\s+\p{Lu}[\p{L}.'’-]+)?),?\s+([A-Z]{2})$/u.exec(piece.trim());
+        if (p && US_STATES[p[2]!]) return { location: `${p[1]}, ${p[2]}`, city: p[1]!, state: p[2]!, country: "United States" };
+      }
     }
     return null;
   };
@@ -184,7 +189,7 @@ function findLocation(head: string[], fallback: string[]): Loc | null {
 
 // ---- name -----------------------------------------------------------------------------------------------------------
 
-const CREDENTIALS = "PMP|MBA|Ph\\.?\\s?D\\.?|CPA|CFA|P\\.?E\\.?|RN|MD|M\\.D\\.|CISSP|CSM|M\\.?S\\.?c?|B\\.?S\\.?c?|M\\.?A\\.?|B\\.?A\\.?|J\\.?D\\.?|Esq\\.?|Jr\\.?|Sr\\.?|II|III|IV";
+const CREDENTIALS = "BSN|MSN|DNP|CCRN|LVN|LCSW|FNP|PMP|MBA|Ph\\.?\\s?D\\.?|CPA|CFA|P\\.?E\\.?|RN|MD|M\\.D\\.|CISSP|CSM|M\\.?S\\.?c?|B\\.?S\\.?c?|M\\.?A\\.?|B\\.?A\\.?|J\\.?D\\.?|Esq\\.?|Jr\\.?|Sr\\.?|II|III|IV";
 const CRED_SUFFIX = new RegExp(`(?:\\s*,\\s*|\\s+)(?:${CREDENTIALS})(?:\\s*,\\s*(?:${CREDENTIALS}))*\\.?$`, "i");
 const PARTICLES = new Set(["van", "von", "de", "der", "den", "da", "das", "dos", "del", "della", "di", "du", "le", "la", "bin", "binti", "al", "el", "ter", "ten", "y"]);
 const NOT_NAME = /\b(?:resume|résumé|curriculum|vitae|cv|portfolio|engineer|developer|manager|designer|analyst|scientist|consultant|specialist|director|architect|officer|intern|lead|president|founder|coordinator|administrator|associate|summary|profile|objective|experience|education|skills|contact|street|avenue|road|suite|apt|university|college|inc|llc|ltd|corp|technologies|solutions)\b/i;
@@ -203,6 +208,7 @@ function titleCaseName(s: string): string {
 
 function nameCandidate(segment: string): string | null {
   let t = clean(segment).replace(/^#+\s*/, "").replace(/\*\*|__/g, "").replace(/^(?:name\s*:\s*)/i, "");
+  t = t.replace(/^(?:Dr|Prof|Mr|Ms|Mrs)\.\s+/i, "");
   t = t.replace(CRED_SUFFIX, "").replace(CRED_SUFFIX, "").replace(/[,;:]+$/, "").trim();
   if (!t || t.includes("@") || /\d/.test(t) || /https?:|www\.|\.com\b/i.test(t) || sectionOf(t) || NOT_NAME.test(t)) return null;
   const tokens = t.split(" ");
@@ -213,6 +219,17 @@ function nameCandidate(segment: string): string | null {
   return titleCaseName(t);
 }
 
+/** The run of name-like words that opens a segment ("Walter Briggs, (713) 555-0157 …" -> "Walter Briggs"). */
+function leadingName(segment: string): string | null {
+  const words = clean(segment).replace(/^#+\s*/, "").split(/[\s,]+/).filter(Boolean);
+  const run: string[] = [];
+  for (const w of words) {
+    if (PARTICLES.has(w.toLowerCase()) || NAME_TOKEN.test(w)) run.push(w);
+    else break;
+  }
+  return run.length >= 2 ? nameCandidate(run.join(" ")) : null;
+}
+
 function findName(lines: string[]): string | null {
   const top = lines.map((l) => l.trim()).filter(Boolean).slice(0, 8);
   for (const line of top) {
@@ -220,7 +237,7 @@ function findName(lines: string[]): string | null {
     if (sec === "contact") continue;
     if (sec) break;
     const segs = line.split(SEP).filter((s) => s.trim());
-    const cand = segs.length ? nameCandidate(segs[0]!) : null;
+    const cand = segs.length ? nameCandidate(segs[0]!) ?? leadingName(segs[0]!) : null;
     if (cand) return cand;
   }
   // Fallback: the longest mostly-capitalised line in the first five.

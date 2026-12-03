@@ -117,22 +117,32 @@ function toDraft(kind: PointKind, p: ModelPointT | z.infer<typeof FactPoint>, qu
 
 /**
  * Checks a model point against the resume. A quote found in the resume is kept as it is; a paraphrased one is replaced
- * by the resume line it most resembles; a point whose quote resembles nothing is dropped as invented.
+ * by the resume line it most resembles; a point whose quote resembles nothing is dropped as invented. A multi-line
+ * quote (a role header plus its bullets) is grounded by its first segment that verifies.
  */
 function verifiedQuote(quote: string, fullSquashed: string, lines: { raw: string; tokens: Set<string> }[]): string | null {
-  const q = squash(quote);
-  if (!q) return null;
-  if (fullSquashed.includes(q)) return quote.trim();
-  const qt = tokens(quote);
-  if (!qt.size) return null;
-  let best: { raw: string; score: number } | null = null;
-  for (const l of lines) {
-    let hit = 0;
-    for (const t of qt) if (l.tokens.has(t)) hit++;
-    const score = hit / qt.size;
-    if (!best || score > best.score) best = { raw: l.raw, score };
+  const verify = (candidate: string): string | null => {
+    const q = squash(candidate);
+    if (!q) return null;
+    if (fullSquashed.includes(q)) return candidate.trim();
+    const qt = tokens(candidate);
+    if (!qt.size) return null;
+    let best: { raw: string; score: number } | null = null;
+    for (const l of lines) {
+      let hit = 0;
+      for (const t of qt) if (l.tokens.has(t)) hit++;
+      const score = hit / qt.size;
+      if (!best || score > best.score) best = { raw: l.raw, score };
+    }
+    return best && best.score >= 0.6 ? best.raw : null;
+  };
+  const whole = verify(quote);
+  if (whole) return whole;
+  for (const seg of quote.split("\n")) {
+    const v = verify(seg);
+    if (v) return v;
   }
-  return best && best.score >= 0.6 ? best.raw : null;
+  return null;
 }
 
 /**
