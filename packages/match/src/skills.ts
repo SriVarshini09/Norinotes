@@ -4,6 +4,10 @@
  * `career_points.skills` resolve to the same keys here. Callers may also pass their own `SkillMap`.
  */
 import { SKILL_ENTRIES, SPECIFIC_PARENTS, parseSkillTable, type SkillEntry } from "@norinote/shared";
+import { ontologyBridge, ontologyCanonical, ontologyRelation, ontologySkillsInText, type OntologyBridge } from "./ontology.js";
+
+export { ontologyBridge, ontologyCanonical, ontologyRelation, ontologySkillsInText };
+export type { OntologyBridge };
 
 export { SPECIFIC_PARENTS, parseSkillTable };
 export type { SkillEntry };
@@ -19,13 +23,17 @@ export type SkillMap = {
   /** One regex over every alias that is safe to find inside prose. */
   scan: RegExp | null;
   scanLookup: Map<string, string>;
+  /** The imported ontologies (ESCO, O*NET), when this map resolves what the hand table misses. */
+  ontology?: OntologyBridge;
 };
 
 const key = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim().replace(/[.,;:]+$/, "");
+/** The hand table's canonical key for a name, shared with the ontology bridge so both spaces agree. */
+export const handKey = key;
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** Canonical names that are ordinary English words or single letters: never found inside prose, only by exact name. */
-const PROSE_UNSAFE = new Set(["go", "c", "r", "express", "spark", "swift", "rust", "ruby", "flask", "excel", "looker", "testing", "security", "leadership"]);
+export const PROSE_UNSAFE = new Set(["go", "c", "r", "express", "spark", "swift", "rust", "ruby", "flask", "excel", "looker", "testing", "security", "leadership"]);
 
 /** Groups so broad that sharing one says little (two programming languages, two cloud platforms). */
 const BROAD_GROUPS = new Set(["programming languages", "web development", "devops", "software engineering", "management", "databases", "cloud platforms", "data analysis", "data engineering", "mobile development", "artificial intelligence", "design", "marketing", "finance", "communication"]);
@@ -58,10 +66,30 @@ export function buildSkillMap(entries: readonly SkillEntry[], specific: Record<s
 
 export const DEFAULT_SKILL_MAP: SkillMap = buildSkillMap(SKILL_ENTRIES, SPECIFIC_PARENTS);
 
+// The ontologies attach to the default map on first use, not at import: building the bridge parses the
+// generated data, and only callers that actually resolve unknown skills should pay for it.
+const ONTOLOGY = () => ontologyBridge();
+Object.defineProperty(DEFAULT_SKILL_MAP, "ontology", {
+  get: ONTOLOGY,
+  enumerable: true,
+  configurable: true,
+});
+
+/** A hand-table-only map with the same entries: what matching resolved before the ontologies landed. */
+export const PLAIN_SKILL_MAP: SkillMap = buildSkillMap(SKILL_ENTRIES, SPECIFIC_PARENTS);
+
+/** The default map with the ontologies attached: alias table first, ontology second. */
+export function withOntology(map: SkillMap = DEFAULT_SKILL_MAP): SkillMap {
+  if (map.ontology) return map;
+  return { ...map, ontology: ontologyBridge() };
+}
+
 /** Canonical key for a skill as written ("k8s" -> "kubernetes"). Unknown skills keep their own lower-cased name. */
 export function canonicalSkill(raw: string, map: SkillMap = DEFAULT_SKILL_MAP): string {
   const k = key(raw);
-  return map.aliases.get(k) ?? k;
+  const alias = map.aliases.get(k);
+  if (alias) return alias;
+  return map.ontology ? ontologyCanonical(raw, map.ontology) ?? k : k;
 }
 
 /** Canonical keys, de-duplicated, order kept, blanks and absurdly long strings dropped. */
@@ -76,17 +104,20 @@ export function canonicalSkills(list: readonly string[], map: SkillMap = DEFAULT
 }
 
 export function skillDisplayName(k: string, map: SkillMap = DEFAULT_SKILL_MAP): string {
-  return map.display.get(k) ?? k;
+  return map.display.get(k) ?? map.ontology?.display.get(k) ?? k;
 }
 
 /** Canonical skills mentioned in free text, in order of first mention. */
 export function findSkillsInText(text: string, map: SkillMap = DEFAULT_SKILL_MAP): string[] {
-  if (!map.scan || !text) return [];
+  if (!text) return [];
   const found: string[] = [];
-  for (const m of text.matchAll(map.scan)) {
-    const k = map.scanLookup.get(m[0].toLowerCase().replace(/\s+/g, " "));
-    if (k && !found.includes(k)) found.push(k);
+  if (map.scan) {
+    for (const m of text.matchAll(map.scan)) {
+      const k = map.scanLookup.get(m[0].toLowerCase().replace(/\s+/g, " "));
+      if (k && !found.includes(k)) found.push(k);
+    }
   }
+  if (map.ontology) for (const k of ontologySkillsInText(text, map.ontology)) if (!found.includes(k)) found.push(k);
   return found;
 }
 
@@ -115,7 +146,7 @@ export function skillRelation(want: string, have: string, map: SkillMap = DEFAUL
   const shared = wantDirect.filter((p) => haveDirect.includes(p));
   if (shared.some((p) => !BROAD_GROUPS.has(p))) return 0.5;
   if (shared.length > 0) return 0.25;
-  return 0;
+  return map.ontology ? ontologyRelation(want, have, map.ontology) ?? 0 : 0;
 }
 
 /** Best relation between one wanted skill and any of the skills a career point lists. */

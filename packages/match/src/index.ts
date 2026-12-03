@@ -31,9 +31,13 @@ export { detectRestrictions, needsUsCitizenshipOrClearance } from "./clearance.j
 export type { ClearanceJob, Restrictions } from "./clearance.js";
 export { NO_SPONSOR, detectSponsorship } from "./sponsorship.js";
 export {
-  DEFAULT_SKILL_MAP, buildSkillMap, canonicalSkill, canonicalSkills, findSkillsInText, parseSkillTable, skillDisplayName, skillRelation,
+  DEFAULT_SKILL_MAP, PLAIN_SKILL_MAP, buildSkillMap, canonicalSkill, canonicalSkills, findSkillsInText, parseSkillTable, skillDisplayName, skillRelation, withOntology,
 } from "./skills.js";
 export type { SkillEntry, SkillMap } from "./skills.js";
+export { jobZoneForTitle, ontologyBridge, ontologyRelation } from "./ontology.js";
+export type { OntologyBridge } from "./ontology.js";
+export { coverageGain, coverageStats } from "./coverage.js";
+export type { CoverageStats, RequirementSample } from "./coverage.js";
 export { LEXICAL_SIM_FLOOR, LEXICAL_SIM_SPAN, lexicalOverlap, lexicalProfile, lexicalSimilarity, userSkillSet } from "./lexical.js";
 export type { LexicalProfile } from "./lexical.js";
 export {

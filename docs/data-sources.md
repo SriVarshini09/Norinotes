@@ -23,3 +23,22 @@ each source has a generator script under `packages/graph/scripts/`, and the data
   minor release (v1.2.1), and 1 had been obsoleted — the expected difference between v1.2.0 and v1.2.1.
 - **What it is used for**: the skill hierarchy behind skill relations (a specific kind of / a sibling of /
   the broader field of), and occupation → skills evidence for matching.
+
+## O*NET 31.0 and the ESCO ↔ O*NET-SOC crosswalk
+
+- **What**: every O*NET occupation (1,016) with its Job Zone (923 zoned), the technology skills each
+    occupation uses (31,821 rows, with Hot Technology and In Demand flags), the 54,269 alternate job
+    titles per occupation, and the official ESCO ↔ O*NET-SOC crosswalk (8,627 rows over 3,350 ESCO/ISCO
+    codes).
+- **Files**: `packages/graph/src/ontology/generated/onet/{occupations,technology-skills,titles,esco-crosswalk}.json`
+- **Generator**: `packages/graph/scripts/import-onet.mts` (run `npx tsx packages/graph/scripts/import-onet.mts <dir with the unzipped db_31_0_text files> <dir with ESCO_to_ONET-SOC.xlsx>`; the downloads are not committed)
+- **Source**: "O*NET 31.0 Database" text files from [onetcenter.org/database.html](https://www.onetcenter.org/database.html)
+  (the Occupation Data, Job Zones, Software Skills and Job Titles files); the "ESCO to O*NET-SOC"
+  crosswalk from [onetcenter.org/crosswalks.html](https://www.onetcenter.org/crosswalks.html), published
+  jointly by the European Commission and USDOL/ETA.
+- **Licence**: CC BY 4.0 — attribution plus the version notice, per O*NET's terms:
+  > This product uses information from O*NET 31.0 Database by the U.S. Department of Labor, Employment
+  > and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a trademark of
+  > USDOL/ETA. The ESCO to O*NET-SOC crosswalk is published jointly by the European Commission and USDOL/ETA.
+- **What it is used for**: Job Zones as the external seniority anchor, technology skills per occupation as
+  evidence, and the crosswalk to join ESCO occupations with O*NET occupations.

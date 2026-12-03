@@ -1,4 +1,5 @@
 import type { JobSpec } from "@norinote/shared";
+import { jobZoneForTitle } from "./ontology.js";
 import { seniorityFromTitle } from "./heuristic-spec.js";
 import { significantTitleWords, titleMatches } from "./lanes.js";
 import { pointInterval, unionYears, type EvidencePoint } from "./profile.js";
@@ -278,10 +279,25 @@ export function levelFromYears(years: number): number {
 /** The job's level band from its title, else its spec seniority, raised to what its minimum years imply. */
 type LevelSpec = Pick<JobSpec, "seniority" | "yearsMin"> & Partial<Pick<JobSpec, "mustHaves" | "niceToHaves">>;
 
-/** The job's level band from its title, else its spec seniority, raised to what its minimum years imply (half a level less when the years are only preferred). */
+/**
+ * The O*NET Job Zone of the job's occupation as a level band, used when neither the title nor the spec
+ * seniority say anything: an occupation's own preparation level replaces the old catch-all band.
+ */
+const JOB_ZONE_BAND: Record<number, [number, number]> = {
+  1: [0, 1], 2: [0.75, 1.75], 3: [1.75, 2.75], 4: [2.5, 4], 5: [3.5, 6],
+};
+
+function bandFromZone(jobTitle: string | null | undefined): [number, number] {
+  const zone = jobZoneForTitle(jobTitle);
+  const band = zone != null ? JOB_ZONE_BAND[zone] : undefined;
+  return band ?? SPEC_BAND.unknown!;
+}
+
+/** The job's level band from its title, else its spec seniority, else its Job Zone, raised to what its minimum years imply (half a level less when the years are only preferred). */
 export function jobLevelBand(jobTitle: string | null | undefined, spec: LevelSpec): [number, number] {
   const fromTitle = jobTitle ? seniorityFromTitle(jobTitle) : null;
-  let [lo, hi] = fromTitle ? TITLE_BAND[fromTitle]! : (SPEC_BAND[spec.seniority] ?? SPEC_BAND.unknown!);
+  const specBand = SPEC_BAND[spec.seniority];
+  let [lo, hi] = fromTitle ? TITLE_BAND[fromTitle]! : (specBand && specBand !== SPEC_BAND.unknown ? specBand : bandFromZone(jobTitle));
   if (spec.yearsMin != null && spec.yearsMin > 0) {
     const stated = statedYearsMin({ yearsMin: spec.yearsMin, mustHaves: spec.mustHaves ?? [], niceToHaves: spec.niceToHaves ?? [] });
     lo = Math.max(lo, levelFromYears(spec.yearsMin) - (stated == null ? 0.5 : 0));

@@ -25,7 +25,8 @@ describe("buildRequirements", () => {
     const reqs = buildRequirements(spec);
     expect(reqs.map((r) => [r.text, r.mustHave, r.weight, r.skills, r.years])).toEqual([
       ["5+ years of Python", true, 0.9, ["python"], 5],
-      ["Strong communication", true, 0.2, [], null],
+      // "communication" is an ESCO concept the hand table does not carry, so the ontology resolves it
+      ["Strong communication", true, 0.2, [expect.stringMatching(/^esco:/)], null],
       ["Kubernetes", false, 0.3, ["kubernetes"], null],
       // Python is already named by a requirement text, so it is not listed twice; Terraform is.
       ["Terraform", false, 0.3, ["terraform"], 1],
