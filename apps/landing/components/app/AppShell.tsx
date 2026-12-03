@@ -20,6 +20,8 @@ type PanelApi = {
   opener: React.RefObject<HTMLElement | null>;
   /** Today tells the shell when something waits on you, for the dot on Today. */
   setNeedsYou: (v: boolean) => void;
+  /** The account's email is not confirmed yet, so Nori can prepare applications but not send them. */
+  unverified: boolean;
 };
 const PanelContext = createContext<PanelApi | null>(null);
 export const usePanel = () => {
@@ -238,6 +240,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     panel,
     opener,
     setNeedsYou,
+    unverified,
     open: (p) => {
       opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setPanel(p);
