@@ -61,8 +61,7 @@ export function Nav({ onHome = true }: { onHome?: boolean }) {
           <Link href="/signin" prefetch={onHome ? undefined : false} className={buttonClass("outline", "min-h-11 px-5 max-laptop:hidden")}>
             Sign in
           </Link>
-          {/* Over the hero the hero's own button is the one primary; the bar's becomes primary once the hero is gone. */}
-          <Link href="/signup" prefetch={onHome ? undefined : false} className={buttonClass(solid ? "primary" : "outline", "min-h-11 px-5 max-tablet:hidden")}>
+          <Link href="/signup" prefetch={onHome ? undefined : false} className={buttonClass("primary", "min-h-11 px-5 max-tablet:hidden")}>
             Get started
           </Link>
           <button
