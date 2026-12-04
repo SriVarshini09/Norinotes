@@ -314,7 +314,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <div className="min-w-0">
           {unverified && gate === "in" && (
-            <div role="status" className="mx-auto mt-4 flex max-w-[960px] flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-[14px] bg-tint px-4 py-3 text-small text-ink max-tablet:mx-4 tablet:mx-8 laptop:mx-auto laptop:mt-7 laptop:w-[calc(100%-80px)]">
+            <div role="status" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b-[1.5px] border-line bg-tint px-4 py-2 text-small text-ink tablet:px-8 laptop:px-10">
               <span>
                 <b>Confirm your email</b> so Nori can send applications. We sent a link to {me.data?.user.email}.
               </span>
